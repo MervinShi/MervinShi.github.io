@@ -1,250 +1,156 @@
 # DESIGN.md — Mervin Shi Personal Site
 
-> A premium-minimalist design system blending Apple refinement with modern developer aesthetics.
-> Inspired by awesome-design-md format | Google Stitch DESIGN.md compatible
+> Field Notes for an AI explorer: technical lab precision, photography warmth, and a restrained interactive hero.
+> Inspired by the `awesome-design-md` method: define atmosphere, tokens, component states, layout rules, and guardrails in one readable document.
 
 ---
 
 ## 1. Visual Theme & Atmosphere
 
-**Design Philosophy:** "Technical precision meets human warmth"
-- Clean, spacious layouts that let content breathe
-- Dark cinematic hero with interactive canvas for immediate visual impact
-- Frosted glass navigation and cards for depth without heaviness
-- Subtle animations that feel purposeful, never decorative
-- East-meets-West typography blending (SF Pro + custom Chinese calligraphic font)
+**Design philosophy:** "A technical field notebook with a cinematic darkroom opening."
 
-**Atmosphere keywords:** Premium, confident, warm, precise, cinematic, approachable
+- The hero is dark, immersive, and image-led. It should feel like an AI lab projected over a photograph, not a generic gradient landing page.
+- Content sections use warm paper surfaces with subtle grid lines, like notes from experiments, travel, and projects.
+- Interaction should feel precise: small responsive light fields, crisp hairlines, clear hover affordances, and no noisy floating text.
+- The personal identity blends three signals: AI systems, computer science study, and photography/travel.
+
+**Atmosphere keywords:** cinematic, field-notes, technical, warm, precise, exploratory.
 
 ---
 
 ## 2. Color Palette & Roles
 
-### Light Theme (Primary)
-| Token | Hex | Role |
-|-------|-----|------|
-| `--color-bg-primary` | `#ffffff` | Page background |
-| `--color-bg-secondary` | `#f5f5f7` | Alternate section background |
-| `--color-bg-tertiary` | `#fafafa` | Card background on secondary |
-| `--color-bg-elevated` | `#ffffff` | Elevated card surface |
-| `--color-bg-glass` | `rgba(255,255,255,0.72)` | Frosted glass background |
-| `--color-text-primary` | `#1d1d1f` | Primary text |
-| `--color-text-secondary` | `#6e6e73` | Secondary/muted text |
-| `--color-text-tertiary` | `#aeaeb2` | Placeholder/disabled text |
-| `--color-accent` | `#0071e3` | Primary accent (Apple blue) |
-| `--color-accent-hover` | `#0077ed` | Accent hover state |
-| `--color-accent-subtle` | `rgba(0,113,227,0.08)` | Subtle accent background |
-| `--color-gradient-accent` | `linear-gradient(135deg, #0071e3, #5e5ce6)` | Accent gradient |
-| `--color-border` | `#d2d2d7` | Standard border |
-| `--color-border-light` | `rgba(0,0,0,0.06)` | Subtle border |
-| `--color-success` | `#30d158` | Success states |
-| `--color-warning` | `#ff9f0a` | Warning states |
+| Token | Hex / Value | Role |
+| --- | --- | --- |
+| `--color-dark-bg` | `#07110f` | Hero, stats, footer canvas |
+| `--color-dark-surface` | `#111d19` | Dark gallery and dark elevated areas |
+| `--color-dark-text` | `#f8f3e9` | Primary text on dark |
+| `--color-dark-accent` | `#14f1c8` | Technical signal, CTA, active nav |
+| `--color-bg-primary` | `#f7f4ee` | Warm paper page background |
+| `--color-bg-secondary` | `#ebe6db` | Alternate section background |
+| `--color-bg-elevated` | `rgba(255,251,242,0.9)` | Card surfaces |
+| `--color-text-primary` | `#171a17` | Main copy |
+| `--color-text-secondary` | `#5e645e` | Supporting copy |
+| `--color-accent` | `#0aa889` | Light-surface accent |
+| `--color-accent-hover` | `#067a65` | Light-surface hover accent |
+| `--color-warm-amber` | `#ffb15a` | Photography warmth and secondary glow |
+| `--color-border-light` | `rgba(23,26,23,0.12)` | Card and section hairlines |
 
-### Dark Accent (Hero, Stats, Footer)
-| Token | Hex | Role |
-|-------|-----|------|
-| `--color-dark-bg` | `#0a0a0f` | Dark section background |
-| `--color-dark-surface` | `#16161a` | Dark elevated surface |
-| `--color-dark-text` | `#ffffff` | Text on dark |
-| `--color-dark-text-secondary` | `rgba(255,255,255,0.65)` | Muted text on dark |
-| `--color-dark-accent` | `#5e9eff` | Accent on dark backgrounds |
+**Usage rules**
 
-### Photography/Emotion Colors
-| Token | Hex | Usage |
-|-------|-----|-------|
-| `--color-warm-amber` | `#ff9f43` | Warm accent for interest cards |
-| `--color-cool-teal` | `#00b4d8` | Cool accent for tech cards |
-| `--color-soft-rose` | `#ff6b6b` | Accent for creative cards |
+- Reserve bright cyan-green for primary action, active state, hero light, and technical indicators.
+- Use amber sparingly as warmth in gradients and hero light, never as a second CTA color.
+- Use warm paper backgrounds for readability and contrast against the dark hero.
 
 ---
 
 ## 3. Typography Rules
 
-### Font Families
-```css
---font-display: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
---font-body: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
---font-mono: 'SF Mono', 'JetBrains Mono', 'Fira Code', monospace;
---font-calligraphic: 'MingMeiXiangChunTian', cursive; /* Chinese name display */
-```
+| Role | Font | Size | Weight | Use |
+| --- | --- | --- | --- | --- |
+| Hero name | Custom Chinese calligraphic font | `clamp(50px, 8vw, 104px)` | normal | Name only |
+| Display | Avenir Next / PingFang SC | `clamp(34px, 5vw, 68px)` | 600 | Section titles |
+| Body | Avenir Next / PingFang SC | `16-21px` | 400 | Paragraphs |
+| Mono label | SF Mono / Menlo / Consolas | `12-15px` | 500-600 | Tags, counters, nav logo, metadata |
 
-### Type Scale (Root: 16px)
-| Level | Size | Weight | Line Height | Letter Spacing | Usage |
-|-------|------|--------|-------------|----------------|-------|
-| Hero Name | clamp(48px, 8vw, 96px) | 400 (calligraphic) | 1.1 | 0.02em | Hero name display |
-| Display | 56px | 600 | 1.07143 | -0.005em | Section titles |
-| H2 | 40px | 600 | 1.1 | -0.003em | Card titles |
-| H3 | 24px | 600 | 1.2 | -0.003em | Subsection headers |
-| H4 | 21px | 600 | 1.3 | -0.01em | Subsection labels |
-| Body L | 21px | 400 | 1.47059 | -0.022em | About text |
-| Body | 17px | 400 | 1.47059 | -0.022em | Standard body |
-| Body S | 15px | 400 | 1.5 | -0.01em | Secondary descriptions |
-| Caption | 14px | 500 | 1.4 | -0.01em | Tags, labels |
-| Small | 12px | 400 | 1.4 | -0.01em | Metadata, footer |
+**Rules**
+
+- Letter spacing is normally `0`. Use positive tracking only for small mono labels and the hero eyebrow.
+- Do not use hero-scale type inside cards.
+- Keep Chinese paragraphs generous: line-height `1.45-1.7`.
 
 ---
 
 ## 4. Component Stylings
 
 ### Navigation
-- **Height:** 52px (desktop), 52px (mobile)
-- **Background:** `rgba(255,255,255,0.8)` with `backdrop-filter: saturate(180%) blur(20px)`
-- **Border-bottom:** `1px solid rgba(0,0,0,0.05)`
-- **Logo:** 21px, weight 600, letter-spacing -0.03em
-- **Links:** 12px, weight 400, opacity 0.8 (hover: opacity 1, accent color)
-- **Active indicator:** 4px dot below link
-- **Mobile:** Hamburger menu with slide-out drawer
+
+- Fixed dark translucent bar.
+- Logo uses mono uppercase with a glowing cyan dot.
+- Active and hover nav states use cyan-green with a subtle translucent fill.
+- Mobile drawer keeps the same dark surface and large touch targets.
+
+### Hero
+
+- Full viewport, dark photographic background.
+- Canvas is non-textual: grid, particles, connective lines, sweep beam, and pointer-responsive light.
+- The removed Pretext-style floating text should not return. Tagline belongs in normal DOM text, not canvas.
+- Hero text is left-aligned to feel editorial and confident.
 
 ### Buttons
-- **Primary:** White bg on dark hero, accent bg on light. Border-radius: 980px (pill), padding: 12px 28px, font-size: 17px
-- **Hover:** scale(1.02), enhanced shadow
-- **Secondary:** Transparent with 2px border, border-color fades on hover
-- **Active:** scale(0.98)
 
-### Cards (Project, Education, Interest)
-- **Border-radius:** 18px (medium), 24px (large)
-- **Background:** white
-- **Shadow (rest):** `0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06)`
-- **Shadow (hover):** `0 20px 40px rgba(0,0,0,0.08), 0 40px 80px rgba(0,0,0,0.12)`
-- **Hover transform:** translateY(-6px)
-- **Transition:** all 0.5s cubic-bezier(0.25, 0.1, 0.25, 1)
-- **Border:** 1px solid var(--color-border-light) at rest, transparent on hover
+- Radius: `6px`.
+- Primary button: cyan-green fill, dark text, soft cyan glow.
+- Hover: brighter cyan fill and increased glow.
+- Avoid pill CTAs except for inline contact chips.
+
+### Cards
+
+- Radius: `8px`.
+- Warm translucent paper fill.
+- Hairline border at rest.
+- Hover raises by `5px`, adds shadow, and highlights the border.
+- Project cards use a vertical gradient accent strip.
 
 ### Tags
-- **Padding:** 4px 12px (small), 8px 18px (large/skill tag)
-- **Border-radius:** 20px (small), 24px (large)
-- **Background:** var(--color-bg-secondary)
-- **Color:** var(--color-accent)
-- **Hover:** background becomes accent, text becomes white
 
-### Glass Surface
-- **Background:** `rgba(255,255,255,0.72)`
-- **Backdrop-filter:** `saturate(180%) blur(20px)`
-- **Border:** `1px solid rgba(0,0,0,0.06)`
+- Small mono labels.
+- Pill shape is allowed for compact tags only.
+- Hover flips to dark fill with cyan text.
+
+### Gallery
+
+- Gallery shell is dark, like a contact sheet or darkroom tray.
+- Photos use 8px radius, hairline border, and subtle scale on hover.
+- Lightbox uses dark overlay and large contained image.
 
 ---
 
 ## 5. Layout Principles
 
-### Spacing Scale
-```
-xs: 8px
-sm: 16px
-md: 24px
-lg: 32px
-xl: 48px
-2xl: 72px
-3xl: 96px
-4xl: 140px
-```
-
-### Container
-- **Max-width:** 980px (content), 1200px (gallery)
-- **Padding:** 22px (desktop), 16px (mobile)
-
-### Section
-- **Padding:** 140px top/bottom (desktop), 80px (mobile)
-- **Alternate sections:** use --color-bg-secondary for visual rhythm
-
-### Grid
-- **Projects/Interests:** auto-fit, minmax(300px, 1fr), gap: 28px
-- **Stats:** 4 columns (desktop), 2 columns (mobile)
-
-### Hero
-- **Min-height:** 100vh
-- **Content:** vertically centered, text-align: center
-- **Canvas overlay:** absolute positioned behind content, z-index: 0
-- **Scroll indicator:** bottom 40px, centered
+- Page rhythm alternates warm paper and warm tinted section bands.
+- Main container stays readable at about `980px`; hero can expand to `1120px`.
+- Section headers are left-aligned, with a compact icon tile and a bottom hairline.
+- About copy is intentionally large and editorial.
+- Cards should not nest inside other cards.
 
 ---
 
-## 6. Depth & Elevation
+## 6. Motion & Interaction
 
-### Shadow System
-| Level | Value | Usage |
-|-------|-------|-------|
-| 0 | none | Flat surfaces, section backgrounds |
-| 1 | `0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06)` | Cards at rest |
-| 2 | `0 4px 6px rgba(0,0,0,0.04), 0 12px 16px rgba(0,0,0,0.08)` | Cards, sticky nav |
-| 3 | `0 10px 15px rgba(0,0,0,0.05), 0 24px 38px rgba(0,0,0,0.12)` | Dropdowns, tooltips |
-| 4 | `0 20px 40px rgba(0,0,0,0.08), 0 40px 80px rgba(0,0,0,0.12)` | Cards on hover, modals |
-
-### Surface Layers (z-index)
-```
-0: Content
-10: Gallery navigation buttons
-100: Sticky navigation
-200: Dropdown menus, lightbox overlay
-300: Modal dialogs, lightbox content
-```
+- Hero canvas reacts to pointer movement but must stay behind content.
+- Scroll reveal is subtle: opacity + small translateY only.
+- Hover motion should be crisp and purposeful; no decorative bouncing except the scroll arrow.
+- Respect `prefers-reduced-motion`: keep content visible and avoid motion-heavy effects.
 
 ---
 
 ## 7. Do's and Don'ts
 
 ### Do
-- Use generous whitespace — "less is more"
-- Let background images be dark/moody with overlay gradient for text readability
-- Keep transitions smooth (0.3s–0.5s) with cubic-bezier easing
-- Use frosted glass sparingly — navigation and hero only
-- Maintain 1.47 line-height for body text readability
-- Use semantic color tokens, never raw hex values in components
-- Animate on scroll entrance with subtle translateY
+
+- Keep the homepage memorable through the photo + technical light field.
+- Use hairlines, small mono metadata, and controlled hover states.
+- Let photography provide visual richness instead of adding generic decorative shapes.
+- Keep contact and resume actions obvious.
 
 ### Don't
-- Don't use box-shadow on glass surfaces (it breaks the effect)
-- Don't exceed 980px content width except for gallery (1200px)
-- Don't use pure black (`#000`) — use `#1d1d1f`
-- Don't animate elements that user has `prefers-reduced-motion` set
-- Don't use more than 2 typeface families per section
-- Don't make buttons rectangular — always use 980px border-radius (pill)
-- Don't use text-shadow except on hero dark overlay
+
+- Don't bring back floating canvas text.
+- Don't use purple/blue gradient hero art or generic SaaS card stacks.
+- Don't over-round cards; cards stay at 8px.
+- Don't make the page monochrome. The warm paper, cyan signal, and amber photo warmth should all remain visible.
+- Don't let text overlap or depend on viewport-width font scaling.
 
 ---
 
 ## 8. Responsive Behavior
 
-### Breakpoints
-| Name | Width | Adjustments |
-|------|-------|-------------|
-| Mobile S | < 480px | Single column, smaller type, stacked nav |
-| Mobile | < 768px | Collapsed nav (icon-only), reduced section padding |
-| Tablet | 768–1024px | Full nav, 2-column grids, adjusted type scale |
-| Desktop | > 1024px | Full layout, max-width containers |
+| Breakpoint | Behavior |
+| --- | --- |
+| `< 480px` | Single column, hero name about 42px, contact chips stack |
+| `< 768px` | Dark nav drawer, one-column cards, compact gallery controls |
+| `768-1024px` | Reduced display scale, photo cards shrink |
+| `> 1024px` | Full hero composition and multi-column cards |
 
-### Mobile-Specific Rules
-- Navigation: hide text links, show hamburger menu
-- Hero title: minimum 32px (calligraphic font scales down)
-- Section titles: 28px (from 56px)
-- Gallery items: reduce size by ~30%
-- Stats: 2×2 grid instead of 4 columns
-- Touch targets: minimum 44×44px
-- Reduce shadow complexity for performance
-
-### Touch & Interaction
-- All interactive elements: min 44px tap target
-- Use passive event listeners for scroll/touch
-- Gallery: support swipe gestures
-- Lightbox: tap outside to close
-
----
-
-## 9. Agent Prompt Guide
-
-### Quick Color Reference
-```
-Background: #ffffff → #f5f5f7 → #fafafa
-Text: #1d1d1f → #6e6e73 → #aeaeb2
-Accent: #0071e3 → #0077ed (hover) → rgba(0,113,227,0.08) (subtle)
-Dark: #0a0a0f → #16161a → #ffffff (text)
-```
-
-### Build Instructions
-1. Read DESIGN.md first for complete visual specification
-2. Use CSS custom properties defined in :root for all colors, spacing, typography
-3. Implement frosted glass with backdrop-filter (provide fallback for unsupported browsers)
-4. Follow the type scale precisely — never ad-hoc font sizes
-5. All cards follow the same shadow/hover pattern defined in section 4
-6. Dark hero section receives special treatment: canvas animation + gradient overlay
-7. Test against reduced-motion preference before shipping
-8. Validate mobile breakpoints and touch targets before completion
+Touch targets should remain at least `44px` tall where possible.
