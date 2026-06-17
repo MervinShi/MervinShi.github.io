@@ -23,6 +23,7 @@
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
     <div class="scene-dock" aria-label="场景切换">
         <button class="scene-dock-link active" type="button" data-scene-target="#about" data-lang-zh="档案" data-lang-en="Archive">档案</button>
+        <button class="scene-dock-link" type="button" data-scene-target="#console" data-lang-zh="控制台" data-lang-en="Console">控制台</button>
         <button class="scene-dock-link" type="button" data-scene-target="#mission" data-lang-zh="任务" data-lang-en="Mission">任务</button>
         <button class="scene-dock-link" type="button" data-scene-target="#projects" data-lang-zh="工作台" data-lang-en="Workbench">工作台</button>
         <button class="scene-dock-link" type="button" data-scene-target="#gallery" data-lang-zh="暗房" data-lang-en="Darkroom">暗房</button>
@@ -43,6 +44,7 @@
             <ul class="nav-menu" id="navMenu" role="menubar">
                 <li role="none"><a href="#about" class="nav-link" role="menuitem" data-lang-zh="关于" data-lang-en="About">关于</a></li>
                 <li role="none"><a href="#education" class="nav-link" role="menuitem" data-lang-zh="教育" data-lang-en="Education">教育</a></li>
+                <li role="none"><a href="#console" class="nav-link" role="menuitem" data-lang-zh="履历" data-lang-en="Console">履历</a></li>
                 <li role="none"><a href="#skills" class="nav-link" role="menuitem" data-lang-zh="技能" data-lang-en="Skills">技能</a></li>
                 <li role="none"><a href="#mission" class="nav-link" role="menuitem" data-lang-zh="任务" data-lang-en="Mission">任务</a></li>
                 <li role="none"><a href="#projects" class="nav-link" role="menuitem" data-lang-zh="项目" data-lang-en="Projects">项目</a></li>
@@ -72,8 +74,8 @@
                 <h1 class="hero-title">
                     <span class="hero-title-text" id="heroName" data-lang-zh="施沫原" data-lang-en="Mervin Shi">施沫原</span>
                 </h1>
-                <p class="hero-subtitle fade-in-text" data-lang-zh="哈尔滨工业大学（深圳）计算机科学与技术 本科在读" data-lang-en="Harbin Institute of Technology (Shenzhen) | Computer Science & Technology Undergraduate">哈尔滨工业大学（深圳）计算机科学与技术 本科在读</p>
-                <p class="hero-description fade-in-text" data-lang-zh="用代码构建逻辑，用镜头记录世界" data-lang-en="Building logic with code, capturing world through lens"></p>
+                <p class="hero-subtitle fade-in-text" data-lang-zh="哈尔滨工业大学（深圳）计算机科学与技术 本科在读 | GPA 89/100，前 13.8%" data-lang-en="HIT Shenzhen Computer Science Undergraduate | GPA 89/100, top 13.8%">哈尔滨工业大学（深圳）计算机科学与技术 本科在读 | GPA 89/100，前 13.8%</p>
+                <p class="hero-description fade-in-text" data-lang-zh="AI Agent 实践者 / 前端交互开发 / 大模型应用探索" data-lang-en="AI Agent practitioner / frontend interaction developer / LLM application explorer"></p>
                 <div class="hero-actions">
                     <a href="#contact" class="btn btn-primary" data-lang-zh="联系我" data-lang-en="Contact Me">联系我</a>
                     <button class="btn btn-secondary command-trigger" type="button" data-command-open data-lang-zh="打开命令面板" data-lang-en="Open Command Palette">打开命令面板</button>
@@ -88,7 +90,7 @@
                 <aside class="hero-insight" id="heroInsight" aria-live="polite">
                     <span class="hero-insight-kicker" data-lang-zh="信号 01" data-lang-en="SIGNAL 01">信号 01</span>
                     <strong data-lang-zh="AI 应用与交互系统" data-lang-en="AI Applications & Interaction Systems">AI 应用与交互系统</strong>
-                    <p data-lang-zh="从大模型应用、RAG 到前端交互，把抽象算法转译成可使用的产品体验。" data-lang-en="From LLM applications and RAG to frontend interaction, translating abstract algorithms into usable product experiences.">从大模型应用、RAG 到前端交互，把抽象算法转译成可使用的产品体验。</p>
+                    <p data-lang-zh="围绕 Code Agent、MCP、Skill、Plan-and-Execute 和大模型 API，把 AI 能力转译成真实工具与交互产品。" data-lang-en="Working with Code Agents, MCP, Skills, Plan-and-Execute, and LLM APIs to translate AI capability into real tools and interactive products.">围绕 Code Agent、MCP、Skill、Plan-and-Execute 和大模型 API，把 AI 能力转译成真实工具与交互产品。</p>
                 </aside>
                 <div class="hero-contact">
                     <a href="mailto:mervinshi66@gmail.com" class="contact-link" aria-label="发送邮件到 mervinshi66@gmail.com">📩 mervinshi66@gmail.com</a>
@@ -114,29 +116,29 @@
                     <h2 class="section-title" id="about-title" data-lang-zh="关于我" data-lang-en="About Me">关于我</h2>
                 </header>
                 <div class="about-content">
-                    <p data-lang-zh="我是一名好奇心驱动的计算机专业学习者，ENFP「快乐小狗」人格。深耕大模型应用开发、人工智能交互系统领域，具备极强的自主学习能力与创新创造力；多次主导团队项目，擅长统筹规划、高效沟通与落地执行，在学术实践与国际交流中持续成长。理性钻研技术的同时，热爱摄影、旅行与探索，在生活中汲取灵感，做有温度的技术人。"
-data-lang-en="I am a curiosity-driven computer science learner with an ENFP personality. Deeply committed to LLM application development and AI interaction systems, I possess strong self-learning abilities and creativity. I have led multiple team projects, excelling in planning, communication, and execution. While pursuing technical excellence, I'm passionate about photography, travel, and exploration, drawing inspiration from life to become a technologist with warmth and empathy.">
-                        我是一名好奇心驱动的计算机专业学习者，ENFP「快乐小狗」人格。
-                        深耕大模型应用开发、人工智能交互系统领域，具备极强的自主学习能力与创新创造力；
-                        多次主导团队项目，擅长统筹规划、高效沟通与落地执行，在学术实践与国际交流中持续成长。
-                        理性钻研技术的同时，热爱摄影、旅行与探索，在生活中汲取灵感，做有温度的技术人。
+                    <p data-lang-zh="我是一名计算机科学与技术本科生，关注 AI Agent、前端交互、大模型 API 与知识库工具。新版简历里，我把个人网站、效率工具、情感陪伴大模型、多语言叙事引擎等项目作为核心经历：既能做产品与前端，也能参与数据标注、Prompt 迭代、团队协作与项目交付。保持较高 GPA 的同时，我也持续把 AI 工具融入学习与开发流程。"
+data-lang-en="I am a computer science undergraduate focused on AI Agents, frontend interaction, LLM APIs, and knowledge-base tools. My latest resume centers on personal website iteration, productivity tools, an empathetic companion LLM, and a multilingual narrative engine: I work across product thinking, frontend implementation, data annotation, prompt iteration, team collaboration, and delivery. While maintaining a strong GPA, I keep integrating AI tools into learning and development workflows.">
+                        我是一名计算机科学与技术本科生，关注 AI Agent、前端交互、大模型 API 与知识库工具。
+                        新版简历里，我把个人网站、效率工具、情感陪伴大模型、多语言叙事引擎等项目作为核心经历：
+                        既能做产品与前端，也能参与数据标注、Prompt 迭代、团队协作与项目交付。
+                        保持较高 GPA 的同时，我也持续把 AI 工具融入学习与开发流程。
                     </p>
                 </div>
                 <div class="archive-grid" aria-label="个人档案">
                     <button class="archive-card active" type="button" data-archive="curiosity">
                         <span data-lang-zh="档案 01" data-lang-en="ARCHIVE 01">档案 01</span>
-                        <strong data-lang-zh="好奇心驱动" data-lang-en="Curiosity Driven">好奇心驱动</strong>
-                        <p data-lang-zh="把未知当作入口，用学习速度和行动力把想法推成原型。" data-lang-en="Treating the unknown as an entry point, turning ideas into prototypes through learning speed and execution.">把未知当作入口，用学习速度和行动力把想法推成原型。</p>
+                        <strong data-lang-zh="GPA 89 / 前 13.8%" data-lang-en="GPA 89 / Top 13.8%">GPA 89 / 前 13.8%</strong>
+                        <p data-lang-zh="在多项目并行下保持稳定成绩，概率论满分、微积分 99/100。" data-lang-en="Maintained strong academic performance while running multiple projects; full-mark Probability and 99/100 Calculus.">在多项目并行下保持稳定成绩，概率论满分、微积分 99/100。</p>
                     </button>
                     <button class="archive-card" type="button" data-archive="builder">
                         <span data-lang-zh="档案 02" data-lang-en="ARCHIVE 02">档案 02</span>
-                        <strong data-lang-zh="AI Builder" data-lang-en="AI Builder">AI Builder</strong>
-                        <p data-lang-zh="关注大模型应用、检索增强和真实场景中的人机协作。" data-lang-en="Focused on LLM applications, retrieval augmentation, and human-AI collaboration in real scenarios.">关注大模型应用、检索增强和真实场景中的人机协作。</p>
+                        <strong data-lang-zh="AI Agent 实践" data-lang-en="AI Agent Practice">AI Agent 实践</strong>
+                        <p data-lang-zh="熟悉 Code Agent、MCP、Skill、Harness 调度与工具调用流程。" data-lang-en="Exploring Code Agents, MCP, Skills, harness scheduling, and tool-use workflows.">熟悉 Code Agent、MCP、Skill、Harness 调度与工具调用流程。</p>
                     </button>
                     <button class="archive-card" type="button" data-archive="lens">
                         <span data-lang-zh="档案 03" data-lang-en="ARCHIVE 03">档案 03</span>
-                        <strong data-lang-zh="镜头感知" data-lang-en="Visual Sensibility">镜头感知</strong>
-                        <p data-lang-zh="用摄影训练观察力，也把光影、构图和节奏带回交互设计。" data-lang-en="Training perception through photography, bringing light, composition, and rhythm back into interface design.">用摄影训练观察力，也把光影、构图和节奏带回交互设计。</p>
+                        <strong data-lang-zh="跨角色推进" data-lang-en="Cross-role Delivery">跨角色推进</strong>
+                        <p data-lang-zh="在产品、前端、数据标注、Prompt 与项目管理之间推进协作。" data-lang-en="Driving collaboration across product, frontend, data annotation, prompt iteration, and project management.">在产品、前端、数据标注、Prompt 与项目管理之间推进协作。</p>
                     </button>
                 </div>
             </div>
@@ -155,8 +157,8 @@ data-lang-en="I am a curiosity-driven computer science learner with an ENFP pers
                     </div>
                     <div class="education-info">
                         <h3 data-lang-zh="哈尔滨工业大学（深圳）" data-lang-en="Harbin Institute of Technology (Shenzhen)">哈尔滨工业大学（深圳）</h3>
-                        <p class="education-major" data-lang-zh="计算机科学与技术学院 | 本科大二在读" data-lang-en="School of Computer Science and Technology | Sophomore">计算机科学与技术学院 | 本科大二在读</p>
-                        <p class="education-time" data-lang-zh="2024.09 – 至今" data-lang-en="2024.09 – Present">2024.09 – 至今</p>
+                        <p class="education-major" data-lang-zh="计算机科学与技术 本科在读 | GPA 89/100，排名 84/609（前 13.8%）" data-lang-en="B.Eng. candidate in Computer Science and Technology | GPA 89/100, rank 84/609 (top 13.8%)">计算机科学与技术 本科在读 | GPA 89/100，排名 84/609（前 13.8%）</p>
+                        <p class="education-time" data-lang-zh="2024.09 – 至今 | 预计 2028.06 毕业" data-lang-en="Sep 2024 – Present | Expected Jun 2028">2024.09 – 至今 | 预计 2028.06 毕业</p>
                     </div>
                 </article>
                 <article class="education-card">
@@ -165,19 +167,56 @@ data-lang-en="I am a curiosity-driven computer science learner with an ENFP pers
                     </div>
                     <div class="education-info">
                         <h3 data-lang-zh="新加坡国立大学" data-lang-en="National University of Singapore ">新加坡国立大学</h3>
-                        <p class="education-major" data-lang-zh="计算学院暑期学校 " data-lang-en="School of Computing Summer School Workshop ">计算学院暑期学校 </p>
-                        <p class="education-time" data-lang-zh="2025.05 – 2025.07" data-lang-en="2025.05 – 2025.07">2025.05 – 2025.07</p>
+                        <p class="education-major" data-lang-zh="暑期学校：计算思维，课程项目获 A 类评级" data-lang-en="Summer Visiting Student in Computational Thinking; course project rated A">暑期学校：计算思维，课程项目获 A 类评级</p>
+                        <p class="education-time" data-lang-zh="2025.06" data-lang-en="Jun 2025">2025.06</p>
                     </div>
                 </article>
                 <div class="education-tagline">
-                    <p data-lang-zh="工科科技素养扎根 | 人文感知力同步生长" data-lang-en="Engineering Technical Literacy Rooted | Humanistic Sensibility Growing in Parallel">
-                        工科科技素养扎根 | 人文感知力同步生长
+                    <p data-lang-zh="工科训练扎根 | AI Agent 与交互产品持续实践" data-lang-en="Engineering foundation rooted | Continuous practice in AI Agents and interactive products">
+                        工科训练扎根 | AI Agent 与交互产品持续实践
                     </p>
                 </div>
             </div>
         </section>
 
-        <!-- Projects Section -->
+        <!-- Resume Console Section -->
+        <section class="section console-section" id="console" aria-labelledby="console-title">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-label" aria-hidden="true">⌘</span>
+                    <h2 class="section-title" id="console-title" data-lang-zh="履历控制台" data-lang-en="Resume Console">履历控制台</h2>
+                </header>
+                <div class="console-grid">
+                    <article class="console-panel console-status">
+                        <span class="console-kicker" data-lang-zh="核心状态" data-lang-en="Core Status">核心状态</span>
+                        <div class="console-metrics">
+                            <div><strong>89/100</strong><span data-lang-zh="GPA" data-lang-en="GPA">GPA</span></div>
+                            <div><strong>13.8%</strong><span data-lang-zh="专业前列" data-lang-en="Top Ranking">专业前列</span></div>
+                            <div><strong>5000+</strong><span data-lang-zh="标注语料" data-lang-en="Annotated Utterances">标注语料</span></div>
+                            <div><strong>300+</strong><span data-lang-zh="试点用户" data-lang-en="Pilot Users">试点用户</span></div>
+                        </div>
+                    </article>
+                    <article class="console-panel">
+                        <span class="console-kicker" data-lang-zh="奖项记录" data-lang-en="Awards">奖项记录</span>
+                        <ul class="console-list">
+                            <li data-lang-zh="中国国际大学生创新大赛 铜奖" data-lang-en="Bronze Award, China International College Students' Innovation Competition">中国国际大学生创新大赛 铜奖</li>
+                            <li data-lang-zh="哈尔滨工业大学二等奖学金" data-lang-en="Second-class Scholarship, Harbin Institute of Technology">哈尔滨工业大学二等奖学金</li>
+                            <li data-lang-zh="挑战杯全国商业计划竞赛 铜奖" data-lang-en="Bronze Award, Challenge Cup National Business Plan Competition">挑战杯全国商业计划竞赛 铜奖</li>
+                            <li data-lang-zh="鸿立杯数学建模竞赛 铜奖" data-lang-en="Bronze Award, Hongli Cup Mathematical Modeling Competition">鸿立杯数学建模竞赛 铜奖</li>
+                        </ul>
+                    </article>
+                    <article class="console-panel console-jump">
+                        <span class="console-kicker" data-lang-zh="界面跳转" data-lang-en="Interface Jump">界面跳转</span>
+                        <button type="button" data-console-target="#mission" data-lang-zh="进入探索任务" data-lang-en="Enter Mission">进入探索任务</button>
+                        <button type="button" data-console-target="#projects" data-lang-zh="打开项目工作台" data-lang-en="Open Project Workbench">打开项目工作台</button>
+                        <button type="button" data-console-target="#journey" data-lang-zh="查看成长轨迹" data-lang-en="View Journey Map">查看成长轨迹</button>
+                        <a href="./resume/Resume_CN.pdf" id="consoleResumeLink" target="_blank" rel="noopener noreferrer" data-lang-zh="下载新版简历" data-lang-en="Download Latest Resume">下载新版简历</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
 
         <section class="section section-alt" id="skills" aria-labelledby="skills-title">
             <div class="container">
@@ -187,11 +226,11 @@ data-lang-en="I am a curiosity-driven computer science learner with an ENFP pers
                 </header>
                 <div class="tech-stack-container">
                     <div class="skill-matrix" aria-label="能力矩阵">
-                        <button class="skill-node active" type="button" data-skill-filter="Python" style="--x: 18%; --y: 28%;">Python</button>
-                        <button class="skill-node" type="button" data-skill-filter="RAG" style="--x: 42%; --y: 18%;">RAG</button>
-                        <button class="skill-node" type="button" data-skill-filter="JavaScript" style="--x: 68%; --y: 34%;">JavaScript</button>
-                        <button class="skill-node" type="button" data-skill-filter="Data" style="--x: 34%; --y: 68%;">Data</button>
-                        <button class="skill-node" type="button" data-skill-filter="Frontend" style="--x: 76%; --y: 72%;">Frontend</button>
+                        <button class="skill-node active" type="button" data-skill-filter="Agent" style="--x: 18%; --y: 28%;">Agent</button>
+                        <button class="skill-node" type="button" data-skill-filter="React" style="--x: 42%; --y: 18%;">React</button>
+                        <button class="skill-node" type="button" data-skill-filter="LLM" style="--x: 68%; --y: 34%;">LLM API</button>
+                        <button class="skill-node" type="button" data-skill-filter="Prompt" style="--x: 34%; --y: 68%;">Prompt</button>
+                        <button class="skill-node" type="button" data-skill-filter="Frontend" style="--x: 76%; --y: 72%;">Canvas</button>
                         <div class="matrix-axis matrix-axis-x" data-lang-zh="应用场景" data-lang-en="Applied Context">应用场景</div>
                         <div class="matrix-axis matrix-axis-y" data-lang-zh="技术深度" data-lang-en="Technical Depth">技术深度</div>
                     </div>
@@ -200,19 +239,19 @@ data-lang-en="I am a curiosity-driven computer science learner with an ENFP pers
                         <h3 data-lang-zh="技术内核" data-lang-en="Technical Core">技术内核</h3>
                         <div class="tech-stack-item">
                             <span class="tech-stack-label" data-lang-zh="编程语言：" data-lang-en="Programming Languages:">编程语言：</span>
-                            <span class="tech-stack-value">Python / Java / C / <span data-lang-zh="前端基础" data-lang-en="Frontend Basics">前端基础</span>(HTML/CSS/JavaScript)</span>
+                            <span class="tech-stack-value">Python / Java / C / JavaScript / HTML5 / CSS3</span>
                         </div>
                         <div class="tech-stack-item">
                             <span class="tech-stack-label" data-lang-zh="技术方向：" data-lang-en="Tech Directions:">技术方向：</span>
-                            <span class="tech-stack-value" data-lang-zh="大模型基础应用 / 前端交互开发 / 数据处理 / 数字工具开发" data-lang-en="LLM Basic Applications / Frontend Interaction Development / Data Processing / Digital Tool Development">大模型基础应用 / 前端交互开发 / 数据处理 / 数字工具开发</span>
+                            <span class="tech-stack-value" data-lang-zh="AI Agent / MCP / Skill / React 前端 / 微信小程序 / 大模型流式交互" data-lang-en="AI Agents / MCP / Skills / React frontend / WeChat Mini Programs / LLM streaming interaction">AI Agent / MCP / Skill / React 前端 / 微信小程序 / 大模型流式交互</span>
                         </div>
                         <div class="tech-stack-item">
                             <span class="tech-stack-label" data-lang-zh="开发工具：" data-lang-en="Development Tools:">开发工具：</span>
-                            <span class="tech-stack-value">Git <span data-lang-zh="版本控制" data-lang-en="Version Control">版本控制</span> / VS Code / Jupyter Notebook / LaTeX</span>
+                            <span class="tech-stack-value">Git / Linux / VS Code / Cursor / Claude Code / LaTeX</span>
                         </div>
                         <div class="tech-stack-item tech-stack-philosophy">
                             <span class="tech-stack-label" data-lang-zh="技术理念：" data-lang-en="Tech Philosophy:">技术理念：</span>
-                            <span class="tech-stack-value" data-lang-zh="用技术为生活赋能，用代码为人文落地" data-lang-en="Empowering life with technology, grounding humanities with code">用技术为生活赋能，用代码为人文落地</span>
+                            <span class="tech-stack-value" data-lang-zh="把 AI 工具融入开发流程，用可验证的交互与产品落地能力表达技术价值" data-lang-en="Integrating AI tools into development workflows and expressing technical value through verifiable interaction and product delivery">把 AI 工具融入开发流程，用可验证的交互与产品落地能力表达技术价值</span>
                         </div>
                     </div>
 
@@ -224,17 +263,19 @@ data-lang-en="I am a curiosity-driven computer science learner with an ENFP pers
                             <span class="skill-tag">C</span>
                             <span class="skill-tag">HTML/CSS</span>
                             <span class="skill-tag">JavaScript</span>
-                            <span class="skill-tag">LLM</span>
-                            <span class="skill-tag">LangChain</span>
-                            <span class="skill-tag">RAG</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">WeChat Mini Program</span>
+                            <span class="skill-tag">AI Agent</span>
+                            <span class="skill-tag">MCP</span>
+                            <span class="skill-tag">Skill</span>
+                            <span class="skill-tag">Plan-and-Execute</span>
+                            <span class="skill-tag">LLM API</span>
+                            <span class="skill-tag">Streaming</span>
                             <span class="skill-tag">Prompt Engineering</span>
                             <span class="skill-tag">Git</span>
                             <span class="skill-tag">VS Code</span>
-                            <span class="skill-tag">Jupyter</span>
                             <span class="skill-tag">LaTeX</span>
-                            <span class="skill-tag">Pandas</span>
-                            <span class="skill-tag">Streamlit</span>
-                            <span class="skill-tag">Data Visualization</span>
+                            <span class="skill-tag">Canvas</span>
                         </div>
                     </div>
                 </div>
@@ -286,37 +327,37 @@ data-lang-en="I am a curiosity-driven computer science learner with an ENFP pers
                 </header>
                 <div class="project-filters" aria-label="项目筛选">
                     <button class="project-filter active" type="button" data-project-filter="all" data-lang-zh="全部" data-lang-en="All">全部</button>
-                    <button class="project-filter" type="button" data-project-filter="LLM">LLM</button>
+                    <button class="project-filter" type="button" data-project-filter="Agent">Agent</button>
                     <button class="project-filter" type="button" data-project-filter="Frontend">Frontend</button>
-                    <button class="project-filter" type="button" data-project-filter="Data">Data</button>
+                    <button class="project-filter" type="button" data-project-filter="LLM">LLM</button>
                 </div>
                 <div class="projects-grid">
-                    <article class="project-card" data-project-id="assistant" data-project-tags="Python LangChain RAG Streamlit LLM">
+                    <article class="project-card" data-project-id="agent" data-project-tags="Agent MCP Skill Prompt Frontend">
                         <div class="project-icon" aria-hidden="true">🤖</div>
-                        <h3 data-lang-zh="AI 对话助手" data-lang-en="AI Chat Assistant">AI 对话助手</h3>
-                        <p class="project-desc" data-lang-zh="基于大语言模型的智能对话系统，支持多轮对话、上下文记忆和个性化回复生成，集成 RAG 检索增强生成技术。" data-lang-en="LLM-powered conversational agent with multi-turn dialogue, context memory, and personalized response generation, integrating RAG technology.">基于大语言模型的智能对话系统，支持多轮对话、上下文记忆和个性化回复生成，集成 RAG 检索增强生成技术。</p>
+                        <h3 data-lang-zh="AI Agent 策略与效率工具实践" data-lang-en="AI Agent Strategy & Productivity Tools">AI Agent 策略与效率工具实践</h3>
+                        <p class="project-desc" data-lang-zh="围绕 Code Agent、MCP、Skill 与 Plan-and-Execute 流程，沉淀个人网站迭代、模板站、知识库与效率工具实践。" data-lang-en="Practiced Code Agent, MCP, Skills, and Plan-and-Execute workflows across website iteration, template sites, knowledge bases, and productivity tools.">围绕 Code Agent、MCP、Skill 与 Plan-and-Execute 流程，沉淀个人网站迭代、模板站、知识库与效率工具实践。</p>
                         <div class="project-tags">
-                            <span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">RAG</span><span class="tag">Streamlit</span>
+                            <span class="tag">Code Agent</span><span class="tag">MCP</span><span class="tag">Skill</span><span class="tag">Workflow</span>
                         </div>
-                        <button class="project-open" type="button" data-project-open="assistant" data-lang-zh="查看实验记录" data-lang-en="View Lab Notes">查看实验记录</button>
+                        <button class="project-open" type="button" data-project-open="agent" data-lang-zh="查看实验记录" data-lang-en="View Lab Notes">查看实验记录</button>
                     </article>
-                    <article class="project-card" data-project-id="website" data-project-tags="HTML CSS JavaScript Canvas Frontend">
-                        <div class="project-icon" aria-hidden="true">🌐</div>
-                        <h3 data-lang-zh="个人网站" data-lang-en="Personal Website">个人网站</h3>
-                        <p class="project-desc" data-lang-zh="响应式个人网站，采用实验室感视觉系统，支持中英双语切换，集成动态光场与摄影作品浏览交互。" data-lang-en="Responsive personal website with a lab-inspired visual system, bilingual CN/EN support, dynamic light-field hero, and photography gallery interactions.">响应式个人网站，采用实验室感视觉系统，支持中英双语切换，集成动态光场与摄影作品浏览交互。</p>
+                    <article class="project-card" data-project-id="companion" data-project-tags="React Frontend LLM Streaming WeChat">
+                        <div class="project-icon" aria-hidden="true">💬</div>
+                        <h3 data-lang-zh="情感陪伴大模型" data-lang-en="Empathetic Companion LLM">情感陪伴大模型</h3>
+                        <p class="project-desc" data-lang-zh="面向青少年情感支持场景，参与共情对话 Agent 产品设计，负责前端、小程序原型、流式输出与数据标注。" data-lang-en="Designed an empathetic conversational agent for adolescent emotional support, covering frontend, Mini Program prototype, streaming output, and data annotation.">面向青少年情感支持场景，参与共情对话 Agent 产品设计，负责前端、小程序原型、流式输出与数据标注。</p>
                         <div class="project-tags">
-                            <span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">Canvas</span><span class="tag">Light Field</span>
+                            <span class="tag">React 18</span><span class="tag">LLM Streaming</span><span class="tag">5000+ 标注</span><span class="tag">300+ 用户</span>
                         </div>
-                        <button class="project-open" type="button" data-project-open="website" data-lang-zh="查看实验记录" data-lang-en="View Lab Notes">查看实验记录</button>
+                        <button class="project-open" type="button" data-project-open="companion" data-lang-zh="查看实验记录" data-lang-en="View Lab Notes">查看实验记录</button>
                     </article>
-                    <article class="project-card" data-project-id="toolkit" data-project-tags="Python Pandas Matplotlib Jupyter Data">
-                        <div class="project-icon" aria-hidden="true">📊</div>
-                        <h3 data-lang-zh="数据分析工具箱" data-lang-en="Data Analysis Toolkit">数据分析工具箱</h3>
-                        <p class="project-desc" data-lang-zh="Python 数据处理与可视化工具集，支持多种数据源接入、自动化清洗流程和交互式图表生成，提升数据分析效率。" data-lang-en="Python data processing and visualization toolkit supporting multiple data sources, automated cleaning pipelines, and interactive chart generation.">Python 数据处理与可视化工具集，支持多种数据源接入、自动化清洗流程和交互式图表生成，提升数据分析效率。</p>
+                    <article class="project-card" data-project-id="narrative" data-project-tags="LLM Prompt Qwen ProjectLead">
+                        <div class="project-icon" aria-hidden="true">📚</div>
+                        <h3 data-lang-zh="多语言智能叙事引擎" data-lang-en="Multilingual Narrative Engine">多语言智能叙事引擎</h3>
+                        <p class="project-desc" data-lang-zh="基于 Qwen2.5 等开源大模型，构建中英日三语故事生成引擎，设计角色设定、情节约束与文化注入模板。" data-lang-en="Built a Chinese-English-Japanese story generation engine based on Qwen2.5 and similar models, with role, plot, and cultural prompt templates.">基于 Qwen2.5 等开源大模型，构建中英日三语故事生成引擎，设计角色设定、情节约束与文化注入模板。</p>
                         <div class="project-tags">
-                            <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">Jupyter</span>
+                            <span class="tag">Qwen2.5</span><span class="tag">Prompt</span><span class="tag">项目负责人</span><span class="tag">优秀评级</span>
                         </div>
-                        <button class="project-open" type="button" data-project-open="toolkit" data-lang-zh="查看实验记录" data-lang-en="View Lab Notes">查看实验记录</button>
+                        <button class="project-open" type="button" data-project-open="narrative" data-lang-zh="查看实验记录" data-lang-en="View Lab Notes">查看实验记录</button>
                     </article>
                 </div>
             </div>
@@ -435,12 +476,12 @@ data-lang-en="Focusing on landscape, travel, and documentary photography, record
                         <strong>NUS</strong>
                     </button>
                     <button class="journey-node" type="button" data-journey="photo" style="--x: 68%; --y: 64%;">
-                        <span>5000+</span>
-                        <strong data-lang-zh="摄影" data-lang-en="Photography">摄影</strong>
+                        <span>2025</span>
+                        <strong data-lang-zh="陪伴模型" data-lang-en="Companion LLM">陪伴模型</strong>
                     </button>
                     <button class="journey-node" type="button" data-journey="ai" style="--x: 82%; --y: 38%;">
-                        <span>AI</span>
-                        <strong data-lang-zh="应用探索" data-lang-en="Applied AI">应用探索</strong>
+                        <span>Agent</span>
+                        <strong data-lang-zh="效率工具" data-lang-en="Agent Tools">效率工具</strong>
                     </button>
                     <aside class="journey-card" id="journeyCard" aria-live="polite">
                         <span data-lang-zh="节点 01" data-lang-en="NODE 01">节点 01</span>
@@ -499,20 +540,20 @@ data-lang-en="Focusing on landscape, travel, and documentary photography, record
         <div class="container">
             <div class="stats-grid">
                 <div class="stat-item">
-                    <span class="stat-number"><span class="counter" data-target="2">0</span>+</span>
-                    <span class="stat-label" data-lang-zh="编程年限" data-lang-en="Years Coding">编程年限</span>
+                    <span class="stat-number"><span class="counter" data-target="89">0</span></span>
+                    <span class="stat-label" data-lang-zh="GPA / 100" data-lang-en="GPA / 100">GPA / 100</span>
                 </div>
                 <div class="stat-item">
-                    <span class="stat-number"><span class="counter" data-target="10">0</span>+</span>
-                    <span class="stat-label" data-lang-zh="项目经验" data-lang-en="Projects Done">项目经验</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number"><span class="counter" data-target="2">0</span></span>
-                    <span class="stat-label" data-lang-zh="学习国家" data-lang-en="Countries Studied">学习国家</span>
+                    <span class="stat-number"><span class="counter" data-target="14">0</span>%</span>
+                    <span class="stat-label" data-lang-zh="专业前列" data-lang-en="Top Ranking">专业前列</span>
                 </div>
                 <div class="stat-item">
                     <span class="stat-number"><span class="counter" data-target="5000">0</span>+</span>
-                    <span class="stat-label" data-lang-zh="摄影作品" data-lang-en="Photos Taken">摄影作品</span>
+                    <span class="stat-label" data-lang-zh="标注语料" data-lang-en="Annotated Utterances">标注语料</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number"><span class="counter" data-target="300">0</span>+</span>
+                    <span class="stat-label" data-lang-zh="试点用户" data-lang-en="Pilot Users">试点用户</span>
                 </div>
             </div>
         </div>
@@ -565,6 +606,7 @@ data-lang-en="Focusing on landscape, travel, and documentary photography, record
                 <button type="button" id="commandClose" aria-label="关闭">×</button>
             </div>
             <div class="command-list">
+                <button type="button" data-command-target="#console" data-lang-zh="打开履历控制台" data-lang-en="Open Resume Console">打开履历控制台</button>
                 <button type="button" data-command-target="#projects" data-lang-zh="跳转到项目工作台" data-lang-en="Open Project Workbench">跳转到项目工作台</button>
                 <button type="button" data-command-target="#mission" data-lang-zh="启动探索任务" data-lang-en="Launch Signal Mission">启动探索任务</button>
                 <button type="button" data-command-target="#gallery" data-lang-zh="进入摄影暗房" data-lang-en="Enter Photo Darkroom">进入摄影暗房</button>

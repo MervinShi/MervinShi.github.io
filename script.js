@@ -62,6 +62,10 @@ function applyLanguage(lang) {
   if (resumeLink) {
     resumeLink.href = lang === 'zh' ? './resume/Resume_CN.pdf' : './resume/Resume_EN.pdf';
   }
+  const consoleResumeLink = document.getElementById('consoleResumeLink');
+  if (consoleResumeLink) {
+    consoleResumeLink.href = lang === 'zh' ? './resume/Resume_CN.pdf' : './resume/Resume_EN.pdf';
+  }
 
   window.dispatchEvent(new CustomEvent('languagechanged', { detail: lang }));
 }
@@ -231,12 +235,12 @@ const heroTopics = {
   ai: {
     kicker: { zh: '信号 01', en: 'SIGNAL 01' },
     zh: {
-      title: 'AI 应用与交互系统',
-      body: '从大模型应用、RAG 到前端交互，把抽象算法转译成可使用的产品体验。',
+      title: 'AI Agent 与效率工具',
+      body: '围绕 Code Agent、MCP、Skill 和 Plan-and-Execute，把 AI 工具接入真实学习与开发工作流。',
     },
     en: {
-      title: 'AI Applications & Interaction Systems',
-      body: 'From LLM applications and RAG to frontend interaction, translating abstract algorithms into usable product experiences.',
+      title: 'AI Agents & Productivity Tools',
+      body: 'Working with Code Agents, MCP, Skills, and Plan-and-Execute to integrate AI tools into real learning and development workflows.',
     },
   },
   photo: {
@@ -254,11 +258,11 @@ const heroTopics = {
     kicker: { zh: '信号 03', en: 'SIGNAL 03' },
     zh: {
       title: 'HIT Shenzhen 工科底盘',
-      body: '在计算机科学训练中建立工程习惯，把知识、项目和表达连接起来。',
+      body: 'GPA 89/100，排名 84/609（前 13.8%），在多项目并行中保持稳定输出。',
     },
     en: {
       title: 'HIT Shenzhen Engineering Grounding',
-      body: 'Building engineering habits through computer science training, connecting knowledge, projects, and communication.',
+      body: 'GPA 89/100, rank 84/609 (top 13.8%), maintaining steady output across multiple parallel projects.',
     },
   },
   travel: {
@@ -275,58 +279,58 @@ const heroTopics = {
 };
 
 const projectNotes = {
-  assistant: {
+  agent: {
     zh: {
-      title: 'AI 对话助手',
-      summary: '面向多轮问答和知识检索的 LLM 应用实验。',
-      problem: '单轮问答难以保留上下文，知识回答也容易缺少来源和稳定性。',
-      method: '用 LangChain 组织调用链，结合 RAG 检索和 Streamlit 快速完成交互原型。',
-      result: '形成可演示的智能对话流程，支持上下文记忆和检索增强回复。',
-      reflection: '好的 AI 产品不只是调用模型，更要设计可解释、可控、可迭代的交互路径。',
+      title: 'AI Agent 策略与效率工具实践',
+      summary: '以个人网站、模板站和知识库为实践场景，探索 AI Agent 如何进入真实工作流。',
+      problem: 'AI 工具如果只停留在对话层，很难持续降低重复操作成本。',
+      method: '研究 Claude Code、Cursor、Harness 调度、MCP、Skill 与 Plan-and-Execute，并沉淀 Prompt / Workflow 模板。',
+      result: '完成个人网站多轮迭代、hit-ppt-templates 模板站、LLM-Wiki 个人知识库等实践。',
+      reflection: 'AI Agent 的价值在于把计划、工具调用、校验和修正形成稳定闭环。',
     },
     en: {
-      title: 'AI Chat Assistant',
-      summary: 'An LLM application experiment for multi-turn dialogue and knowledge retrieval.',
-      problem: 'Single-turn Q&A loses context easily, while knowledge responses often lack grounding and stability.',
-      method: 'Used LangChain to organize the chain, RAG for retrieval, and Streamlit for rapid interactive prototyping.',
-      result: 'Built a demonstrable chat flow with context memory and retrieval-augmented responses.',
-      reflection: 'A good AI product is not only a model call; it needs interpretable, controllable, and iterative interaction paths.',
+      title: 'AI Agent Strategy & Productivity Tools',
+      summary: 'Exploring how AI agents enter real workflows through website iteration, template sites, and knowledge bases.',
+      problem: 'AI tools that stay at the chat layer do not sustainably reduce repetitive work.',
+      method: 'Studied Claude Code, Cursor, harness scheduling, MCP, Skills, and Plan-and-Execute while building prompt/workflow templates.',
+      result: 'Iterated the personal website, built hit-ppt-templates, and created an LLM-Wiki personal knowledge base.',
+      reflection: 'The value of AI agents comes from closing the loop: plan, tool call, verify, and revise.',
     },
   },
-  website: {
+  companion: {
     zh: {
-      title: '个人网站',
-      summary: '把个人经历、项目和摄影整合成一个可探索的数字展馆。',
-      problem: '普通简历页信息完整但缺少记忆点，很难体现技术与审美的组合能力。',
-      method: '用原生 HTML/CSS/JS 构建多场景交互，包括光场首页、项目抽屉、命令面板和摄影故事。',
-      result: '网站从单向展示变成可探索体验，访客可以按兴趣进入不同内容路径。',
-      reflection: '个人网站应该像产品一样被设计：信息架构、动效节奏和视觉质感同样重要。',
+      title: '情感陪伴大模型',
+      summary: '面向青少年情感支持的共情对话 Agent 产品实践。',
+      problem: '情感支持产品既要响应及时，也要能稳定呈现共情、追踪状态并处理异常。',
+      method: '使用 React 18、React Router 和微信小程序原型搭建对话界面与情绪追踪仪表盘，对接大模型 API 流式输出。',
+      result: '标注 5000+ 条情感对话数据，辅助模型共情准确率提升 23%，系统试点 300+ 用户。',
+      reflection: 'AI 陪伴类产品需要把交互细节、数据质量和伦理敏感度放在同等重要的位置。',
     },
     en: {
-      title: 'Personal Website',
-      summary: 'A digital exhibition space combining personal experience, projects, and photography.',
-      problem: 'A standard resume page can be complete yet forgettable, failing to show both technical and aesthetic ability.',
-      method: 'Built native HTML/CSS/JS interactions: light-field hero, project drawer, command palette, and photo stories.',
-      result: 'Turned the website from passive reading into an exploratory experience with multiple entry paths.',
-      reflection: 'A personal website should be designed like a product: information architecture, motion rhythm, and visual texture all matter.',
+      title: 'Empathetic Companion LLM',
+      summary: 'An empathetic conversational agent product for adolescent emotional support.',
+      problem: 'Emotional-support products need timely responses, stable empathy, state tracking, and robust failure handling.',
+      method: 'Built chat and emotion-dashboard interfaces with React 18, React Router, and a WeChat Mini Program prototype; integrated streaming LLM APIs.',
+      result: 'Annotated 5,000+ emotional utterances, helped improve empathy accuracy by 23%, and supported a 300+ user pilot.',
+      reflection: 'AI companion products must treat interaction detail, data quality, and ethical sensitivity as equally important.',
     },
   },
-  toolkit: {
+  narrative: {
     zh: {
-      title: '数据分析工具箱',
-      summary: '面向数据清洗、分析和可视化的 Python 工具实验。',
-      problem: '重复的数据处理流程容易分散注意力，影响分析效率和结果复用。',
-      method: '用 Pandas 完成结构化处理，结合 Jupyter 和可视化库形成可复用模板。',
-      result: '沉淀出更稳定的数据处理流程，让分析工作更快进入判断和表达阶段。',
-      reflection: '数据工具的价值不只在计算，也在让思考路径更清晰。',
+      title: '多语言智能叙事引擎',
+      summary: '基于 Qwen2.5 等开源大模型的中、英、日三语故事生成系统。',
+      problem: '多语言故事生成容易出现事实不稳、文化适配不足和输出风格漂移。',
+      method: '设计角色设定、情节约束、文化注入等多层 Prompt 模板，对比 CoT、Few-shot 等策略。',
+      result: '组织 4 人团队完成系统研发，并从一致性、可读性、文化适配度等维度评测，项目获评优秀。',
+      reflection: 'Prompt 工程不只是提示词写作，也包含需求分析、评测标准和交付节奏管理。',
     },
     en: {
-      title: 'Data Analysis Toolkit',
-      summary: 'A Python toolkit experiment for cleaning, analysis, and visualization.',
-      problem: 'Repeated data processing routines distract from analysis and reduce reuse.',
-      method: 'Used Pandas for structured processing with Jupyter and visualization templates.',
-      result: 'Created a steadier workflow so analysis can move faster into judgment and communication.',
-      reflection: 'The value of a data tool is not just computation; it clarifies the thinking path.',
+      title: 'Multilingual Narrative Engine',
+      summary: 'A Chinese-English-Japanese story generation system based on Qwen2.5 and similar open models.',
+      problem: 'Multilingual story generation often suffers from unstable facts, weak cultural adaptation, and drifting style.',
+      method: 'Designed layered prompt templates for role setting, plot constraints, and cultural injection; compared CoT and few-shot strategies.',
+      result: 'Led a four-person team through development and evaluation across consistency, readability, and cultural adaptation; received an Excellent rating.',
+      reflection: 'Prompt engineering is not just writing prompts; it includes requirements analysis, evaluation design, and delivery management.',
     },
   },
 };
@@ -346,15 +350,15 @@ const journeyNotes = {
   },
   photo: {
     index: { zh: '节点 03', en: 'NODE 03' },
-    title: { zh: '摄影档案', en: 'Photography Archive' },
-    zh: '持续记录旅途与日常，用影像训练审美、耐心和对细节的敏感度。',
-    en: 'Continuously documenting journeys and daily life, using images to train taste, patience, and sensitivity to detail.',
+    title: { zh: '情感陪伴大模型', en: 'Empathetic Companion LLM' },
+    zh: '参与共情对话 Agent 产品设计，完成前端原型、流式输出对接和 5000+ 条数据标注。',
+    en: 'Designed an empathetic conversational agent with frontend prototypes, streaming integration, and 5,000+ annotated utterances.',
   },
   ai: {
     index: { zh: '节点 04', en: 'NODE 04' },
-    title: { zh: 'AI 应用探索', en: 'Applied AI' },
-    zh: '把大模型能力放进真实任务中，探索更自然、更可信的人机协作方式。',
-    en: 'Putting LLM capability into real tasks and exploring more natural, trustworthy human-AI collaboration.',
+    title: { zh: 'AI Agent 实践', en: 'AI Agent Practice' },
+    zh: '用个人网站、模板站和知识库验证 Agent 工作流，沉淀可复用 Prompt / Workflow 模板。',
+    en: 'Validated agent workflows through this website, template sites, and a knowledge base, producing reusable prompt/workflow templates.',
   },
 };
 
@@ -762,7 +766,7 @@ function initSceneDock() {
     button.addEventListener('click', () => setSceneMode(button.dataset.sceneMode));
   });
 
-  const sections = [...document.querySelectorAll('#about, #mission, #projects, #gallery, #journey')];
+  const sections = [...document.querySelectorAll('#about, #console, #mission, #projects, #gallery, #journey')];
   const observer = new IntersectionObserver(
     (entries) => {
       const active = entries
@@ -778,6 +782,14 @@ function initSceneDock() {
   sections.forEach((section) => observer.observe(section));
 
   setSceneMode(localStorage.getItem('siteSceneMode') || 'lacquer', false);
+}
+
+function initConsoleHub() {
+  document.querySelectorAll('[data-console-target]').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.querySelector(button.dataset.consoleTarget)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
 }
 
 function initMissionGame() {
@@ -1023,7 +1035,7 @@ function initProjectInteractions() {
       skillNodes.forEach((item) => item.classList.remove('active'));
       node.classList.add('active');
       const skill = node.dataset.skillFilter;
-      const mapped = skill === 'Frontend' ? 'Frontend' : skill === 'Data' ? 'Data' : skill;
+      const mapped = skill === 'React' ? 'Frontend' : skill === 'Prompt' ? 'LLM' : skill;
       applyFilter(mapped);
       document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -1202,6 +1214,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeroExplorer();
   initArchiveCards();
   initSceneDock();
+  initConsoleHub();
   initMissionGame();
   initProjectInteractions();
   initJourneyMap();
