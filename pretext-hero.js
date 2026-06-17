@@ -32,7 +32,7 @@ function drawGrid(ctx, width, height, dpr, time) {
   ctx.save();
   ctx.scale(dpr, dpr);
   ctx.lineWidth = 1;
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.045)';
+  ctx.strokeStyle = 'rgba(244, 241, 234, 0.04)';
 
   for (let x = -spacing + offset; x < width + spacing; x += spacing) {
     ctx.beginPath();
@@ -58,9 +58,9 @@ function drawBeams(ctx, width, height, dpr, time) {
   ctx.globalCompositeOperation = 'screen';
 
   const beam = ctx.createLinearGradient(sweep - 140, 0, sweep + 140, height);
-  beam.addColorStop(0, 'rgba(20, 241, 200, 0)');
-  beam.addColorStop(0.5, 'rgba(20, 241, 200, 0.13)');
-  beam.addColorStop(1, 'rgba(255, 177, 90, 0)');
+  beam.addColorStop(0, 'rgba(180, 154, 104, 0)');
+  beam.addColorStop(0.5, 'rgba(180, 154, 104, 0.12)');
+  beam.addColorStop(1, 'rgba(143, 47, 47, 0)');
 
   ctx.fillStyle = beam;
   ctx.beginPath();
@@ -109,9 +109,9 @@ export function initPretextHero() {
     const glowX = mouse.active ? mouse.x : width * 0.55;
     const glowY = mouse.active ? mouse.y : height * 0.42;
     const glow = ctx.createRadialGradient(glowX, glowY, 0, glowX, glowY, Math.max(width, height) * 0.55);
-    glow.addColorStop(0, 'rgba(20, 241, 200, 0.16)');
-    glow.addColorStop(0.42, 'rgba(255, 177, 90, 0.06)');
-    glow.addColorStop(1, 'rgba(20, 241, 200, 0)');
+    glow.addColorStop(0, 'rgba(180, 154, 104, 0.14)');
+    glow.addColorStop(0.42, 'rgba(143, 47, 47, 0.06)');
+    glow.addColorStop(1, 'rgba(180, 154, 104, 0)');
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, width, height);
 
@@ -133,7 +133,7 @@ export function initPretextHero() {
         const dy = p.y - other.y;
         const dist = Math.hypot(dx, dy);
         if (dist < LINE_DISTANCE) {
-          ctx.strokeStyle = `rgba(20, 241, 200, ${0.16 * (1 - dist / LINE_DISTANCE)})`;
+          ctx.strokeStyle = `rgba(180, 154, 104, ${0.14 * (1 - dist / LINE_DISTANCE)})`;
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
@@ -151,7 +151,7 @@ export function initPretextHero() {
         p.y += (mdy / mouseDist) * force * 10;
       }
 
-      ctx.fillStyle = 'rgba(238, 255, 249, 0.78)';
+      ctx.fillStyle = 'rgba(244, 241, 234, 0.72)';
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
       ctx.fill();

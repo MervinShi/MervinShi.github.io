@@ -126,8 +126,13 @@ function initMobileNav() {
 function initSmoothScroll() {
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', function (e) {
+      const href = this.getAttribute('href');
       e.preventDefault();
-      const target = document.querySelector(this.getAttribute('href'));
+      if (href === '#') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const target = document.querySelector(href);
       if (target) {
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
@@ -211,12 +216,172 @@ function initScrollAnimations() {
   );
 
   const targets = document.querySelectorAll(
-    '.interest-item, .education-card, .contact-item, .project-card, .gallery-item, .tech-stack-section, .skill-tags-section, .gallery-section-label',
+    '.interest-item, .education-card, .contact-item, .project-card, .gallery-item, .tech-stack-section, .skill-tags-section, .gallery-section-label, .archive-card, .skill-matrix, .journey-map',
   );
   targets.forEach((el) => {
     el.classList.add('animate-on-scroll');
     observer.observe(el);
   });
+}
+
+// ---------------------------------------------------------------------------
+// 7. Interactive Story Data
+// ---------------------------------------------------------------------------
+const heroTopics = {
+  ai: {
+    kicker: 'SIGNAL 01',
+    zh: {
+      title: 'AI 应用与交互系统',
+      body: '从大模型应用、RAG 到前端交互，把抽象算法转译成可使用的产品体验。',
+    },
+    en: {
+      title: 'AI Applications & Interaction Systems',
+      body: 'From LLM applications and RAG to frontend interaction, translating abstract algorithms into usable product experiences.',
+    },
+  },
+  photo: {
+    kicker: 'SIGNAL 02',
+    zh: {
+      title: '摄影作为观察方法',
+      body: '用镜头训练审美判断，把光影、构图与叙事节奏带进界面设计。',
+    },
+    en: {
+      title: 'Photography as a Way of Seeing',
+      body: 'Training visual judgment through the lens, bringing light, composition, and narrative rhythm into interface design.',
+    },
+  },
+  campus: {
+    kicker: 'SIGNAL 03',
+    zh: {
+      title: 'HIT Shenzhen 工科底盘',
+      body: '在计算机科学训练中建立工程习惯，把知识、项目和表达连接起来。',
+    },
+    en: {
+      title: 'HIT Shenzhen Engineering Grounding',
+      body: 'Building engineering habits through computer science training, connecting knowledge, projects, and communication.',
+    },
+  },
+  travel: {
+    kicker: 'SIGNAL 04',
+    zh: {
+      title: '旅行中的感知力',
+      body: '用移动的视角理解城市、文化与人，把经验转化成更立体的创造力。',
+    },
+    en: {
+      title: 'Perception Through Travel',
+      body: 'Understanding cities, cultures, and people through movement, turning experience into richer creative judgment.',
+    },
+  },
+};
+
+const projectNotes = {
+  assistant: {
+    zh: {
+      title: 'AI 对话助手',
+      summary: '面向多轮问答和知识检索的 LLM 应用实验。',
+      problem: '单轮问答难以保留上下文，知识回答也容易缺少来源和稳定性。',
+      method: '用 LangChain 组织调用链，结合 RAG 检索和 Streamlit 快速完成交互原型。',
+      result: '形成可演示的智能对话流程，支持上下文记忆和检索增强回复。',
+      reflection: '好的 AI 产品不只是调用模型，更要设计可解释、可控、可迭代的交互路径。',
+    },
+    en: {
+      title: 'AI Chat Assistant',
+      summary: 'An LLM application experiment for multi-turn dialogue and knowledge retrieval.',
+      problem: 'Single-turn Q&A loses context easily, while knowledge responses often lack grounding and stability.',
+      method: 'Used LangChain to organize the chain, RAG for retrieval, and Streamlit for rapid interactive prototyping.',
+      result: 'Built a demonstrable chat flow with context memory and retrieval-augmented responses.',
+      reflection: 'A good AI product is not only a model call; it needs interpretable, controllable, and iterative interaction paths.',
+    },
+  },
+  website: {
+    zh: {
+      title: '个人网站',
+      summary: '把个人经历、项目和摄影整合成一个可探索的数字展馆。',
+      problem: '普通简历页信息完整但缺少记忆点，很难体现技术与审美的组合能力。',
+      method: '用原生 HTML/CSS/JS 构建多场景交互，包括光场首页、项目抽屉、命令面板和摄影故事。',
+      result: '网站从单向展示变成可探索体验，访客可以按兴趣进入不同内容路径。',
+      reflection: '个人网站应该像产品一样被设计：信息架构、动效节奏和视觉质感同样重要。',
+    },
+    en: {
+      title: 'Personal Website',
+      summary: 'A digital exhibition space combining personal experience, projects, and photography.',
+      problem: 'A standard resume page can be complete yet forgettable, failing to show both technical and aesthetic ability.',
+      method: 'Built native HTML/CSS/JS interactions: light-field hero, project drawer, command palette, and photo stories.',
+      result: 'Turned the website from passive reading into an exploratory experience with multiple entry paths.',
+      reflection: 'A personal website should be designed like a product: information architecture, motion rhythm, and visual texture all matter.',
+    },
+  },
+  toolkit: {
+    zh: {
+      title: '数据分析工具箱',
+      summary: '面向数据清洗、分析和可视化的 Python 工具实验。',
+      problem: '重复的数据处理流程容易分散注意力，影响分析效率和结果复用。',
+      method: '用 Pandas 完成结构化处理，结合 Jupyter 和可视化库形成可复用模板。',
+      result: '沉淀出更稳定的数据处理流程，让分析工作更快进入判断和表达阶段。',
+      reflection: '数据工具的价值不只在计算，也在让思考路径更清晰。',
+    },
+    en: {
+      title: 'Data Analysis Toolkit',
+      summary: 'A Python toolkit experiment for cleaning, analysis, and visualization.',
+      problem: 'Repeated data processing routines distract from analysis and reduce reuse.',
+      method: 'Used Pandas for structured processing with Jupyter and visualization templates.',
+      result: 'Created a steadier workflow so analysis can move faster into judgment and communication.',
+      reflection: 'The value of a data tool is not just computation; it clarifies the thinking path.',
+    },
+  },
+};
+
+const journeyNotes = {
+  hit: {
+    index: 'NODE 01',
+    title: 'HIT Shenzhen',
+    zh: '在工科训练中搭建技术底盘，把课堂、项目和自学连接成稳定的成长系统。',
+    en: 'Building a technical foundation through engineering training, connecting classes, projects, and self-learning into a stable growth system.',
+  },
+  nus: {
+    index: 'NODE 02',
+    title: 'NUS Summer School',
+    zh: '在国际交流中观察不同学习方式，拓展计算机科学之外的协作和表达视角。',
+    en: 'Observing different learning modes through international exchange, expanding collaboration and communication beyond computer science.',
+  },
+  photo: {
+    index: 'NODE 03',
+    title: 'Photography Archive',
+    zh: '持续记录旅途与日常，用影像训练审美、耐心和对细节的敏感度。',
+    en: 'Continuously documenting journeys and daily life, using images to train taste, patience, and sensitivity to detail.',
+  },
+  ai: {
+    index: 'NODE 04',
+    title: 'Applied AI',
+    zh: '把大模型能力放进真实任务中，探索更自然、更可信的人机协作方式。',
+    en: 'Putting LLM capability into real tasks and exploring more natural, trustworthy human-AI collaboration.',
+  },
+};
+
+const photoStories = [
+  { key: '1.JPG', mood: 'SILVER AIR', zh: '一张适合慢慢看的风景，重点不是目的地，而是空气里的层次。', en: 'A landscape meant to be read slowly; the point is not the destination but the layers in the air.' },
+  { key: '2.JPG', mood: 'SOFT DISTANCE', zh: '远处的线条和近处的光，让画面像一段安静的停顿。', en: 'Distant lines and nearby light turn the frame into a quiet pause.' },
+  { key: '3.JPG', mood: 'VERTICAL NOTE', zh: '纵向构图把视线收紧，也让细节更像一枚标本。', en: 'The vertical frame tightens the gaze and makes details feel like a specimen.' },
+  { key: '4.JPG', mood: 'DARKROOM STUDY', zh: '更重的明暗关系，让照片接近暗房里的观察。', en: 'A heavier light-dark relationship brings the image close to a darkroom study.' },
+  { key: '5.JPG', mood: 'TRAVEL TRACE', zh: '旅途中偶然出现的秩序，是最值得保存的部分。', en: 'The accidental order found while traveling is often the part worth keeping.' },
+  { key: '6.JPG', mood: 'OPEN FRAME', zh: '宽幅画面给空间留白，也给观看者留下进入的余地。', en: 'The wide frame leaves room for space, and for the viewer to enter.' },
+  { key: '7.JPG', mood: 'QUIET VERTICAL', zh: '竖幅像一扇窄门，把日常切成更庄重的片段。', en: 'A vertical frame works like a narrow door, turning daily life into a more deliberate fragment.' },
+  { key: 'IMG_4449.JPG', mood: 'LATE LIGHT', zh: '光线变晚时，颜色会自动变得克制。', en: 'When the light gets late, color naturally becomes restrained.' },
+  { key: 'IMG_4450.JPG', mood: 'FIELD MEMORY', zh: '这类照片像记忆的索引，不解释，只提示。', en: 'This kind of photo works like an index of memory: it does not explain, it hints.' },
+  { key: 'IMG_4451.JPG', mood: 'CALM SURFACE', zh: '安静的表面下，藏着构图和等待。', en: 'Beneath the calm surface sit composition and waiting.' },
+  { key: 'IMG_8467.JPG', mood: 'EDGE OF DAY', zh: '日常边缘的光，比正中央的风景更有余味。', en: 'The light at the edge of a day often lasts longer than the central view.' },
+  { key: 'IMG_8469.JPG', mood: 'ROUTE MARK', zh: '旅行留下的不是地点清单，而是一串被光标记过的瞬间。', en: 'Travel leaves not a list of places but a sequence of moments marked by light.' },
+  { key: 'IMG_8961.JPG', mood: 'STILL SIGNAL', zh: '当画面足够安静，细节会自己发出信号。', en: 'When the frame is quiet enough, details begin to signal on their own.' },
+];
+
+const sceneModeLabels = {
+  lacquer: { zh: '已切换到漆光模式', en: 'Lacquer mode enabled' },
+  notebook: { zh: '已切换到手记模式', en: 'Notebook mode enabled' },
+  signal: { zh: '已切换到信号模式', en: 'Signal mode enabled' },
+};
+
+function localized(entry, key = 'body') {
+  return entry[currentLanguage]?.[key] || entry.zh?.[key] || '';
 }
 
 // ---------------------------------------------------------------------------
@@ -424,41 +589,360 @@ function scrollGallery(direction) {
   scroll.scrollBy({ left: direction * 380, behavior: 'smooth' });
 }
 
-// Lightbox
+// Story lightbox
 function openLightbox(src) {
+  const initialFile = src.split('/').pop();
+  let activeIndex = Math.max(0, photoStories.findIndex((item) => item.key === initialFile));
+
   const lb = document.createElement('div');
   lb.className = 'lightbox';
   lb.innerHTML = `
     <div class="lightbox-content">
-      <span class="lightbox-close" aria-label="关闭">&times;</span>
-      <img src="${src}" alt="Gallery Image">
+      <button class="lightbox-close" type="button" aria-label="关闭">&times;</button>
+      <button class="story-nav story-nav-prev" type="button" aria-label="上一张">‹</button>
+      <button class="story-nav story-nav-next" type="button" aria-label="下一张">›</button>
+      <img src="" alt="Gallery Image">
+      <aside class="photo-story">
+        <span></span>
+        <strong></strong>
+        <p></p>
+        <small></small>
+      </aside>
     </div>`;
 
   document.body.appendChild(lb);
   document.body.style.overflow = 'hidden';
 
+  const image = lb.querySelector('img');
+  const storyMood = lb.querySelector('.photo-story span');
+  const storyTitle = lb.querySelector('.photo-story strong');
+  const storyBody = lb.querySelector('.photo-story p');
+  const storyCount = lb.querySelector('.photo-story small');
+
+  function renderStory(index) {
+    activeIndex = (index + photoStories.length) % photoStories.length;
+    const story = photoStories[activeIndex];
+    image.src = `./images/${story.key}`;
+    storyMood.textContent = story.mood;
+    storyTitle.textContent = story.key;
+    storyBody.textContent = currentLanguage === 'zh' ? story.zh : story.en;
+    storyCount.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(photoStories.length).padStart(2, '0')}`;
+  }
+
   const close = () => {
     lb.remove();
     document.body.style.overflow = '';
+    document.removeEventListener('keydown', onKey);
+    window.removeEventListener('languagechanged', onLanguageChange);
   };
 
   lb.querySelector('.lightbox-close').addEventListener('click', close);
+  lb.querySelector('.story-nav-prev').addEventListener('click', () => renderStory(activeIndex - 1));
+  lb.querySelector('.story-nav-next').addEventListener('click', () => renderStory(activeIndex + 1));
   lb.addEventListener('click', (e) => {
     if (e.target === lb) close();
   });
 
-  // Close on Escape
   const onKey = (e) => {
-    if (e.key === 'Escape') {
-      close();
-      document.removeEventListener('keydown', onKey);
-    }
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') renderStory(activeIndex - 1);
+    if (e.key === 'ArrowRight') renderStory(activeIndex + 1);
+  };
+  const onLanguageChange = () => {
+    if (document.body.contains(lb)) renderStory(activeIndex);
+    else window.removeEventListener('languagechanged', onLanguageChange);
   };
   document.addEventListener('keydown', onKey);
+  window.addEventListener('languagechanged', onLanguageChange);
+  renderStory(activeIndex);
 }
 
 // ---------------------------------------------------------------------------
-// 11. Background Image Preloader
+// 11. Rich Interaction Layer
+// ---------------------------------------------------------------------------
+function showToast(message) {
+  const toast = document.getElementById('siteToast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add('visible');
+  clearTimeout(showToast.timeout);
+  showToast.timeout = setTimeout(() => toast.classList.remove('visible'), 2200);
+}
+
+function initScrollProgress() {
+  const progress = document.getElementById('scrollProgress');
+  if (!progress) return;
+
+  function update() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const value = max > 0 ? window.scrollY / max : 0;
+    progress.style.transform = `scaleX(${Math.min(1, Math.max(0, value))})`;
+  }
+
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+}
+
+function initHeroExplorer() {
+  const insight = document.getElementById('heroInsight');
+  const chips = document.querySelectorAll('.hero-orbit-chip[data-hero-topic]');
+  if (!insight || !chips.length) return;
+
+  function render(topicKey) {
+    const topic = heroTopics[topicKey] || heroTopics.ai;
+    insight.innerHTML = `
+      <span class="hero-insight-kicker">${topic.kicker}</span>
+      <strong>${localized(topic, 'title')}</strong>
+      <p>${localized(topic, 'body')}</p>
+    `;
+    chips.forEach((chip) => chip.classList.toggle('active', chip.dataset.heroTopic === topicKey));
+  }
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => render(chip.dataset.heroTopic));
+  });
+
+  window.addEventListener('languagechanged', () => {
+    const active = document.querySelector('.hero-orbit-chip.active')?.dataset.heroTopic || 'ai';
+    render(active);
+  });
+}
+
+function initArchiveCards() {
+  const cards = document.querySelectorAll('.archive-card');
+  cards.forEach((card) => {
+    card.addEventListener('click', () => {
+      cards.forEach((item) => item.classList.remove('active'));
+      card.classList.add('active');
+    });
+  });
+}
+
+function setSceneMode(mode, shouldToast = true) {
+  const selectedMode = sceneModeLabels[mode] ? mode : 'lacquer';
+  document.body.dataset.scene = selectedMode;
+  localStorage.setItem('siteSceneMode', selectedMode);
+  document.querySelectorAll('[data-scene-mode]').forEach((button) => {
+    button.classList.toggle('active', button.dataset.sceneMode === selectedMode);
+  });
+
+  if (shouldToast) {
+    const message = sceneModeLabels[selectedMode][currentLanguage === 'zh' ? 'zh' : 'en'];
+    showToast(message);
+  }
+}
+
+function initSceneDock() {
+  const dock = document.querySelector('.scene-dock');
+  if (!dock) return;
+
+  document.querySelectorAll('[data-scene-target]').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.querySelector(button.dataset.sceneTarget)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  document.querySelectorAll('[data-scene-mode]').forEach((button) => {
+    button.addEventListener('click', () => setSceneMode(button.dataset.sceneMode));
+  });
+
+  const sections = [...document.querySelectorAll('#about, #projects, #gallery, #journey')];
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const active = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!active) return;
+      document.querySelectorAll('[data-scene-target]').forEach((button) => {
+        button.classList.toggle('active', button.dataset.sceneTarget === `#${active.target.id}`);
+      });
+    },
+    { rootMargin: '-35% 0px -45%', threshold: [0.12, 0.35, 0.6] },
+  );
+  sections.forEach((section) => observer.observe(section));
+
+  setSceneMode(localStorage.getItem('siteSceneMode') || 'lacquer', false);
+}
+
+function initProjectInteractions() {
+  const drawer = document.getElementById('projectDrawer');
+  const close = document.getElementById('drawerClose');
+  const cards = document.querySelectorAll('.project-card[data-project-id]');
+  const filters = document.querySelectorAll('.project-filter[data-project-filter]');
+  const skillNodes = document.querySelectorAll('.skill-node[data-skill-filter]');
+  if (!drawer) return;
+  let selectedProjectId = null;
+
+  function openProject(id) {
+    const note = projectNotes[id];
+    if (!note) return;
+    selectedProjectId = id;
+    const lang = currentLanguage === 'en' ? 'en' : 'zh';
+    const content = note[lang];
+    document.getElementById('drawerTitle').textContent = content.title;
+    document.getElementById('drawerSummary').textContent = content.summary;
+    document.getElementById('drawerProblem').textContent = content.problem;
+    document.getElementById('drawerMethod').textContent = content.method;
+    document.getElementById('drawerResult').textContent = content.result;
+    document.getElementById('drawerReflection').textContent = content.reflection;
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('drawer-open');
+  }
+
+  function closeProject() {
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('drawer-open');
+    selectedProjectId = null;
+  }
+
+  function applyFilter(filter) {
+    cards.forEach((card) => {
+      const tags = card.dataset.projectTags || '';
+      const active = filter === 'all' || tags.toLowerCase().includes(filter.toLowerCase());
+      card.classList.toggle('dimmed', !active);
+    });
+    filters.forEach((button) => button.classList.toggle('active', button.dataset.projectFilter === filter));
+  }
+
+  document.querySelectorAll('[data-project-open]').forEach((button) => {
+    button.addEventListener('click', () => openProject(button.dataset.projectOpen));
+  });
+
+  filters.forEach((button) => {
+    button.addEventListener('click', () => applyFilter(button.dataset.projectFilter));
+  });
+
+  skillNodes.forEach((node) => {
+    node.addEventListener('click', () => {
+      skillNodes.forEach((item) => item.classList.remove('active'));
+      node.classList.add('active');
+      const skill = node.dataset.skillFilter;
+      const mapped = skill === 'Frontend' ? 'Frontend' : skill === 'Data' ? 'Data' : skill;
+      applyFilter(mapped);
+      document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  close?.addEventListener('click', closeProject);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeProject();
+  });
+  window.addEventListener('languagechanged', () => {
+    if (drawer.classList.contains('open') && selectedProjectId) openProject(selectedProjectId);
+  });
+}
+
+function initJourneyMap() {
+  const nodes = document.querySelectorAll('.journey-node[data-journey]');
+  const card = document.getElementById('journeyCard');
+  if (!nodes.length || !card) return;
+
+  function render(key) {
+    const note = journeyNotes[key] || journeyNotes.hit;
+    card.innerHTML = `
+      <span>${note.index}</span>
+      <strong>${note.title}</strong>
+      <p>${currentLanguage === 'zh' ? note.zh : note.en}</p>
+    `;
+    nodes.forEach((node) => node.classList.toggle('active', node.dataset.journey === key));
+  }
+
+  nodes.forEach((node) => {
+    node.addEventListener('click', () => render(node.dataset.journey));
+  });
+
+  window.addEventListener('languagechanged', () => {
+    const active = document.querySelector('.journey-node.active')?.dataset.journey || 'hit';
+    render(active);
+  });
+}
+
+function initCommandPalette() {
+  const palette = document.getElementById('commandPalette');
+  const close = document.getElementById('commandClose');
+  if (!palette) return;
+
+  function open() {
+    palette.classList.add('open');
+    palette.setAttribute('aria-hidden', 'false');
+    palette.querySelector('button[data-command-target], button[data-command-scene], button[data-command-action]')?.focus();
+  }
+
+  function hide() {
+    palette.classList.remove('open');
+    palette.setAttribute('aria-hidden', 'true');
+  }
+
+  document.querySelectorAll('[data-command-open]').forEach((trigger) => trigger.addEventListener('click', open));
+  close?.addEventListener('click', hide);
+  palette.addEventListener('click', (event) => {
+    if (event.target === palette) hide();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const key = event.key.toLowerCase();
+    if ((event.metaKey || event.ctrlKey) && key === 'k') {
+      event.preventDefault();
+      open();
+    }
+    if (key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+      event.preventDefault();
+      open();
+    }
+    if (event.key === 'Escape') hide();
+  });
+
+  palette.querySelectorAll('[data-command-target]').forEach((button) => {
+    button.addEventListener('click', () => {
+      hide();
+      document.querySelector(button.dataset.commandTarget)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  palette.querySelectorAll('[data-command-scene]').forEach((button) => {
+    button.addEventListener('click', () => {
+      hide();
+      setSceneMode(button.dataset.commandScene);
+    });
+  });
+
+  palette.querySelectorAll('[data-command-action]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const action = button.dataset.commandAction;
+      hide();
+      if (action === 'language') {
+        setLanguage(currentLanguage === 'zh' ? 'en' : 'zh');
+        showToast(currentLanguage === 'zh' ? '已切换为中文' : 'Switched to English');
+      }
+      if (action === 'copy-email') copyText('mervinshi66@gmail.com');
+    });
+  });
+}
+
+function copyText(value) {
+  const message = currentLanguage === 'zh' ? '已复制到剪贴板' : 'Copied to clipboard';
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(value).then(() => showToast(message)).catch(() => showToast(value));
+  } else {
+    showToast(value);
+  }
+}
+
+function initContactActions() {
+  document.querySelectorAll('.contact-item a[href^="mailto:"], .contact-link[href^="mailto:"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.altKey || event.metaKey || event.ctrlKey) return;
+      event.preventDefault();
+      copyText('mervinshi66@gmail.com');
+    });
+  });
+}
+
+// ---------------------------------------------------------------------------
+// 12. Background Image Preloader
 // ---------------------------------------------------------------------------
 function preloadBackground() {
   const img = new Image();
@@ -483,7 +967,7 @@ function preloadBackground() {
 }
 
 // ---------------------------------------------------------------------------
-// 12. Bootstrap
+// 13. Bootstrap
 // ---------------------------------------------------------------------------
 document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
@@ -495,5 +979,13 @@ document.addEventListener('DOMContentLoaded', () => {
   initCursorGlow();
   initStatsCounter();
   initGallery();
+  initScrollProgress();
+  initHeroExplorer();
+  initArchiveCards();
+  initSceneDock();
+  initProjectInteractions();
+  initJourneyMap();
+  initCommandPalette();
+  initContactActions();
   preloadBackground();
 });

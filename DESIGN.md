@@ -1,20 +1,20 @@
 # DESIGN.md — Mervin Shi Personal Site
 
-> Field Notes for an AI explorer: technical lab precision, photography warmth, and a restrained interactive hero.
+> Lacquered field notes for an AI explorer: blackroom photography, porcelain editorial surfaces, and restrained technical motion.
 > Inspired by the `awesome-design-md` method: define atmosphere, tokens, component states, layout rules, and guardrails in one readable document.
 
 ---
 
 ## 1. Visual Theme & Atmosphere
 
-**Design philosophy:** "A technical field notebook with a cinematic darkroom opening."
+**Design philosophy:** "A lacquer-black darkroom opening into a quiet editorial notebook."
 
-- The hero is dark, immersive, and image-led. It should feel like an AI lab projected over a photograph, not a generic gradient landing page.
-- Content sections use warm paper surfaces with subtle grid lines, like notes from experiments, travel, and projects.
-- Interaction should feel precise: small responsive light fields, crisp hairlines, clear hover affordances, and no noisy floating text.
+- The hero is dark, immersive, and image-led. It should feel like a curated blackroom print, not a generic technology landing page.
+- Content sections use porcelain-grey editorial surfaces with subtle grid lines, like field notes that have been art-directed.
+- Interaction should feel precise and expensive: small champagne light fields, crisp hairlines, lacquer-red emphasis, and no noisy floating text.
 - The personal identity blends three signals: AI systems, computer science study, and photography/travel.
 
-**Atmosphere keywords:** cinematic, field-notes, technical, warm, precise, exploratory.
+**Atmosphere keywords:** cinematic, editorial, lacquered, quiet luxury, technical, exploratory.
 
 ---
 
@@ -22,25 +22,25 @@
 
 | Token | Hex / Value | Role |
 | --- | --- | --- |
-| `--color-dark-bg` | `#07110f` | Hero, stats, footer canvas |
-| `--color-dark-surface` | `#111d19` | Dark gallery and dark elevated areas |
-| `--color-dark-text` | `#f8f3e9` | Primary text on dark |
-| `--color-dark-accent` | `#14f1c8` | Technical signal, CTA, active nav |
-| `--color-bg-primary` | `#f7f4ee` | Warm paper page background |
-| `--color-bg-secondary` | `#ebe6db` | Alternate section background |
-| `--color-bg-elevated` | `rgba(255,251,242,0.9)` | Card surfaces |
-| `--color-text-primary` | `#171a17` | Main copy |
-| `--color-text-secondary` | `#5e645e` | Supporting copy |
-| `--color-accent` | `#0aa889` | Light-surface accent |
-| `--color-accent-hover` | `#067a65` | Light-surface hover accent |
-| `--color-warm-amber` | `#ffb15a` | Photography warmth and secondary glow |
-| `--color-border-light` | `rgba(23,26,23,0.12)` | Card and section hairlines |
+| `--color-dark-bg` | `#090908` | Hero, stats, footer canvas |
+| `--color-dark-surface` | `#161714` | Dark gallery and dark elevated areas |
+| `--color-dark-text` | `#f4f1ea` | Primary text on dark |
+| `--color-dark-accent` | `#b49a68` | Champagne light, active nav, primary dark-surface CTA |
+| `--color-bg-primary` | `#f3f2ee` | Porcelain page background |
+| `--color-bg-secondary` | `#e7e4dc` | Alternate section background |
+| `--color-bg-elevated` | `rgba(251,250,246,0.92)` | Card surfaces |
+| `--color-text-primary` | `#171614` | Main copy |
+| `--color-text-secondary` | `#605d56` | Supporting copy |
+| `--color-accent` | `#8f2f2f` | Lacquer-red light-surface accent |
+| `--color-accent-hover` | `#6f2225` | Lacquer-red hover accent |
+| `--color-cool-teal` | `#355f57` | Oxidized-green secondary accent |
+| `--color-border-light` | `rgba(23,22,20,0.12)` | Card and section hairlines |
 
 **Usage rules**
 
-- Reserve bright cyan-green for primary action, active state, hero light, and technical indicators.
-- Use amber sparingly as warmth in gradients and hero light, never as a second CTA color.
-- Use warm paper backgrounds for readability and contrast against the dark hero.
+- Reserve champagne gold for dark-surface primary action, active nav, and hero light.
+- Use lacquer red for editorial emphasis on light surfaces, card accents, and focused hover states.
+- Keep oxidized green secondary and quiet. It should cool the palette, not become the brand color.
 
 ---
 
@@ -66,9 +66,16 @@
 ### Navigation
 
 - Fixed dark translucent bar.
-- Logo uses mono uppercase with a glowing cyan dot.
-- Active and hover nav states use cyan-green with a subtle translucent fill.
+- Logo uses mono uppercase with a muted champagne dot.
+- Active and hover nav states use champagne with a subtle translucent fill.
 - Mobile drawer keeps the same dark surface and large touch targets.
+
+### Scene Dock
+
+- A fixed bottom dock acts as the multi-interface switcher.
+- Scene links jump between Archive, Workbench, Darkroom, and Journey.
+- Mode buttons change the whole surface mood: lacquer, notebook, and signal.
+- The dock must stay compact and glassy; it is a control surface, not a footer.
 
 ### Hero
 
@@ -76,12 +83,13 @@
 - Canvas is non-textual: grid, particles, connective lines, sweep beam, and pointer-responsive light.
 - The removed Pretext-style floating text should not return. Tagline belongs in normal DOM text, not canvas.
 - Hero text is left-aligned to feel editorial and confident.
+- Hero topic chips reveal contextual insight cards. These should feel like signal tabs, not marketing badges.
 
 ### Buttons
 
 - Radius: `6px`.
-- Primary button: cyan-green fill, dark text, soft cyan glow.
-- Hover: brighter cyan fill and increased glow.
+- Primary button: champagne fill, dark text, soft warm glow.
+- Hover: brighter champagne fill and increased but restrained glow.
 - Avoid pill CTAs except for inline contact chips.
 
 ### Cards
@@ -96,13 +104,31 @@
 
 - Small mono labels.
 - Pill shape is allowed for compact tags only.
-- Hover flips to dark fill with cyan text.
+- Hover flips to dark fill with champagne text.
 
 ### Gallery
 
 - Gallery shell is dark, like a contact sheet or darkroom tray.
 - Photos use 8px radius, hairline border, and subtle scale on hover.
-- Lightbox uses dark overlay and large contained image.
+- Lightbox uses dark overlay, large contained image, arrow navigation, and a compact story card with mood metadata and image count.
+
+### Command Palette
+
+- Invoked by `/`, `Cmd/Ctrl+K`, or the hero secondary button.
+- Dark modal surface with champagne hover rows.
+- Commands should perform direct actions: jump to project workbench, open photo darkroom, view journey map, switch scene mode, switch language, copy email.
+
+### Project Drawer
+
+- Project cards open a right-side lab-note drawer.
+- Drawer sections are fixed: Problem, Method, Result, Reflection.
+- The drawer is dark, dense, and textual; it should feel like an engineering notebook, not a modal advertisement.
+
+### Journey Map
+
+- Full dark section with map-like coordinate nodes.
+- Nodes reveal short story cards and light up with champagne borders.
+- The map should show personal trajectory, not literal geography.
 
 ---
 
@@ -113,6 +139,7 @@
 - Section headers are left-aligned, with a compact icon tile and a bottom hairline.
 - About copy is intentionally large and editorial.
 - Cards should not nest inside other cards.
+- Interaction-heavy sections should use their own spatial model: matrix, drawer, map, command panel, contact sheet.
 
 ---
 
@@ -122,6 +149,9 @@
 - Scroll reveal is subtle: opacity + small translateY only.
 - Hover motion should be crisp and purposeful; no decorative bouncing except the scroll arrow.
 - Respect `prefers-reduced-motion`: keep content visible and avoid motion-heavy effects.
+- Keyboard interaction matters: command palette supports `/`, `Cmd/Ctrl+K`, and Escape.
+- Photography stories support Escape plus left/right arrow keys.
+- Small feedback moments use toast messages instead of blocking alerts.
 
 ---
 
@@ -133,14 +163,16 @@
 - Use hairlines, small mono metadata, and controlled hover states.
 - Let photography provide visual richness instead of adding generic decorative shapes.
 - Keep contact and resume actions obvious.
+- Turn content into scenes: archive drawer, workbench, matrix, contact sheet, journey map.
 
 ### Don't
 
 - Don't bring back floating canvas text.
 - Don't use purple/blue gradient hero art or generic SaaS card stacks.
 - Don't over-round cards; cards stay at 8px.
-- Don't make the page monochrome. The warm paper, cyan signal, and amber photo warmth should all remain visible.
+- Don't make the page monochrome. Porcelain grey, lacquer red, oxidized green, and champagne light should all remain visible but restrained.
 - Don't let text overlap or depend on viewport-width font scaling.
+- Don't add playful game-like interactions that break the quiet luxury tone.
 
 ---
 
