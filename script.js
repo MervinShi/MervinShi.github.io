@@ -216,7 +216,7 @@ function initScrollAnimations() {
   );
 
   const targets = document.querySelectorAll(
-    '.interest-item, .education-card, .contact-item, .project-card, .gallery-item, .tech-stack-section, .skill-tags-section, .gallery-section-label, .archive-card, .skill-matrix, .journey-map',
+    '.interest-item, .education-card, .contact-item, .project-card, .gallery-item, .tech-stack-section, .skill-tags-section, .gallery-section-label, .archive-card, .skill-matrix, .mission-shell, .journey-map',
   );
   targets.forEach((el) => {
     el.classList.add('animate-on-scroll');
@@ -229,7 +229,7 @@ function initScrollAnimations() {
 // ---------------------------------------------------------------------------
 const heroTopics = {
   ai: {
-    kicker: 'SIGNAL 01',
+    kicker: { zh: '信号 01', en: 'SIGNAL 01' },
     zh: {
       title: 'AI 应用与交互系统',
       body: '从大模型应用、RAG 到前端交互，把抽象算法转译成可使用的产品体验。',
@@ -240,7 +240,7 @@ const heroTopics = {
     },
   },
   photo: {
-    kicker: 'SIGNAL 02',
+    kicker: { zh: '信号 02', en: 'SIGNAL 02' },
     zh: {
       title: '摄影作为观察方法',
       body: '用镜头训练审美判断，把光影、构图与叙事节奏带进界面设计。',
@@ -251,7 +251,7 @@ const heroTopics = {
     },
   },
   campus: {
-    kicker: 'SIGNAL 03',
+    kicker: { zh: '信号 03', en: 'SIGNAL 03' },
     zh: {
       title: 'HIT Shenzhen 工科底盘',
       body: '在计算机科学训练中建立工程习惯，把知识、项目和表达连接起来。',
@@ -262,7 +262,7 @@ const heroTopics = {
     },
   },
   travel: {
-    kicker: 'SIGNAL 04',
+    kicker: { zh: '信号 04', en: 'SIGNAL 04' },
     zh: {
       title: '旅行中的感知力',
       body: '用移动的视角理解城市、文化与人，把经验转化成更立体的创造力。',
@@ -333,51 +333,66 @@ const projectNotes = {
 
 const journeyNotes = {
   hit: {
-    index: 'NODE 01',
+    index: { zh: '节点 01', en: 'NODE 01' },
     title: 'HIT Shenzhen',
     zh: '在工科训练中搭建技术底盘，把课堂、项目和自学连接成稳定的成长系统。',
     en: 'Building a technical foundation through engineering training, connecting classes, projects, and self-learning into a stable growth system.',
   },
   nus: {
-    index: 'NODE 02',
+    index: { zh: '节点 02', en: 'NODE 02' },
     title: 'NUS Summer School',
     zh: '在国际交流中观察不同学习方式，拓展计算机科学之外的协作和表达视角。',
     en: 'Observing different learning modes through international exchange, expanding collaboration and communication beyond computer science.',
   },
   photo: {
-    index: 'NODE 03',
-    title: 'Photography Archive',
+    index: { zh: '节点 03', en: 'NODE 03' },
+    title: { zh: '摄影档案', en: 'Photography Archive' },
     zh: '持续记录旅途与日常，用影像训练审美、耐心和对细节的敏感度。',
     en: 'Continuously documenting journeys and daily life, using images to train taste, patience, and sensitivity to detail.',
   },
   ai: {
-    index: 'NODE 04',
-    title: 'Applied AI',
+    index: { zh: '节点 04', en: 'NODE 04' },
+    title: { zh: 'AI 应用探索', en: 'Applied AI' },
     zh: '把大模型能力放进真实任务中，探索更自然、更可信的人机协作方式。',
     en: 'Putting LLM capability into real tasks and exploring more natural, trustworthy human-AI collaboration.',
   },
 };
 
 const photoStories = [
-  { key: '1.JPG', mood: 'SILVER AIR', zh: '一张适合慢慢看的风景，重点不是目的地，而是空气里的层次。', en: 'A landscape meant to be read slowly; the point is not the destination but the layers in the air.' },
-  { key: '2.JPG', mood: 'SOFT DISTANCE', zh: '远处的线条和近处的光，让画面像一段安静的停顿。', en: 'Distant lines and nearby light turn the frame into a quiet pause.' },
-  { key: '3.JPG', mood: 'VERTICAL NOTE', zh: '纵向构图把视线收紧，也让细节更像一枚标本。', en: 'The vertical frame tightens the gaze and makes details feel like a specimen.' },
-  { key: '4.JPG', mood: 'DARKROOM STUDY', zh: '更重的明暗关系，让照片接近暗房里的观察。', en: 'A heavier light-dark relationship brings the image close to a darkroom study.' },
-  { key: '5.JPG', mood: 'TRAVEL TRACE', zh: '旅途中偶然出现的秩序，是最值得保存的部分。', en: 'The accidental order found while traveling is often the part worth keeping.' },
-  { key: '6.JPG', mood: 'OPEN FRAME', zh: '宽幅画面给空间留白，也给观看者留下进入的余地。', en: 'The wide frame leaves room for space, and for the viewer to enter.' },
-  { key: '7.JPG', mood: 'QUIET VERTICAL', zh: '竖幅像一扇窄门，把日常切成更庄重的片段。', en: 'A vertical frame works like a narrow door, turning daily life into a more deliberate fragment.' },
-  { key: 'IMG_4449.JPG', mood: 'LATE LIGHT', zh: '光线变晚时，颜色会自动变得克制。', en: 'When the light gets late, color naturally becomes restrained.' },
-  { key: 'IMG_4450.JPG', mood: 'FIELD MEMORY', zh: '这类照片像记忆的索引，不解释，只提示。', en: 'This kind of photo works like an index of memory: it does not explain, it hints.' },
-  { key: 'IMG_4451.JPG', mood: 'CALM SURFACE', zh: '安静的表面下，藏着构图和等待。', en: 'Beneath the calm surface sit composition and waiting.' },
-  { key: 'IMG_8467.JPG', mood: 'EDGE OF DAY', zh: '日常边缘的光，比正中央的风景更有余味。', en: 'The light at the edge of a day often lasts longer than the central view.' },
-  { key: 'IMG_8469.JPG', mood: 'ROUTE MARK', zh: '旅行留下的不是地点清单，而是一串被光标记过的瞬间。', en: 'Travel leaves not a list of places but a sequence of moments marked by light.' },
-  { key: 'IMG_8961.JPG', mood: 'STILL SIGNAL', zh: '当画面足够安静，细节会自己发出信号。', en: 'When the frame is quiet enough, details begin to signal on their own.' },
+  { key: '1.JPG', mood: { zh: '银色空气', en: 'SILVER AIR' }, zh: '一张适合慢慢看的风景，重点不是目的地，而是空气里的层次。', en: 'A landscape meant to be read slowly; the point is not the destination but the layers in the air.' },
+  { key: '2.JPG', mood: { zh: '柔软远方', en: 'SOFT DISTANCE' }, zh: '远处的线条和近处的光，让画面像一段安静的停顿。', en: 'Distant lines and nearby light turn the frame into a quiet pause.' },
+  { key: '3.JPG', mood: { zh: '纵向手记', en: 'VERTICAL NOTE' }, zh: '纵向构图把视线收紧，也让细节更像一枚标本。', en: 'The vertical frame tightens the gaze and makes details feel like a specimen.' },
+  { key: '4.JPG', mood: { zh: '暗房观察', en: 'DARKROOM STUDY' }, zh: '更重的明暗关系，让照片接近暗房里的观察。', en: 'A heavier light-dark relationship brings the image close to a darkroom study.' },
+  { key: '5.JPG', mood: { zh: '旅途痕迹', en: 'TRAVEL TRACE' }, zh: '旅途中偶然出现的秩序，是最值得保存的部分。', en: 'The accidental order found while traveling is often the part worth keeping.' },
+  { key: '6.JPG', mood: { zh: '开放画幅', en: 'OPEN FRAME' }, zh: '宽幅画面给空间留白，也给观看者留下进入的余地。', en: 'The wide frame leaves room for space, and for the viewer to enter.' },
+  { key: '7.JPG', mood: { zh: '安静竖幅', en: 'QUIET VERTICAL' }, zh: '竖幅像一扇窄门，把日常切成更庄重的片段。', en: 'A vertical frame works like a narrow door, turning daily life into a more deliberate fragment.' },
+  { key: 'IMG_4449.JPG', mood: { zh: '晚来之光', en: 'LATE LIGHT' }, zh: '光线变晚时，颜色会自动变得克制。', en: 'When the light gets late, color naturally becomes restrained.' },
+  { key: 'IMG_4450.JPG', mood: { zh: '旷野记忆', en: 'FIELD MEMORY' }, zh: '这类照片像记忆的索引，不解释，只提示。', en: 'This kind of photo works like an index of memory: it does not explain, it hints.' },
+  { key: 'IMG_4451.JPG', mood: { zh: '平静表面', en: 'CALM SURFACE' }, zh: '安静的表面下，藏着构图和等待。', en: 'Beneath the calm surface sit composition and waiting.' },
+  { key: 'IMG_8467.JPG', mood: { zh: '日常边缘', en: 'EDGE OF DAY' }, zh: '日常边缘的光，比正中央的风景更有余味。', en: 'The light at the edge of a day often lasts longer than the central view.' },
+  { key: 'IMG_8469.JPG', mood: { zh: '路线标记', en: 'ROUTE MARK' }, zh: '旅行留下的不是地点清单，而是一串被光标记过的瞬间。', en: 'Travel leaves not a list of places but a sequence of moments marked by light.' },
+  { key: 'IMG_8961.JPG', mood: { zh: '静止信号', en: 'STILL SIGNAL' }, zh: '当画面足够安静，细节会自己发出信号。', en: 'When the frame is quiet enough, details begin to signal on their own.' },
 ];
 
 const sceneModeLabels = {
   lacquer: { zh: '已切换到漆光模式', en: 'Lacquer mode enabled' },
   notebook: { zh: '已切换到手记模式', en: 'Notebook mode enabled' },
   signal: { zh: '已切换到信号模式', en: 'Signal mode enabled' },
+};
+
+const missionSignalLabels = {
+  ai: { zh: 'AI 信号已收集', en: 'AI signal collected' },
+  photo: { zh: '影像信号已收集', en: 'Image signal collected' },
+  campus: { zh: '校园信号已收集', en: 'Campus signal collected' },
+  travel: { zh: '旅途信号已收集', en: 'Journey signal collected' },
+  complete: { zh: '探索任务完成，完整地图已解锁', en: 'Mission complete. Full map unlocked.' },
+};
+
+const missionCanvasLabels = {
+  ai: { zh: 'AI', en: 'AI' },
+  photo: { zh: '影像', en: 'PHOTO' },
+  campus: { zh: '校园', en: 'CAMPUS' },
+  travel: { zh: '旅途', en: 'TRAVEL' },
 };
 
 function localized(entry, key = 'body') {
@@ -623,7 +638,7 @@ function openLightbox(src) {
     activeIndex = (index + photoStories.length) % photoStories.length;
     const story = photoStories[activeIndex];
     image.src = `./images/${story.key}`;
-    storyMood.textContent = story.mood;
+    storyMood.textContent = story.mood[currentLanguage === 'zh' ? 'zh' : 'en'];
     storyTitle.textContent = story.key;
     storyBody.textContent = currentLanguage === 'zh' ? story.zh : story.en;
     storyCount.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(photoStories.length).padStart(2, '0')}`;
@@ -692,7 +707,7 @@ function initHeroExplorer() {
   function render(topicKey) {
     const topic = heroTopics[topicKey] || heroTopics.ai;
     insight.innerHTML = `
-      <span class="hero-insight-kicker">${topic.kicker}</span>
+      <span class="hero-insight-kicker">${topic.kicker[currentLanguage === 'zh' ? 'zh' : 'en']}</span>
       <strong>${localized(topic, 'title')}</strong>
       <p>${localized(topic, 'body')}</p>
     `;
@@ -747,7 +762,7 @@ function initSceneDock() {
     button.addEventListener('click', () => setSceneMode(button.dataset.sceneMode));
   });
 
-  const sections = [...document.querySelectorAll('#about, #projects, #gallery, #journey')];
+  const sections = [...document.querySelectorAll('#about, #mission, #projects, #gallery, #journey')];
   const observer = new IntersectionObserver(
     (entries) => {
       const active = entries
@@ -763,6 +778,194 @@ function initSceneDock() {
   sections.forEach((section) => observer.observe(section));
 
   setSceneMode(localStorage.getItem('siteSceneMode') || 'lacquer', false);
+}
+
+function initMissionGame() {
+  const canvas = document.getElementById('missionCanvas');
+  if (!canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  const startButton = document.getElementById('missionStart');
+  const resetButton = document.getElementById('missionReset');
+  const energyEl = document.getElementById('missionEnergy');
+  const scoreEl = document.getElementById('missionScore');
+  const inventory = document.querySelectorAll('.mission-inventory [data-signal]');
+  const signals = [
+    { id: 'ai', x: 0.18, y: 0.28, color: '#b49a68' },
+    { id: 'photo', x: 0.76, y: 0.24, color: '#8f2f2f' },
+    { id: 'campus', x: 0.68, y: 0.72, color: '#355f57' },
+    { id: 'travel', x: 0.28, y: 0.74, color: '#f4f1ea' },
+  ];
+  const keys = new Set();
+  const probe = { x: canvas.width * 0.5, y: canvas.height * 0.52, targetX: null, targetY: null };
+  let running = false;
+  let collected = new Set(JSON.parse(localStorage.getItem('missionSignals') || '[]'));
+  let energy = 100;
+  let frame = 0;
+
+  function syncHud() {
+    energyEl.textContent = String(Math.max(0, Math.round(energy)));
+    scoreEl.textContent = `${collected.size}/4`;
+    inventory.forEach((item) => item.classList.toggle('collected', collected.has(item.dataset.signal)));
+    document.body.classList.toggle('mission-complete', collected.size === signals.length);
+    localStorage.setItem('missionSignals', JSON.stringify([...collected]));
+  }
+
+  function reset() {
+    collected = new Set();
+    energy = 100;
+    probe.x = canvas.width * 0.5;
+    probe.y = canvas.height * 0.52;
+    probe.targetX = null;
+    probe.targetY = null;
+    syncHud();
+  }
+
+  function drawGrid(time) {
+    ctx.fillStyle = '#090908';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = 'rgba(244, 241, 234, 0.08)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= canvas.width; x += 36) {
+      ctx.beginPath();
+      ctx.moveTo(x + Math.sin(time / 900 + x) * 2, 0);
+      ctx.lineTo(x, canvas.height);
+      ctx.stroke();
+    }
+    for (let y = 0; y <= canvas.height; y += 36) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(canvas.width, y + Math.cos(time / 1000 + y) * 2);
+      ctx.stroke();
+    }
+  }
+
+  function drawSignals(time) {
+    signals.forEach((signal) => {
+      const x = signal.x * canvas.width;
+      const y = signal.y * canvas.height;
+      const isCollected = collected.has(signal.id);
+      const pulse = 8 + Math.sin(time / 240 + x) * 3;
+      ctx.beginPath();
+      ctx.arc(x, y, isCollected ? 9 : pulse, 0, Math.PI * 2);
+      ctx.fillStyle = isCollected ? 'rgba(244,241,234,0.22)' : signal.color;
+      ctx.fill();
+      ctx.strokeStyle = isCollected ? 'rgba(244,241,234,0.38)' : 'rgba(244,241,234,0.68)';
+      ctx.stroke();
+      ctx.font = '12px monospace';
+      ctx.fillStyle = 'rgba(244,241,234,0.78)';
+      ctx.fillText(missionCanvasLabels[signal.id][currentLanguage === 'zh' ? 'zh' : 'en'], x + 14, y - 12);
+    });
+  }
+
+  function drawProbe(time) {
+    ctx.save();
+    ctx.translate(probe.x, probe.y);
+    ctx.rotate(time / 760);
+    ctx.strokeStyle = '#b49a68';
+    ctx.fillStyle = 'rgba(180,154,104,0.28)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, -16);
+    ctx.lineTo(13, 10);
+    ctx.lineTo(-13, 10);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.beginPath();
+    ctx.arc(probe.x, probe.y, 26 + Math.sin(time / 180) * 4, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(180,154,104,0.24)';
+    ctx.stroke();
+  }
+
+  function moveProbe() {
+    const speed = 3.6;
+    let dx = 0;
+    let dy = 0;
+    if (keys.has('arrowleft') || keys.has('a')) dx -= speed;
+    if (keys.has('arrowright') || keys.has('d')) dx += speed;
+    if (keys.has('arrowup') || keys.has('w')) dy -= speed;
+    if (keys.has('arrowdown') || keys.has('s')) dy += speed;
+
+    if (probe.targetX !== null && !dx && !dy) {
+      const tx = probe.targetX - probe.x;
+      const ty = probe.targetY - probe.y;
+      const distance = Math.hypot(tx, ty);
+      if (distance > 4) {
+        dx = (tx / distance) * speed;
+        dy = (ty / distance) * speed;
+      } else {
+        probe.targetX = null;
+        probe.targetY = null;
+      }
+    }
+
+    probe.x = Math.max(20, Math.min(canvas.width - 20, probe.x + dx));
+    probe.y = Math.max(20, Math.min(canvas.height - 20, probe.y + dy));
+    if ((dx || dy) && running) energy = Math.max(0, energy - 0.015);
+  }
+
+  function collectSignals() {
+    signals.forEach((signal) => {
+      if (collected.has(signal.id)) return;
+      const distance = Math.hypot(probe.x - signal.x * canvas.width, probe.y - signal.y * canvas.height);
+      if (distance < 30) {
+        collected.add(signal.id);
+        energy = Math.min(100, energy + 8);
+        showToast(missionSignalLabels[signal.id][currentLanguage === 'zh' ? 'zh' : 'en']);
+        if (collected.size === signals.length) showToast(missionSignalLabels.complete[currentLanguage === 'zh' ? 'zh' : 'en']);
+      }
+    });
+  }
+
+  function tick(time) {
+    frame = requestAnimationFrame(tick);
+    if (running) {
+      moveProbe();
+      collectSignals();
+    }
+    drawGrid(time);
+    drawSignals(time);
+    drawProbe(time);
+    syncHud();
+  }
+
+  startButton?.addEventListener('click', () => {
+    running = !running;
+    startButton.textContent = running
+      ? (currentLanguage === 'zh' ? '暂停任务' : 'Pause Mission')
+      : (currentLanguage === 'zh' ? '继续任务' : 'Resume Mission');
+  });
+  resetButton?.addEventListener('click', reset);
+  canvas.addEventListener('click', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    probe.targetX = ((event.clientX - rect.left) / rect.width) * canvas.width;
+    probe.targetY = ((event.clientY - rect.top) / rect.height) * canvas.height;
+    running = true;
+    if (startButton) startButton.textContent = currentLanguage === 'zh' ? '暂停任务' : 'Pause Mission';
+  });
+  document.addEventListener('keydown', (event) => {
+    const key = event.key.toLowerCase();
+    if (['arrowleft', 'arrowright', 'arrowup', 'arrowdown', 'w', 'a', 's', 'd'].includes(key)) {
+      keys.add(key);
+      running = true;
+      if (startButton) startButton.textContent = currentLanguage === 'zh' ? '暂停任务' : 'Pause Mission';
+    }
+  });
+  document.addEventListener('keyup', (event) => keys.delete(event.key.toLowerCase()));
+  window.addEventListener('languagechanged', () => {
+    if (startButton) {
+      startButton.textContent = running
+        ? (currentLanguage === 'zh' ? '暂停任务' : 'Pause Mission')
+        : (currentLanguage === 'zh' ? '启动任务' : 'Launch Mission');
+    }
+  });
+
+  syncHud();
+  cancelAnimationFrame(frame);
+  frame = requestAnimationFrame(tick);
 }
 
 function initProjectInteractions() {
@@ -843,8 +1046,8 @@ function initJourneyMap() {
   function render(key) {
     const note = journeyNotes[key] || journeyNotes.hit;
     card.innerHTML = `
-      <span>${note.index}</span>
-      <strong>${note.title}</strong>
+      <span>${note.index[currentLanguage === 'zh' ? 'zh' : 'en']}</span>
+      <strong>${typeof note.title === 'string' ? note.title : note.title[currentLanguage === 'zh' ? 'zh' : 'en']}</strong>
       <p>${currentLanguage === 'zh' ? note.zh : note.en}</p>
     `;
     nodes.forEach((node) => node.classList.toggle('active', node.dataset.journey === key));
@@ -858,6 +1061,22 @@ function initJourneyMap() {
     const active = document.querySelector('.journey-node.active')?.dataset.journey || 'hit';
     render(active);
   });
+
+  const map = document.querySelector('.journey-map');
+  const journeyObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          map.classList.add('route-active');
+          nodes.forEach((node, index) => {
+            setTimeout(() => node.classList.add('visited'), index * 360);
+          });
+        }
+      });
+    },
+    { threshold: 0.35 },
+  );
+  journeyObserver.observe(map);
 }
 
 function initCommandPalette() {
@@ -983,6 +1202,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeroExplorer();
   initArchiveCards();
   initSceneDock();
+  initMissionGame();
   initProjectInteractions();
   initJourneyMap();
   initCommandPalette();

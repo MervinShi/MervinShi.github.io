@@ -1918,13 +1918,17 @@ body {
 }
 
 .hero-title::after {
-  content: 'AI EXPLORER / VISUAL NOTES';
+  content: 'AI 探索者 / 视觉手记';
   display: block;
   margin-top: 14px;
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.18em;
   color: var(--color-dark-accent);
+}
+
+html[lang="en"] .hero-title::after {
+  content: 'AI EXPLORER / VISUAL NOTES';
 }
 
 .hero-subtitle,
@@ -2357,10 +2361,11 @@ body[data-scene="signal"] .hero {
 
 .scene-dock {
   position: fixed;
-  left: 50%;
-  bottom: 22px;
+  top: 50%;
+  right: 18px;
   z-index: 390;
   display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 6px;
   max-width: calc(100vw - 28px);
@@ -2370,7 +2375,7 @@ body[data-scene="signal"] .hero {
   background: rgba(9, 9, 8, 0.76);
   box-shadow: 0 18px 70px rgba(0, 0, 0, 0.24);
   backdrop-filter: blur(18px);
-  transform: translateX(-50%);
+  transform: translateY(-50%);
 }
 
 .scene-dock button {
@@ -2386,6 +2391,7 @@ body[data-scene="signal"] .hero {
 }
 
 .scene-dock-link {
+  width: 68px;
   padding: 0 12px;
 }
 
@@ -2402,8 +2408,8 @@ body[data-scene="signal"] .hero {
 }
 
 .scene-divider {
-  width: 1px;
-  height: 18px;
+  width: 28px;
+  height: 1px;
   margin: 0 2px;
   background: rgba(244, 241, 234, 0.16);
 }
@@ -2420,6 +2426,9 @@ body[data-scene="signal"] .hero {
 .project-open,
 .skill-node,
 .archive-card,
+.mission-start,
+.mission-reset,
+.mission-inventory button,
 .journey-node,
 .command-list button {
   font: inherit;
@@ -2619,6 +2628,184 @@ body[data-scene="signal"] .hero {
   top: 14px;
 }
 
+.mission-section {
+  position: relative;
+  color: var(--color-dark-text);
+  background:
+    radial-gradient(circle at 16% 22%, rgba(180, 154, 104, 0.12), transparent 26%),
+    radial-gradient(circle at 86% 70%, rgba(53, 95, 87, 0.18), transparent 28%),
+    #090908;
+  overflow: hidden;
+}
+
+.mission-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(244, 241, 234, 0.035) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(244, 241, 234, 0.03) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 82%, transparent 100%);
+}
+
+.mission-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+.mission-section .section-title {
+  color: var(--color-dark-text);
+}
+
+.mission-section .section-header {
+  border-bottom-color: rgba(244, 241, 234, 0.14);
+}
+
+.mission-section .section-label {
+  color: var(--color-dark-accent);
+  background: rgba(244, 241, 234, 0.06);
+  border-color: rgba(244, 241, 234, 0.16);
+}
+
+.mission-shell {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.78fr) minmax(360px, 1.22fr);
+  gap: 18px;
+  margin-top: 44px;
+}
+
+.mission-brief,
+.mission-game,
+.mission-inventory {
+  border: 1px solid rgba(244, 241, 234, 0.14);
+  border-radius: 8px;
+  background: rgba(12, 12, 11, 0.74);
+  backdrop-filter: blur(16px);
+}
+
+.mission-brief {
+  padding: 26px;
+}
+
+.mission-kicker {
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--color-dark-accent);
+}
+
+.mission-brief h3 {
+  margin: 0 0 14px;
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1.12;
+  color: var(--color-dark-text);
+}
+
+.mission-brief p {
+  margin: 0;
+  color: var(--color-dark-text-secondary);
+  line-height: 1.7;
+}
+
+.mission-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.mission-start,
+.mission-reset {
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 1px solid rgba(244, 241, 234, 0.16);
+  border-radius: 6px;
+  color: var(--color-dark-text);
+  background: rgba(244, 241, 234, 0.06);
+  cursor: pointer;
+  transition: var(--transition-base);
+}
+
+.mission-start {
+  color: #090908;
+  background: var(--color-dark-accent);
+  border-color: var(--color-dark-accent);
+}
+
+.mission-start:hover,
+.mission-reset:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgba(180, 154, 104, 0.16);
+}
+
+.mission-game {
+  position: relative;
+  min-height: 420px;
+  overflow: hidden;
+}
+
+#missionCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  cursor: crosshair;
+}
+
+.mission-hud {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  padding: 8px 10px;
+  border: 1px solid rgba(244, 241, 234, 0.14);
+  border-radius: 999px;
+  color: rgba(244, 241, 234, 0.7);
+  background: rgba(9, 9, 8, 0.72);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.mission-hud strong {
+  color: var(--color-dark-accent);
+}
+
+.mission-inventory {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 10px;
+}
+
+.mission-inventory button {
+  min-height: 46px;
+  border: 1px solid rgba(244, 241, 234, 0.12);
+  border-radius: 6px;
+  color: rgba(244, 241, 234, 0.48);
+  background: rgba(244, 241, 234, 0.04);
+  transition: var(--transition-base);
+}
+
+.mission-inventory button.collected {
+  color: var(--color-dark-text);
+  border-color: rgba(180, 154, 104, 0.5);
+  background: rgba(180, 154, 104, 0.14);
+}
+
+body.mission-complete .scene-dock {
+  box-shadow: 0 0 0 1px rgba(180, 154, 104, 0.26), 0 18px 80px rgba(180, 154, 104, 0.16);
+}
+
 .project-filters {
   display: flex;
   flex-wrap: wrap;
@@ -2705,11 +2892,61 @@ body[data-scene="signal"] .hero {
   transform: skewY(-10deg);
 }
 
+.journey-route {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.journey-route path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.journey-route-shadow {
+  stroke: rgba(143, 47, 47, 0.2);
+  stroke-width: 2.8;
+}
+
+.journey-route-line {
+  stroke: var(--color-dark-accent);
+  stroke-width: 1.35;
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  filter: drop-shadow(0 0 10px rgba(180, 154, 104, 0.28));
+}
+
+.journey-map.route-active .journey-route-line {
+  animation: drawJourneyRoute 2.4s var(--ease-out) forwards;
+}
+
+.journey-runner {
+  position: absolute;
+  left: 20%;
+  top: 52%;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-dark-accent);
+  box-shadow: 0 0 24px rgba(180, 154, 104, 0.58);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+
+.journey-map.route-active .journey-runner {
+  opacity: 1;
+  animation: journeyRunner 4s var(--ease-out) 0.2s infinite;
+}
+
 .journey-node {
   position: absolute;
   left: var(--x);
   top: var(--y);
-  z-index: 1;
+  z-index: 2;
   min-width: 132px;
   padding: 13px 15px;
   border: 1px solid rgba(244, 241, 234, 0.16);
@@ -2720,6 +2957,10 @@ body[data-scene="signal"] .hero {
   backdrop-filter: blur(12px);
   cursor: pointer;
   transition: var(--transition-base);
+}
+
+.journey-node.visited {
+  box-shadow: 0 0 0 1px rgba(180, 154, 104, 0.18), 0 14px 42px rgba(180, 154, 104, 0.12);
 }
 
 .journey-node span {
@@ -2745,7 +2986,7 @@ body[data-scene="signal"] .hero {
   position: absolute;
   right: 32px;
   bottom: 32px;
-  z-index: 2;
+  z-index: 3;
   width: min(420px, calc(100% - 64px));
   padding: 24px;
   border: 1px solid rgba(244, 241, 234, 0.16);
@@ -2753,6 +2994,34 @@ body[data-scene="signal"] .hero {
   border-radius: 8px;
   background: rgba(9, 9, 8, 0.72);
   backdrop-filter: blur(18px);
+}
+
+@keyframes drawJourneyRoute {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes journeyRunner {
+  0% {
+    left: 20%;
+    top: 52%;
+  }
+
+  32% {
+    left: 46%;
+    top: 28%;
+  }
+
+  66% {
+    left: 68%;
+    top: 64%;
+  }
+
+  100% {
+    left: 82%;
+    top: 38%;
+  }
 }
 
 .project-drawer {
@@ -2980,9 +3249,11 @@ body[data-scene="signal"] .hero {
 
 @media (max-width: 768px) {
   .scene-dock {
+    top: auto;
     left: 12px;
     right: 12px;
     bottom: 12px;
+    flex-direction: row;
     justify-content: flex-start;
     overflow-x: auto;
     transform: none;
@@ -2994,11 +3265,30 @@ body[data-scene="signal"] .hero {
   }
 
   .scene-dock-link {
+    width: auto;
     padding: 0 10px;
+  }
+
+  .scene-divider {
+    width: 1px;
+    height: 18px;
   }
 
   .archive-grid {
     grid-template-columns: 1fr;
+  }
+
+  .mission-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .mission-game,
+  #missionCanvas {
+    min-height: 320px;
+  }
+
+  .mission-inventory {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .skill-matrix {

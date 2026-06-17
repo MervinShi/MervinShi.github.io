@@ -8,7 +8,7 @@
     <meta name="author" content="Mervin Shi">
     <meta name="theme-color" content="#090908">
     <title>Mervin Shi | AI Explorer</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=game-upgrade">
     <style>
         @font-face {
             font-family: 'MingMeiXiangChunTian';
@@ -23,6 +23,7 @@
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
     <div class="scene-dock" aria-label="场景切换">
         <button class="scene-dock-link active" type="button" data-scene-target="#about" data-lang-zh="档案" data-lang-en="Archive">档案</button>
+        <button class="scene-dock-link" type="button" data-scene-target="#mission" data-lang-zh="任务" data-lang-en="Mission">任务</button>
         <button class="scene-dock-link" type="button" data-scene-target="#projects" data-lang-zh="工作台" data-lang-en="Workbench">工作台</button>
         <button class="scene-dock-link" type="button" data-scene-target="#gallery" data-lang-zh="暗房" data-lang-en="Darkroom">暗房</button>
         <button class="scene-dock-link" type="button" data-scene-target="#journey" data-lang-zh="轨迹" data-lang-en="Journey">轨迹</button>
@@ -43,6 +44,7 @@
                 <li role="none"><a href="#about" class="nav-link" role="menuitem" data-lang-zh="关于" data-lang-en="About">关于</a></li>
                 <li role="none"><a href="#education" class="nav-link" role="menuitem" data-lang-zh="教育" data-lang-en="Education">教育</a></li>
                 <li role="none"><a href="#skills" class="nav-link" role="menuitem" data-lang-zh="技能" data-lang-en="Skills">技能</a></li>
+                <li role="none"><a href="#mission" class="nav-link" role="menuitem" data-lang-zh="任务" data-lang-en="Mission">任务</a></li>
                 <li role="none"><a href="#projects" class="nav-link" role="menuitem" data-lang-zh="项目" data-lang-en="Projects">项目</a></li>
                 <li role="none"><a href="#gallery" class="nav-link" role="menuitem" data-lang-zh="摄影" data-lang-en="Gallery">摄影</a></li>
                 <li role="none"><a href="#interests" class="nav-link" role="menuitem" data-lang-zh="兴趣" data-lang-en="Interests">兴趣</a></li>
@@ -75,6 +77,7 @@
                 <div class="hero-actions">
                     <a href="#contact" class="btn btn-primary" data-lang-zh="联系我" data-lang-en="Contact Me">联系我</a>
                     <button class="btn btn-secondary command-trigger" type="button" data-command-open data-lang-zh="打开命令面板" data-lang-en="Open Command Palette">打开命令面板</button>
+                    <a href="#mission" class="btn btn-secondary" data-lang-zh="进入任务" data-lang-en="Enter Mission">进入任务</a>
                 </div>
                 <div class="hero-orbit" aria-label="探索入口">
                     <button class="hero-orbit-chip active" type="button" data-hero-topic="ai">AI</button>
@@ -83,7 +86,7 @@
                     <button class="hero-orbit-chip" type="button" data-hero-topic="travel" data-lang-zh="旅行" data-lang-en="Travel">旅行</button>
                 </div>
                 <aside class="hero-insight" id="heroInsight" aria-live="polite">
-                    <span class="hero-insight-kicker">SIGNAL 01</span>
+                    <span class="hero-insight-kicker" data-lang-zh="信号 01" data-lang-en="SIGNAL 01">信号 01</span>
                     <strong data-lang-zh="AI 应用与交互系统" data-lang-en="AI Applications & Interaction Systems">AI 应用与交互系统</strong>
                     <p data-lang-zh="从大模型应用、RAG 到前端交互，把抽象算法转译成可使用的产品体验。" data-lang-en="From LLM applications and RAG to frontend interaction, translating abstract algorithms into usable product experiences.">从大模型应用、RAG 到前端交互，把抽象算法转译成可使用的产品体验。</p>
                 </aside>
@@ -121,17 +124,17 @@ data-lang-en="I am a curiosity-driven computer science learner with an ENFP pers
                 </div>
                 <div class="archive-grid" aria-label="个人档案">
                     <button class="archive-card active" type="button" data-archive="curiosity">
-                        <span>ARCHIVE 01</span>
+                        <span data-lang-zh="档案 01" data-lang-en="ARCHIVE 01">档案 01</span>
                         <strong data-lang-zh="好奇心驱动" data-lang-en="Curiosity Driven">好奇心驱动</strong>
                         <p data-lang-zh="把未知当作入口，用学习速度和行动力把想法推成原型。" data-lang-en="Treating the unknown as an entry point, turning ideas into prototypes through learning speed and execution.">把未知当作入口，用学习速度和行动力把想法推成原型。</p>
                     </button>
                     <button class="archive-card" type="button" data-archive="builder">
-                        <span>ARCHIVE 02</span>
+                        <span data-lang-zh="档案 02" data-lang-en="ARCHIVE 02">档案 02</span>
                         <strong data-lang-zh="AI Builder" data-lang-en="AI Builder">AI Builder</strong>
                         <p data-lang-zh="关注大模型应用、检索增强和真实场景中的人机协作。" data-lang-en="Focused on LLM applications, retrieval augmentation, and human-AI collaboration in real scenarios.">关注大模型应用、检索增强和真实场景中的人机协作。</p>
                     </button>
                     <button class="archive-card" type="button" data-archive="lens">
-                        <span>ARCHIVE 03</span>
+                        <span data-lang-zh="档案 03" data-lang-en="ARCHIVE 03">档案 03</span>
                         <strong data-lang-zh="镜头感知" data-lang-en="Visual Sensibility">镜头感知</strong>
                         <p data-lang-zh="用摄影训练观察力，也把光影、构图和节奏带回交互设计。" data-lang-en="Training perception through photography, bringing light, composition, and rhythm back into interface design.">用摄影训练观察力，也把光影、构图和节奏带回交互设计。</p>
                     </button>
@@ -194,7 +197,7 @@ data-lang-en="I am a curiosity-driven computer science learner with an ENFP pers
                     </div>
 
                     <div class="tech-stack-section">
-                        <h3 data-lang-zh="Technical Core | 技术内核" data-lang-en="Technical Core">Technical Core | 技术内核</h3>
+                        <h3 data-lang-zh="技术内核" data-lang-en="Technical Core">技术内核</h3>
                         <div class="tech-stack-item">
                             <span class="tech-stack-label" data-lang-zh="编程语言：" data-lang-en="Programming Languages:">编程语言：</span>
                             <span class="tech-stack-value">Python / Java / C / <span data-lang-zh="前端基础" data-lang-en="Frontend Basics">前端基础</span>(HTML/CSS/JavaScript)</span>
@@ -214,7 +217,7 @@ data-lang-en="I am a curiosity-driven computer science learner with an ENFP pers
                     </div>
 
                     <div class="skill-tags-section">
-                        <h3 data-lang-zh="Skill Tags | 技能标签" data-lang-en="Skill Tags">Skill Tags | 技能标签</h3>
+                        <h3 data-lang-zh="技能标签" data-lang-en="Skill Tags">技能标签</h3>
                         <div class="skill-tags">
                             <span class="skill-tag">Python</span>
                             <span class="skill-tag">Java</span>
@@ -233,6 +236,42 @@ data-lang-en="I am a curiosity-driven computer science learner with an ENFP pers
                             <span class="skill-tag">Streamlit</span>
                             <span class="skill-tag">Data Visualization</span>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission Section -->
+        <section class="section mission-section" id="mission" aria-labelledby="mission-title">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-label" aria-hidden="true">◈</span>
+                    <h2 class="section-title" id="mission-title" data-lang-zh="探索任务" data-lang-en="Signal Mission">探索任务</h2>
+                </header>
+                <div class="mission-shell">
+                    <div class="mission-brief">
+                        <span class="mission-kicker" data-lang-zh="交互场景 01" data-lang-en="Interactive Scene 01">交互场景 01</span>
+                        <h3 data-lang-zh="收集四枚信号，把网站当成一张可玩的地图" data-lang-en="Collect four signals and treat the site as a playable map">收集四枚信号，把网站当成一张可玩的地图</h3>
+                        <p data-lang-zh="使用方向键 / WASD 移动探针，也可以点击画布设定目标点。收集 AI、影像、校园、旅途四个信号后，会解锁完整探索状态。" data-lang-en="Use arrow keys / WASD to move the probe, or click the canvas to set a target. Collect AI, Image, Campus, and Journey signals to unlock the full exploration state.">使用方向键 / WASD 移动探针，也可以点击画布设定目标点。收集 AI、影像、校园、旅途四个信号后，会解锁完整探索状态。</p>
+                        <div class="mission-controls">
+                            <button class="mission-start" type="button" id="missionStart" data-lang-zh="启动任务" data-lang-en="Launch Mission">启动任务</button>
+                            <button class="mission-reset" type="button" id="missionReset" data-lang-zh="重置" data-lang-en="Reset">重置</button>
+                        </div>
+                    </div>
+                    <div class="mission-game" aria-label="信号收集小游戏">
+                        <canvas id="missionCanvas" width="720" height="420"></canvas>
+                        <div class="mission-hud">
+                            <span data-lang-zh="能量" data-lang-en="Energy">能量</span>
+                            <strong id="missionEnergy">100</strong>
+                            <span data-lang-zh="信号" data-lang-en="Signals">信号</span>
+                            <strong id="missionScore">0/4</strong>
+                        </div>
+                    </div>
+                    <div class="mission-inventory" aria-label="已收集信号">
+                        <button type="button" data-signal="ai" data-lang-zh="AI 信号" data-lang-en="AI Signal">AI 信号</button>
+                        <button type="button" data-signal="photo" data-lang-zh="影像信号" data-lang-en="Image Signal">影像信号</button>
+                        <button type="button" data-signal="campus" data-lang-zh="校园信号" data-lang-en="Campus Signal">校园信号</button>
+                        <button type="button" data-signal="travel" data-lang-zh="旅途信号" data-lang-en="Journey Signal">旅途信号</button>
                     </div>
                 </div>
             </div>
@@ -382,6 +421,11 @@ data-lang-en="Focusing on landscape, travel, and documentary photography, record
                     <h2 class="section-title" id="journey-title" data-lang-zh="成长轨迹" data-lang-en="Journey Map">成长轨迹</h2>
                 </header>
                 <div class="journey-map" aria-label="成长轨迹地图">
+                    <svg class="journey-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                        <path class="journey-route-shadow" d="M 19 52 C 30 36, 39 29, 46 28 S 62 54, 68 64 S 76 45, 82 38" />
+                        <path class="journey-route-line" d="M 19 52 C 30 36, 39 29, 46 28 S 62 54, 68 64 S 76 45, 82 38" />
+                    </svg>
+                    <span class="journey-runner" aria-hidden="true"></span>
                     <button class="journey-node active" type="button" data-journey="hit" style="--x: 20%; --y: 52%;">
                         <span>2024</span>
                         <strong>HIT Shenzhen</strong>
@@ -399,7 +443,7 @@ data-lang-en="Focusing on landscape, travel, and documentary photography, record
                         <strong data-lang-zh="应用探索" data-lang-en="Applied AI">应用探索</strong>
                     </button>
                     <aside class="journey-card" id="journeyCard" aria-live="polite">
-                        <span>NODE 01</span>
+                        <span data-lang-zh="节点 01" data-lang-en="NODE 01">节点 01</span>
                         <strong>HIT Shenzhen</strong>
                         <p data-lang-zh="在工科训练中搭建技术底盘，把课堂、项目和自学连接成稳定的成长系统。" data-lang-en="Building a technical foundation through engineering training, connecting classes, projects, and self-learning into a stable growth system.">在工科训练中搭建技术底盘，把课堂、项目和自学连接成稳定的成长系统。</p>
                     </aside>
@@ -412,7 +456,7 @@ data-lang-en="Focusing on landscape, travel, and documentary photography, record
             <div class="container">
                 <header class="section-header">
                     <span class="section-label" aria-hidden="true">📮</span>
-                    <h2 class="section-title" id="contact-title" data-lang-zh="联系我" data-lang-en="Contact">Contact 联系我</h2>
+                    <h2 class="section-title" id="contact-title" data-lang-zh="联系我" data-lang-en="Contact">联系我</h2>
                 </header>
                 <div class="contact-content">
                     <div class="contact-item">
@@ -491,7 +535,7 @@ data-lang-en="Focusing on landscape, travel, and documentary photography, record
 
     <aside class="project-drawer" id="projectDrawer" aria-hidden="true" aria-labelledby="drawerTitle">
         <button class="drawer-close" type="button" id="drawerClose" aria-label="关闭">×</button>
-        <span class="drawer-kicker" id="drawerKicker">LAB NOTE</span>
+        <span class="drawer-kicker" id="drawerKicker" data-lang-zh="实验记录" data-lang-en="LAB NOTE">实验记录</span>
         <h2 id="drawerTitle">Project</h2>
         <p id="drawerSummary"></p>
         <div class="drawer-grid">
@@ -517,11 +561,12 @@ data-lang-en="Focusing on landscape, travel, and documentary photography, record
     <div class="command-palette" id="commandPalette" aria-hidden="true">
         <div class="command-panel" role="dialog" aria-modal="true" aria-labelledby="commandTitle">
             <div class="command-head">
-                <span id="commandTitle">COMMAND</span>
+                <span id="commandTitle" data-lang-zh="命令面板" data-lang-en="COMMAND">命令面板</span>
                 <button type="button" id="commandClose" aria-label="关闭">×</button>
             </div>
             <div class="command-list">
                 <button type="button" data-command-target="#projects" data-lang-zh="跳转到项目工作台" data-lang-en="Open Project Workbench">跳转到项目工作台</button>
+                <button type="button" data-command-target="#mission" data-lang-zh="启动探索任务" data-lang-en="Launch Signal Mission">启动探索任务</button>
                 <button type="button" data-command-target="#gallery" data-lang-zh="进入摄影暗房" data-lang-en="Enter Photo Darkroom">进入摄影暗房</button>
                 <button type="button" data-command-target="#journey" data-lang-zh="查看成长轨迹" data-lang-en="View Journey Map">查看成长轨迹</button>
                 <button type="button" data-command-scene="lacquer" data-lang-zh="切换漆光模式" data-lang-en="Switch Lacquer Mode">切换漆光模式</button>

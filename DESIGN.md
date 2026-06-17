@@ -73,9 +73,16 @@
 ### Scene Dock
 
 - A fixed bottom dock acts as the multi-interface switcher.
-- Scene links jump between Archive, Workbench, Darkroom, and Journey.
+- Scene links jump between Archive, Mission, Workbench, Darkroom, and Journey.
 - Mode buttons change the whole surface mood: lacquer, notebook, and signal.
 - The dock must stay compact and glassy; it is a control surface, not a footer.
+
+### Mission Game
+
+- Mission is the playable layer of the site: a compact signal-collecting canvas embedded in the page.
+- Controls support keyboard and pointer input so the interaction works on desktop and touch devices.
+- The game should reinforce the site metaphor: collect AI, image, campus, and journey signals instead of arbitrary points.
+- HUD language follows the selected language. Avoid English-only game labels in Chinese mode.
 
 ### Hero
 
@@ -128,6 +135,7 @@
 
 - Full dark section with map-like coordinate nodes.
 - Nodes reveal short story cards and light up with champagne borders.
+- The route line draws itself when the section enters view; nodes then pulse as visited.
 - The map should show personal trajectory, not literal geography.
 
 ---
@@ -150,6 +158,7 @@
 - Hover motion should be crisp and purposeful; no decorative bouncing except the scroll arrow.
 - Respect `prefers-reduced-motion`: keep content visible and avoid motion-heavy effects.
 - Keyboard interaction matters: command palette supports `/`, `Cmd/Ctrl+K`, and Escape.
+- The mission canvas supports WASD, arrow keys, and pointer targeting.
 - Photography stories support Escape plus left/right arrow keys.
 - Small feedback moments use toast messages instead of blocking alerts.
 
