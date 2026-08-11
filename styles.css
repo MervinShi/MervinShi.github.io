@@ -2325,6 +2325,149 @@ html[lang="en"] .hero-title::after {
   z-index: 500;
 }
 
+.motion-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 420px at var(--page-x, 50%) var(--page-y, 18%), rgba(180, 154, 104, 0.08), transparent 68%),
+    radial-gradient(circle 360px at calc(100% - var(--page-x, 50%)) calc(100% - var(--page-y, 18%)), rgba(53, 95, 87, 0.06), transparent 70%);
+  mix-blend-mode: multiply;
+  opacity: 0.75;
+}
+
+.motion-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 520;
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba(180, 154, 104, 0.68);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  transition: opacity 0.25s ease, width 0.25s ease, height 0.25s ease;
+  mix-blend-mode: difference;
+}
+
+.motion-cursor.visible {
+  opacity: 1;
+}
+
+.motion-spark {
+  position: fixed;
+  z-index: 519;
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgba(180, 154, 104, 0.72);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: motionSpark 0.62s var(--ease-out) forwards;
+}
+
+.motion-route-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 410;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(180, 154, 104, 0.14), transparent);
+  transform: translateX(-120%);
+  opacity: 0;
+}
+
+.motion-route-flash.active {
+  animation: routeFlash 0.62s var(--ease-out);
+}
+
+.kinetic-title {
+  width: fit-content;
+  max-width: 100%;
+  background:
+    linear-gradient(90deg, currentColor 0%, currentColor 38%, var(--color-accent) 50%, currentColor 62%, currentColor 100%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.kinetic-title.kinetic-active {
+  animation: kineticSheen 1.3s var(--ease-out) both;
+}
+
+.reactive-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  will-change: transform;
+}
+
+.reactive-spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 220px at var(--spot-x, 50%) var(--spot-y, 50%), rgba(180, 154, 104, 0.16), transparent 68%);
+  opacity: 0;
+  transition: opacity 0.28s var(--ease-out);
+}
+
+.reactive-card:hover .reactive-spotlight {
+  opacity: 1;
+}
+
+.reactive-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.magnetic-control {
+  transform: translate3d(var(--mag-x, 0), var(--mag-y, 0), 0);
+  will-change: transform;
+}
+
+@keyframes kineticSheen {
+  from {
+    background-position: 160% 0;
+  }
+
+  to {
+    background-position: -60% 0;
+  }
+}
+
+@keyframes motionSpark {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(5.8);
+  }
+}
+
+@keyframes routeFlash {
+  0% {
+    opacity: 0;
+    transform: translateX(-120%);
+  }
+
+  28% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(120%);
+  }
+}
+
 body[data-scene="notebook"] {
   --color-bg-primary: #f8f6ef;
   --color-bg-secondary: #ede8dc;

@@ -156,6 +156,8 @@
 - Hero canvas reacts to pointer movement but must stay behind content.
 - Scroll reveal is subtle: opacity + small translateY only.
 - Hover motion should be crisp and purposeful; no decorative bouncing except the scroll arrow.
+- Motion is layered in the React Bits spirit: cursor glow, card spotlight, title sheen, and route transition each have one clear role.
+- Interactive surfaces expose CSS variables for pointer position, tilt, and spotlight coordinates instead of hard-coded one-off animations.
 - Respect `prefers-reduced-motion`: keep content visible and avoid motion-heavy effects.
 - Keyboard interaction matters: command palette supports `/`, `Cmd/Ctrl+K`, and Escape.
 - The mission canvas supports WASD, arrow keys, and pointer targeting.
@@ -173,6 +175,7 @@
 - Let photography provide visual richness instead of adding generic decorative shapes.
 - Keep contact and resume actions obvious.
 - Turn content into scenes: archive drawer, workbench, matrix, contact sheet, journey map.
+- Keep micro-interactions composable: a card can gain spotlight/tilt without losing its original visual identity.
 
 ### Don't
 
@@ -182,6 +185,7 @@
 - Don't make the page monochrome. Porcelain grey, lacquer red, oxidized green, and champagne light should all remain visible but restrained.
 - Don't let text overlap or depend on viewport-width font scaling.
 - Don't add playful game-like interactions that break the quiet luxury tone.
+- Don't stack multiple attention-grabbing animations on the same element.
 
 ---
 

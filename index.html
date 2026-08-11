@@ -8,7 +8,7 @@
     <meta name="author" content="Mervin Shi">
     <meta name="theme-color" content="#090908">
     <title>Mervin Shi | AI Explorer</title>
-    <link rel="stylesheet" href="styles.css?v=game-upgrade">
+    <link rel="stylesheet" href="styles.css?v=reactbits-motion">
     <style>
         @font-face {
             font-family: 'MingMeiXiangChunTian';
@@ -21,6 +21,9 @@
 </head>
 <body>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="motion-backdrop" aria-hidden="true"></div>
+    <div class="motion-cursor" aria-hidden="true"></div>
+    <div class="motion-route-flash" id="motionRouteFlash" aria-hidden="true"></div>
     <div class="scene-dock" aria-label="场景切换">
         <button class="scene-dock-link active" type="button" data-scene-target="#about" data-lang-zh="档案" data-lang-en="Archive">档案</button>
         <button class="scene-dock-link" type="button" data-scene-target="#console" data-lang-zh="控制台" data-lang-en="Console">控制台</button>

@@ -703,6 +703,101 @@ function initScrollProgress() {
   window.addEventListener('resize', update);
 }
 
+function initReactiveMotionLayer() {
+  if (Device.reducedMotion()) return;
+
+  const cursor = document.querySelector('.motion-cursor');
+  const routeFlash = document.getElementById('motionRouteFlash');
+
+  document.addEventListener('pointermove', (event) => {
+    const x = `${event.clientX}px`;
+    const y = `${event.clientY}px`;
+    document.documentElement.style.setProperty('--page-x', x);
+    document.documentElement.style.setProperty('--page-y', y);
+    if (cursor && !Device.touch()) {
+      cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+      cursor.classList.add('visible');
+    }
+  }, { passive: true });
+
+  document.addEventListener('pointerdown', (event) => {
+    if (Device.touch()) return;
+    const spark = document.createElement('span');
+    spark.className = 'motion-spark';
+    spark.style.left = `${event.clientX}px`;
+    spark.style.top = `${event.clientY}px`;
+    document.body.appendChild(spark);
+    spark.addEventListener('animationend', () => spark.remove(), { once: true });
+  });
+
+  document.querySelectorAll('.section-title').forEach((title) => title.classList.add('kinetic-title'));
+
+  const titleObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('kinetic-active');
+      });
+    },
+    { threshold: 0.45 },
+  );
+  document.querySelectorAll('.kinetic-title').forEach((title) => titleObserver.observe(title));
+
+  const reactiveTargets = document.querySelectorAll(
+    '.project-card, .archive-card, .console-panel, .education-card, .interest-item, .tech-stack-section, .skill-tags-section',
+  );
+
+  reactiveTargets.forEach((card) => {
+    card.classList.add('reactive-card');
+    if (!card.querySelector('.reactive-spotlight')) {
+      const spotlight = document.createElement('span');
+      spotlight.className = 'reactive-spotlight';
+      spotlight.setAttribute('aria-hidden', 'true');
+      card.prepend(spotlight);
+    }
+    card.addEventListener('pointermove', (event) => {
+      if (Device.touch()) return;
+      const rect = card.getBoundingClientRect();
+      const px = (event.clientX - rect.left) / rect.width;
+      const py = (event.clientY - rect.top) / rect.height;
+      card.style.setProperty('--spot-x', `${px * 100}%`);
+      card.style.setProperty('--spot-y', `${py * 100}%`);
+      card.style.setProperty('--tilt-x', `${(0.5 - py) * 7}deg`);
+      card.style.setProperty('--tilt-y', `${(px - 0.5) * 7}deg`);
+    }, { passive: true });
+    card.addEventListener('pointerleave', () => {
+      card.style.setProperty('--tilt-x', '0deg');
+      card.style.setProperty('--tilt-y', '0deg');
+      card.style.setProperty('--spot-x', '50%');
+      card.style.setProperty('--spot-y', '50%');
+    });
+  });
+
+  document.querySelectorAll('.btn, .scene-dock button, .project-open, .console-jump button, .console-jump a, .project-filter, .hero-orbit-chip').forEach((control) => {
+    control.classList.add('magnetic-control');
+    control.addEventListener('pointermove', (event) => {
+      if (Device.touch()) return;
+      const rect = control.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width - 0.5) * 8;
+      const y = ((event.clientY - rect.top) / rect.height - 0.5) * 8;
+      control.style.setProperty('--mag-x', `${x}px`);
+      control.style.setProperty('--mag-y', `${y}px`);
+    }, { passive: true });
+    control.addEventListener('pointerleave', () => {
+      control.style.setProperty('--mag-x', '0px');
+      control.style.setProperty('--mag-y', '0px');
+    });
+  });
+
+  document.querySelectorAll('a[href^="#"], [data-scene-target], [data-console-target], [data-command-target]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      if (!routeFlash) return;
+      routeFlash.classList.remove('active');
+      void routeFlash.offsetWidth;
+      routeFlash.classList.add('active');
+    });
+  });
+}
+
 function initHeroExplorer() {
   const insight = document.getElementById('heroInsight');
   const chips = document.querySelectorAll('.hero-orbit-chip[data-hero-topic]');
@@ -1211,6 +1306,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initStatsCounter();
   initGallery();
   initScrollProgress();
+  initReactiveMotionLayer();
   initHeroExplorer();
   initArchiveCards();
   initSceneDock();
