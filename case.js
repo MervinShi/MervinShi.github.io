@@ -45,7 +45,11 @@ function play() {
   }
 }
 options.forEach((button, index) => {
-  button.onclick = () => { selection = index; play(); };
+  button.onclick = () => {
+    selection = index;
+    play();
+    flightLog.sample(kind, index);
+  };
 });
 window.addEventListener('languagechanged', play);
 play();

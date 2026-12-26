@@ -14,7 +14,7 @@ const photos = [
   ['IMG_8961.JPG', 3, ['静止信号', 'STILL SIGNAL'], ['灰蓝色的海面上，一抹红发。', 'A streak of red hair against the blue-grey sea.']],
 ].map(([file, group, name, note], i) => ({file, group, name, note, id: i + 1}));
 const sheet = document.querySelector('.sheet');
-const dialog = document.querySelector('dialog');
+const dialog = document.querySelector('.darkroom main dialog');
 const reel = dialog.querySelector('.reel');
 const stage = dialog.querySelector('.negative');
 const image = stage.querySelector('img');
@@ -64,6 +64,7 @@ function setZoom(on) {
   zoom.setAttribute('aria-pressed', on);
   stage.classList.toggle('expanded', on);
   image.style.transformOrigin = 'center';
+  if (on) flightLog.focusPhoto(current.id);
 }
 function show(photo) {
   if (!list.includes(photo)) filter(0);

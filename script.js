@@ -81,7 +81,7 @@ function initScrollAnimations() {
   );
 
   const targets = document.querySelectorAll(
-    '.interest-item, .education-card, .contact-item, .tech-stack-section, .skill-tags-section, .skill-matrix, .mission-shell',
+    '.interest-item, .education-card, .contact-item, .tech-stack-section, .skill-tags-section, .skill-matrix',
   );
   targets.forEach((el) => {
     el.classList.add('animate-on-scroll');
@@ -123,20 +123,6 @@ const sceneModeLabels = {
   signal: { zh: '已切换到信号模式', en: 'Signal mode enabled' },
 };
 
-const missionSignalLabels = {
-  ai: { zh: 'AI 信号已收集', en: 'AI signal collected' },
-  photo: { zh: '影像信号已收集', en: 'Image signal collected' },
-  campus: { zh: '校园信号已收集', en: 'Campus signal collected' },
-  travel: { zh: '旅途信号已收集', en: 'Journey signal collected' },
-  complete: { zh: '探索任务完成，完整地图已解锁', en: 'Mission complete. Full map unlocked.' },
-};
-
-const missionCanvasLabels = {
-  ai: { zh: 'AI', en: 'AI' },
-  photo: { zh: '影像', en: 'PHOTO' },
-  campus: { zh: '校园', en: 'CAMPUS' },
-  travel: { zh: '旅途', en: 'TRAVEL' },
-};
 
 // 7. Photographic cover
 function initCover() {
@@ -267,199 +253,6 @@ function setSceneMode(mode, shouldToast = true) {
 }
 
 
-function initMissionGame() {
-  const canvas = document.getElementById('missionCanvas');
-  if (!canvas) return;
-
-  const ctx = canvas.getContext('2d');
-  const startButton = document.getElementById('missionStart');
-  const resetButton = document.getElementById('missionReset');
-  const energyEl = document.getElementById('missionEnergy');
-  const scoreEl = document.getElementById('missionScore');
-  const inventory = document.querySelectorAll('.mission-inventory [data-signal]');
-  const signals = [
-    { id: 'ai', x: 0.18, y: 0.28, color: '#b49a68' },
-    { id: 'photo', x: 0.76, y: 0.24, color: '#8f2f2f' },
-    { id: 'campus', x: 0.68, y: 0.72, color: '#355f57' },
-    { id: 'travel', x: 0.28, y: 0.74, color: '#f4f1ea' },
-  ];
-  const keys = new Set();
-  const probe = { x: canvas.width * 0.5, y: canvas.height * 0.52, targetX: null, targetY: null };
-  let running = false;
-  let collected = new Set(JSON.parse(localStorage.getItem('missionSignals') || '[]'));
-  let energy = 100;
-  let frame = 0;
-
-  function syncHud() {
-    energyEl.textContent = String(Math.max(0, Math.round(energy)));
-    scoreEl.textContent = `${collected.size}/4`;
-    inventory.forEach((item) => item.classList.toggle('collected', collected.has(item.dataset.signal)));
-    document.body.classList.toggle('mission-complete', collected.size === signals.length);
-  }
-
-  function reset() {
-    collected = new Set();
-    energy = 100;
-    probe.x = canvas.width * 0.5;
-    probe.y = canvas.height * 0.52;
-    probe.targetX = null;
-    probe.targetY = null;
-    localStorage.removeItem('missionSignals');
-    syncHud();
-  }
-
-  function drawGrid(time) {
-    ctx.fillStyle = '#090908';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.strokeStyle = 'rgba(244, 241, 234, 0.08)';
-    ctx.lineWidth = 1;
-    for (let x = 0; x <= canvas.width; x += 36) {
-      ctx.beginPath();
-      ctx.moveTo(x + Math.sin(time / 900 + x) * 2, 0);
-      ctx.lineTo(x, canvas.height);
-      ctx.stroke();
-    }
-    for (let y = 0; y <= canvas.height; y += 36) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(canvas.width, y + Math.cos(time / 1000 + y) * 2);
-      ctx.stroke();
-    }
-  }
-
-  function drawSignals(time) {
-    signals.forEach((signal) => {
-      const x = signal.x * canvas.width;
-      const y = signal.y * canvas.height;
-      const isCollected = collected.has(signal.id);
-      const pulse = 8 + Math.sin(time / 240 + x) * 3;
-      ctx.beginPath();
-      ctx.arc(x, y, isCollected ? 9 : pulse, 0, Math.PI * 2);
-      ctx.fillStyle = isCollected ? 'rgba(244,241,234,0.22)' : signal.color;
-      ctx.fill();
-      ctx.strokeStyle = isCollected ? 'rgba(244,241,234,0.38)' : 'rgba(244,241,234,0.68)';
-      ctx.stroke();
-      ctx.font = '12px monospace';
-      ctx.fillStyle = 'rgba(244,241,234,0.78)';
-      ctx.fillText(missionCanvasLabels[signal.id][currentLanguage === 'zh' ? 'zh' : 'en'], x + 14, y - 12);
-    });
-  }
-
-  function drawProbe(time) {
-    ctx.save();
-    ctx.translate(probe.x, probe.y);
-    ctx.rotate(time / 760);
-    ctx.strokeStyle = '#b49a68';
-    ctx.fillStyle = 'rgba(180,154,104,0.28)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(0, -16);
-    ctx.lineTo(13, 10);
-    ctx.lineTo(-13, 10);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-    ctx.restore();
-
-    ctx.beginPath();
-    ctx.arc(probe.x, probe.y, 26 + Math.sin(time / 180) * 4, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(180,154,104,0.24)';
-    ctx.stroke();
-  }
-
-  function moveProbe() {
-    const speed = 3.6;
-    let dx = 0;
-    let dy = 0;
-    if (keys.has('arrowleft') || keys.has('a')) dx -= speed;
-    if (keys.has('arrowright') || keys.has('d')) dx += speed;
-    if (keys.has('arrowup') || keys.has('w')) dy -= speed;
-    if (keys.has('arrowdown') || keys.has('s')) dy += speed;
-
-    if (probe.targetX !== null && !dx && !dy) {
-      const tx = probe.targetX - probe.x;
-      const ty = probe.targetY - probe.y;
-      const distance = Math.hypot(tx, ty);
-      if (distance > 4) {
-        dx = (tx / distance) * speed;
-        dy = (ty / distance) * speed;
-      } else {
-        probe.targetX = null;
-        probe.targetY = null;
-      }
-    }
-
-    probe.x = Math.max(20, Math.min(canvas.width - 20, probe.x + dx));
-    probe.y = Math.max(20, Math.min(canvas.height - 20, probe.y + dy));
-    if ((dx || dy) && running) energy = Math.max(0, energy - 0.015);
-  }
-
-  function collectSignals() {
-    signals.forEach((signal) => {
-      if (collected.has(signal.id)) return;
-      const distance = Math.hypot(probe.x - signal.x * canvas.width, probe.y - signal.y * canvas.height);
-      if (distance < 30) {
-        collected.add(signal.id);
-        localStorage.setItem('missionSignals', JSON.stringify([...collected]));
-        energy = Math.min(100, energy + 8);
-        showToast(missionSignalLabels[signal.id][currentLanguage === 'zh' ? 'zh' : 'en']);
-        if (collected.size === signals.length) showToast(missionSignalLabels.complete[currentLanguage === 'zh' ? 'zh' : 'en']);
-      }
-    });
-  }
-
-  function tick(time) {
-    frame = requestAnimationFrame(tick);
-    if (running) {
-      moveProbe();
-      collectSignals();
-    }
-    drawGrid(time);
-    drawSignals(time);
-    drawProbe(time);
-    syncHud();
-  }
-
-  startButton?.addEventListener('click', () => {
-    running = !running;
-    startButton.textContent = running
-      ? (currentLanguage === 'zh' ? '暂停任务' : 'Pause Mission')
-      : (currentLanguage === 'zh' ? '继续任务' : 'Resume Mission');
-  });
-  resetButton?.addEventListener('click', reset);
-  canvas.addEventListener('click', (event) => {
-    const rect = canvas.getBoundingClientRect();
-    probe.targetX = ((event.clientX - rect.left) / rect.width) * canvas.width;
-    probe.targetY = ((event.clientY - rect.top) / rect.height) * canvas.height;
-    running = true;
-    if (startButton) startButton.textContent = currentLanguage === 'zh' ? '暂停任务' : 'Pause Mission';
-  });
-  document.addEventListener('keydown', (event) => {
-    const rect = canvas.getBoundingClientRect();
-    if (rect.top >= innerHeight || rect.bottom <= 0 || document.querySelector('dialog[open]')) return;
-    const key = event.key.toLowerCase();
-    if (['arrowleft', 'arrowright', 'arrowup', 'arrowdown', 'w', 'a', 's', 'd'].includes(key)) {
-      keys.add(key);
-      running = true;
-      if (startButton) startButton.textContent = currentLanguage === 'zh' ? '暂停任务' : 'Pause Mission';
-    }
-  });
-  document.addEventListener('keyup', (event) => keys.delete(event.key.toLowerCase()));
-  window.addEventListener('languagechanged', () => {
-    if (startButton) {
-      startButton.textContent = running
-        ? (currentLanguage === 'zh' ? '暂停任务' : 'Pause Mission')
-        : (currentLanguage === 'zh' ? '启动任务' : 'Launch Mission');
-    }
-  });
-
-  syncHud();
-  new IntersectionObserver(([entry]) => {
-    cancelAnimationFrame(frame);
-    if (entry.isIntersecting) frame = requestAnimationFrame(tick);
-    else keys.clear();
-  }).observe(canvas);
-}
 
 function initProjectInteractions() {
   const cards = document.querySelectorAll('.work');
@@ -517,6 +310,7 @@ function initCommandPalette() {
   });
 
   document.addEventListener('keydown', (event) => {
+    if (document.querySelector('dialog[open]:not(#commandPalette)')) return;
     const key = event.key.toLowerCase();
     if ((event.metaKey || event.ctrlKey) && key === 'k') {
       event.preventDefault();
@@ -584,7 +378,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initCover();
   initStatsCounter();
   initHeroExplorer();
-  initMissionGame();
   initProjectInteractions();
   setLanguage(currentLanguage);
   initCommandPalette();

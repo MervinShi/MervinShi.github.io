@@ -9,8 +9,9 @@
     <meta name="theme-color" content="#090908">
     <title>Mervin Shi | AI Explorer</title>
     <link rel="preload" as="font" type="font/woff2" href="signature.woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="stylesheet" href="styles.css?v=4">
     <link rel="stylesheet" href="exhibition.css?v=3">
+    <link rel="stylesheet" href="flight.css">
 </head>
 <body>
 
@@ -54,6 +55,11 @@
                 </div>
             </div>
         </div>
+        <button class="departure" type="button" aria-label="放飞纸飞机" title="放飞纸飞机">
+            <svg viewBox="0 0 380 140" aria-hidden="true"><path d="M0 137C70 144 201 68 155 45S105 156 360 18"/></svg>
+            <img src="paper-plane.svg" alt="">
+            <span data-lang-zh="放飞纸飞机" data-lang-en="Launch plane">放飞纸飞机</span>
+        </button>
         <div class="cover-bar">
             <a href="#about" class="descend" data-lang-zh="向下探索" data-lang-en="Explore">向下探索</a>
             <a href="photos.html#8" aria-live="polite" class="cover-credit"></a>
@@ -179,6 +185,7 @@
                             <h3 data-lang-zh="新加坡的夏天" data-lang-en="A summer in Singapore">新加坡的夏天</h3>
                             <p class="chapter-text" data-lang-zh="在新加坡国立大学的计算思维暑校，我和同学一起拆解问题，也练习把解法讲给不同背景的人听。课程项目获得 A 级评价。" data-lang-en="At the National University of Singapore, I studied computational thinking and practiced explaining solutions to classmates from different backgrounds. The course project received an A.">在新加坡国立大学的计算思维暑校，我和同学一起拆解问题，也练习把解法讲给不同背景的人听。课程项目获得 A 级评价。</p>
                             <a href="#education" class="chapter-link" data-lang-zh="暑校经历" data-lang-en="Summer school">暑校经历</a>
+                            <button type="button" class="boarding"></button>
                         </div>
                         <a class="chapter-credit" href="photos.html#5" data-lang-zh="摄影 · 旅途痕迹" data-lang-en="Photo · Travel trace">摄影 · 旅途痕迹</a>
                     </article>
@@ -351,39 +358,32 @@
         </section>
 
         <!-- Mission Section -->
-        <section class="section mission-section" id="mission" aria-labelledby="mission-title">
-            <div class="container">
-                <header class="section-header">
-                    <span class="section-label" aria-hidden="true">08</span>
-                    <h2 class="section-title" id="mission-title" data-lang-zh="探索任务" data-lang-en="Signal Mission">探索任务</h2>
-                </header>
-                <div class="mission-shell">
-                    <div class="mission-brief">
-                        <span class="mission-kicker" data-lang-zh="交互场景 01" data-lang-en="Interactive Scene 01">交互场景 01</span>
-                        <h3 data-lang-zh="收集四枚信号，把网站当成一张可玩的地图" data-lang-en="Collect four signals and treat the site as a playable map">收集四枚信号，把网站当成一张可玩的地图</h3>
-                        <p data-lang-zh="使用方向键 / WASD 移动探针，也可以点击画布设定目标点。收集 AI、影像、校园、旅途四个信号后，会解锁完整探索状态。" data-lang-en="Use arrow keys / WASD to move the probe, or click the canvas to set a target. Collect AI, Image, Campus, and Journey signals to unlock the full exploration state.">使用方向键 / WASD 移动探针，也可以点击画布设定目标点。收集 AI、影像、校园、旅途四个信号后，会解锁完整探索状态。</p>
-                        <div class="mission-controls">
-                            <button class="mission-start" type="button" id="missionStart" data-lang-zh="启动任务" data-lang-en="Launch Mission">启动任务</button>
-                            <button class="mission-reset" type="button" id="missionReset" data-lang-zh="重置" data-lang-en="Reset">重置</button>
-                        </div>
-                    </div>
-                    <div class="mission-game" aria-label="信号收集小游戏">
-                        <canvas id="missionCanvas" width="720" height="420"></canvas>
-                        <div class="mission-hud">
-                            <span data-lang-zh="能量" data-lang-en="Energy">能量</span>
-                            <strong id="missionEnergy">100</strong>
-                            <span data-lang-zh="信号" data-lang-en="Signals">信号</span>
-                            <strong id="missionScore">0/4</strong>
-                        </div>
-                    </div>
-                    <div class="mission-inventory" aria-label="已收集信号">
-                        <button type="button" data-signal="ai" data-lang-zh="AI 信号" data-lang-en="AI Signal">AI 信号</button>
-                        <button type="button" data-signal="photo" data-lang-zh="影像信号" data-lang-en="Image Signal">影像信号</button>
-                        <button type="button" data-signal="campus" data-lang-zh="校园信号" data-lang-en="Campus Signal">校园信号</button>
-                        <button type="button" data-signal="travel" data-lang-zh="旅途信号" data-lang-en="Journey Signal">旅途信号</button>
-                    </div>
+        <section class="mission-section" id="mission" aria-labelledby="mission-title">
+            <header class="runway">
+                <h2 id="mission-title"><small>08</small><span data-lang-zh="纸飞机航线" data-lang-en="Paper Airways">纸飞机航线</span></h2>
+                <button type="button" class="open-log"></button>
+            </header>
+            <div class="airspace">
+                <canvas id="missionCanvas" tabindex="0" width="1280" height="500" aria-describedby="flightStatus"></canvas>
+                <div class="altimeter">
+                    <span id="landmark"></span>
+                    <span id="flightScore"></span>
+                    <span id="flightBest"></span>
                 </div>
+                <div class="flight-summary" role="status" id="flightStatus"></div>
+                <div class="run-controls">
+                    <button type="button" id="missionStart"></button>
+                    <button type="button" id="missionReset"></button>
+                    <div id="lightMode">
+                        <button type="button" id="dayMode"></button>
+                        <button type="button" id="nightMode"></button>
+                    </div>
+                    <button type="button" id="climb"></button>
+                    <button type="button" id="dive"></button>
+                </div>
+                <div class="flight-progress"></div>
             </div>
+            <nav class="flight-route" aria-label="探索任务"></nav>
         </section>
 
         <!-- Interests Section -->
@@ -543,7 +543,9 @@
     <div class="site-toast" id="siteToast" role="status" aria-live="polite"></div>
 
     <script src="art.js" defer></script>
-    <script src="script.js?v=3" defer></script>
+    <script src="script.js?v=4" defer></script>
     <script src="sequence.js" defer></script>
+    <script src="passport.js" defer></script>
+    <script src="airways.js" defer></script>
 </body>
 </html>

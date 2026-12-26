@@ -1,0 +1,362 @@
+/* Air mail motifs shared by the portfolio, gallery and flight game */
+body { letter-spacing: 0; }
+body:has(.logbook[open]) { overflow: hidden; }
+:is(.flight-entry, .open-log, .departure, .boarding, .relay, .logbook button,
+    .mission-section button, .flight-notice, .fly-link, .stamp, .hidden-routes li) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: 500 14px/1.45 var(--type);
+  cursor: pointer;
+  text-decoration: none;
+}
+.flight-sr { position: absolute; height: 1px; width: 1px; clip-path: inset(50%); overflow: hidden; }
+:is(.flight-entry, .boarding, .relay, .logbook, .mission-section, .flight-notice) i {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  background: currentColor;
+  mask: var(--glyph) center / contain no-repeat;
+}
+body .flight-entry, .mission-section .open-log { min-height: 42px; white-space: nowrap; }
+body .flight-entry small, .mission-section .open-log small { font: 12px var(--index); }
+.flight-entry:hover i, .open-log:hover i { transform: translate(2px, -2px); }
+.flight-entry i, .open-log i { transition: transform .3s; }
+.tools button.flight-entry { width: auto; padding: 0 10px; margin-right: 4px; }
+.hero .departure {
+  position: absolute;
+  top: 30%;
+  right: 16%;
+  flex-direction: column;
+  min-width: 98px;
+  font: 13px var(--type);
+  text-shadow: 0 1px 5px #0d1021;
+}
+.departure img {
+  width: 74px;
+  transform: rotate(-14deg);
+  transition: transform .45s var(--cut);
+  filter: drop-shadow(0 3px 6px #07090e3d);
+}
+.departure:hover img { transform: translate(6px,-5px) rotate(-19deg); }
+.departure svg {
+  position: absolute;
+  width: min(23vw, 340px);
+  right: 76%;
+  top: 16%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: #fffc;
+  stroke-width: 1.6;
+  stroke-dasharray: 6 7;
+}
+.star-trails .departure svg { stroke: #ffea80; filter: drop-shadow(0 0 2px #ffec79); }
+.star-trails .departure::before, .star-trails .departure::after {
+  content: '✦';
+  color: #fff9ad;
+  font-size: 25px;
+  position: absolute;
+  left: -20%;
+  top: -5px;
+}
+.star-trails .departure::after { left: auto; right: 3%; top: 15%; font-size: 18px; }
+.chapter .boarding {
+  padding: 8px 13px;
+  margin-left: 16px;
+  border-inline: 1px dashed #171b1f;
+  background: #fafaf5;
+  color: #162026;
+  transform: rotate(-3deg);
+  transition: transform .3s var(--cut);
+}
+.boarding:hover { transform: rotate(0deg); }
+.example .relay {
+  grid-column: 2;
+  border-top: 1px dashed #959595;
+  color: #3e525d;
+  justify-self: start;
+  padding-block: 12px;
+}
+.example .relay:hover { color: var(--ink); }
+.example:has(.relay) { row-gap: 10px; }
+body .flight-notice:not([hidden]) {
+  position: fixed;
+  z-index: 450;
+  top: 88px;
+  right: var(--edge);
+  max-width: 88%;
+  padding: 14px 18px;
+  background: #fff;
+  color: #171c20;
+  box-shadow: 0 8px 26px #06091033;
+  animation: develop .3s var(--cut);
+}
+body .flight-notice[hidden] { display: none; }
+body dialog.logbook {
+  padding: 0;
+  border: none;
+  margin: auto;
+  width: min(510px, 94%);
+  height: fit-content;
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  color: var(--ink);
+  font: 14px/1.5 var(--type);
+}
+.logbook::backdrop { background: #060e18a8; backdrop-filter: blur(9px); }
+.logbook[open] { animation: develop .32s var(--cut); }
+.log-panel { padding: 20px 32px; border-top: 5px solid #ec643e; }
+.logbook header, .logbook h2, .runway {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logbook small { font: 12px/1.5 var(--index); }
+.logbook .close-log { width: 40px; height: 40px; margin-right: -8px; }
+.close-log i { width: 23px; height: 23px; }
+body .logbook h2 {
+  font: 500 34px/1.25 var(--book);
+  margin: 8px 0 14px;
+  align-items: baseline;
+}
+.logbook h2 small { font-size: 17px; }
+body a.stamp {
+  display: flex;
+  justify-content: start;
+  gap: 17px;
+  min-width: 0;
+  padding: 14px 0;
+}
+.stamps a.stamp { border-top: 1px solid #cfd2d4; }
+.stamp i:first-child { width: 25px; height: 25px; }
+.stamp i:last-of-type { margin-left: auto; }
+.stamp small { display: block; font: 13px/1.5 var(--type); color: #5c6065; margin-top: 3px; }
+.stamp b { font: 600 16px/1.4 var(--type); }
+a.stamp.stamped { color: #066250; }
+.stamp.stamped i:first-child { transform: rotate(-12deg); }
+a.stamp:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.flight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-block: 1px dashed #a9adb0;
+}
+.logbook a.fly-link { padding: 12px 18px; background: #15191d; color: white; }
+.logbook .flight-ticket { font-size: 13px; min-height: 36px; }
+.flight-ticket:not(:disabled):hover { text-decoration: underline; }
+.flight-ticket:disabled { color: #565e64; cursor: default; }
+.logbook .print-ticket:not([hidden]) { display: block; padding: 14px 0; color: #066250; }
+.print-ticket img { width: 100%; height: auto; display: block; margin-bottom: 9px; box-shadow: 0 3px 14px #07152024; }
+.print-ticket i { display: inline-block; margin-right: 6px; vertical-align: middle; }
+.print-ticket:hover span { text-decoration: underline; }
+.hidden-routes { margin-top: 12px; }
+.hidden-routes summary { cursor: pointer; padding-block: 6px; font-size: 13px; }
+.hidden-routes li {
+  display: flex;
+  justify-content: start;
+  font-size: 13px;
+  padding: 5px 0;
+  cursor: default;
+}
+.hidden-routes i { height: 15px; width: 15px; }
+.hidden-routes button { font-size: 13px; padding: 9px 14px 9px 0; }
+.hidden-routes .clear-route { color: #962b19; }
+.hidden-routes button:hover { text-decoration: underline; }
+.hidden-routes button:disabled { display: none; }
+.hidden-routes p { font-size: 13px; }
+
+/* Full-width playable landscape */
+.mission-section {
+  color: var(--paper);
+  scroll-margin-top: var(--nav-height);
+  background: var(--night);
+}
+.runway, .flight-route { padding-inline: var(--edge); }
+.runway { min-height: 92px; gap: 12px; }
+.runway h2 { font: 500 36px/1.2 var(--book); }
+.runway small { font: 14px var(--index); margin-right: 16px; }
+.airspace {
+  position: relative;
+  isolation: isolate;
+  height: clamp(340px, calc(100svh - 260px), 680px);
+  background: #132836;
+  overflow: hidden;
+}
+.airspace > img, .airspace::after, #missionCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.airspace > img {
+  object-fit: cover;
+  opacity: 0;
+  z-index: -2;
+  transition: opacity 1.3s, filter .6s;
+  filter: saturate(.9);
+}
+.airspace > img.in-view { opacity: 1; }
+.airspace[data-mode="night"] > img { filter: saturate(.48) brightness(.65) hue-rotate(185deg); }
+.airspace::after {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(#07111ede, #08142342 25%, #07132250 65%, #07121de6);
+}
+.airspace:not([data-phase="running"])::after {
+  background: linear-gradient(#07111ec9, #08122282 40%, #060f1ac9);
+}
+#missionCanvas {
+  touch-action: pan-y;
+  cursor: crosshair;
+  outline-offset: -3px;
+}
+.airspace[data-phase="running"] #missionCanvas { touch-action: none; }
+.airspace:not([data-phase="running"]) #missionCanvas { cursor: pointer; }
+.altimeter, .run-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: absolute;
+  left: var(--edge);
+  right: var(--edge);
+  bottom: 22px;
+}
+.altimeter {
+  bottom: auto;
+  top: 20px;
+  font: 14px/1.5 var(--index);
+  pointer-events: none;
+}
+#landmark { margin-right: auto; }
+#flightBest { border-left: 1px solid #fff8; padding-left: 12px; }
+.flight-summary {
+  position: absolute;
+  inset: 50% 0 auto;
+  transform: translateY(-50%);
+  text-align: center;
+  pointer-events: none;
+  font-size: 15px;
+  text-shadow: 0 1px 6px #05080c7d;
+}
+.flight-summary strong { display: block; font: 500 52px/1.35 var(--book); margin-bottom: 12px; }
+.run-controls button {
+  width: 46px;
+  height: 46px;
+  border: 1px solid #fff9;
+  color: white;
+  border-radius: 50%;
+  touch-action: manipulation;
+}
+#missionStart {
+  width: 112px;
+  border-radius: 2px;
+  background: white;
+  color: #111518;
+}
+#lightMode { display: flex; margin-right: auto; }
+#lightMode button { border: none; }
+#lightMode button[aria-pressed=true] { color: #ffde86; }
+.run-controls button:disabled { opacity: .55; cursor: default; }
+.run-controls button:not(:disabled):hover { background: #fff3; }
+.run-controls #missionStart:hover { background: #deebf1; }
+.run-controls :is(#climb,#dive) i { width: 26px; height: 26px; }
+.flight-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: #ffcf68;
+  transform-origin: left;
+}
+.flight-route { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 22px; }
+.flight-route a.stamp { gap: 12px; min-height: 88px; }
+.flight-route .stamp b { font-weight: 400; font-size: 15px; }
+.flight-route .stamp.stamped { color: #93efce; }
+.flight-route .stamp i:last-of-type { margin-left: 0; }
+@media (max-width: 1090px) {
+  .nav-menu { display: none; }
+  .hero .departure { right: 10%; }
+  .departure svg { width: 15vw; }
+  .flight-route { gap: 10px; }
+  .flight-route a.stamp { gap: 8px; }
+}
+@media (max-width: 880px) {
+  .flight-route { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 14px; }
+  .flight-route a.stamp { min-height: 58px; }
+  .flight-route .stamp i:first-child { width: 19px; height: 19px; }
+  .flight-route .stamp b { font-size: 13px; }
+  .hero .departure { top: 20%; }
+  .departure img { width: 56px; }
+  html[lang=en] .hero .departure { top: 86px; }
+  html[lang=en] .hero { padding-top: 168px; }
+}
+@media (max-width: 768px) {
+  .hero .departure { top: 15%; right: 6%; font-size: 12px; }
+  .departure img { width: 48px; }
+  .departure svg { width: 112px; top: 10%; }
+  .flight-entry span { display: none; }
+  body .flight-entry { gap: 6px; }
+  .nav-container, .edition .mast { gap: 14px; }
+  .example .relay { margin-top: 12px; }
+  .log-panel { padding: 12px 20px; }
+  .stamps a.stamp { gap: 12px; padding: 12px 0; }
+  .stamp b { font-size: 15px; }
+  .stamp small { font-size: 12px; }
+  .runway { min-height: 72px; }
+  .runway h2 { font-size: 23px; }
+  .runway small { font-size: 12px; margin-right: 8px; }
+  .mission-section .open-log { gap: 5px; font-size: 12px; }
+  .airspace { height: clamp(340px, calc(100svh - 270px), 580px); }
+  .altimeter { font-size: 12px; gap: 8px; flex-wrap: wrap; }
+  .flight-summary strong { font-size: 31px; }
+  .flight-summary { font-size: 13px; }
+  .run-controls { gap: 6px; }
+  .run-controls button { width: 40px; height: 40px; }
+  #missionStart { width: 95px; }
+}
+@media (max-width: 620px) {
+  .hero { padding-top: 162px; }
+  .hero .departure { top: 80px; right: 4%; }
+  .departure svg { width: 125px; }
+  .nav-container, .edition .mast { gap: 10px; }
+  .edition .mast a:first-child, .nav-logo { font-size: 12px; }
+  .mast a:nth-child(2) { font-size: 12px; white-space: nowrap; }
+  .flight-route a.stamp { gap: 6px; }
+  .flight-route .stamp i:last-of-type { width: 15px; }
+  .quick-search { font-size: 0; gap: 0; }
+  .quick-search::before { width: 22px; }
+  .flight-summary { padding-inline: 26%; }
+  .flight-summary strong { font-size: 26px; }
+  .altimeter { font-size: 11px; }
+  .flight-actions { gap: 9px; padding-block: 10px; }
+  .flight-actions .flight-ticket { font-size: 12px; }
+  .flight-actions a.fly-link { padding: 10px; font-size: 13px; }
+}
+@media (max-width: 400px) {
+  .edition .mast { gap: 8px; }
+  .mast a:first-child::before { display: none; }
+  .mast button.flight-entry small { display: none; }
+  .run-controls { gap: 4px; left: 3%; right: 3%; }
+  .run-controls #lightMode button { width: 33px; }
+  .run-controls #missionStart { width: 85px; gap: 4px; }
+  .run-controls #missionStart span { font-size: 12px; }
+  .flight-route .stamp b { font-size: 12px; }
+  .flight-route .stamp i:first-child { width: 16px; height: 16px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .departure svg { animation: fly-dash 12s linear infinite; }
+  .airspace[data-phase=running] img.in-view { animation: scenery 9s linear both; }
+}
+@keyframes fly-dash { to { stroke-dashoffset: -130; } }
+@keyframes scenery { to { transform: scale(1.09); } }
+@media (prefers-reduced-motion: reduce) {
+  .logbook, .departure *, .airspace *, .flight-notice { animation: none !important; transition: none !important; }
+}
