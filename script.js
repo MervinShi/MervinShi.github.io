@@ -58,14 +58,12 @@ function applyLanguage(lang) {
   const currentLangEl = document.querySelector('.current-lang');
   if (currentLangEl) currentLangEl.textContent = translations[lang].currentLang;
 
-  const resumeLink = document.getElementById('resumeLink');
-  if (resumeLink) {
-    resumeLink.href = lang === 'zh' ? './resume/Resume_CN.pdf' : './resume/Resume_EN.pdf';
-  }
-  const consoleResumeLink = document.getElementById('consoleResumeLink');
-  if (consoleResumeLink) {
-    consoleResumeLink.href = lang === 'zh' ? './resume/Resume_CN.pdf' : './resume/Resume_EN.pdf';
-  }
+  document.querySelectorAll('#resumeLink, #consoleResumeLink, #heroResume').forEach(link => {
+    link.href = lang === 'zh' ? './resume/Resume_CN.pdf' : './resume/Resume_EN.pdf';
+  });
+  const search = document.querySelector('.quick-search');
+  search.title = lang === 'zh' ? '打开命令面板' : 'Open command palette';
+  search.setAttribute('aria-label', search.title);
 
   window.dispatchEvent(new CustomEvent('languagechanged', { detail: lang }));
 }
@@ -257,7 +255,7 @@ const heroTopics = {
   campus: {
     kicker: { zh: '信号 03', en: 'SIGNAL 03' },
     zh: {
-      title: 'HIT Shenzhen 工科底盘',
+      title: '在哈工大深圳学计算机',
       body: 'GPA 89/100，排名 84/609（前 13.8%），在多项目并行中保持稳定输出。',
     },
     en: {
@@ -338,13 +336,13 @@ const projectNotes = {
 const journeyNotes = {
   hit: {
     index: { zh: '节点 01', en: 'NODE 01' },
-    title: 'HIT Shenzhen',
+    title: { zh: '哈工大深圳', en: 'HIT Shenzhen' },
     zh: '在工科训练中搭建技术底盘，把课堂、项目和自学连接成稳定的成长系统。',
     en: 'Building a technical foundation through engineering training, connecting classes, projects, and self-learning into a stable growth system.',
   },
   nus: {
     index: { zh: '节点 02', en: 'NODE 02' },
-    title: 'NUS Summer School',
+    title: { zh: '新加坡国立大学暑校', en: 'NUS Summer School' },
     zh: '在国际交流中观察不同学习方式，拓展计算机科学之外的协作和表达视角。',
     en: 'Observing different learning modes through international exchange, expanding collaboration and communication beyond computer science.',
   },
@@ -404,71 +402,37 @@ function localized(entry, key = 'body') {
 }
 
 // ---------------------------------------------------------------------------
-// 7. Hero Animation
-// ---------------------------------------------------------------------------
-function initHeroAnimation() {
-  const name = document.getElementById('heroName');
-  if (!name) return;
-
-  const subtitle = document.querySelector('.hero-subtitle');
-  const description = document.querySelector('.hero-description');
-  const actions = document.querySelector('.hero-actions');
-  const contact = document.querySelector('.hero-contact');
-
-  const isMobile = Device.mobile();
-  const fontTimeout = isMobile ? 800 : 2000;
-
-  function showContent() {
-    const delays = [
-      { el: subtitle, delay: 150 },
-      { el: description, delay: isMobile ? 250 : 350 },
-      { el: actions, delay: isMobile ? 350 : 500 },
-      { el: contact, delay: isMobile ? 450 : 700 },
-    ];
-
-    delays.forEach(({ el, delay }) => {
-      if (el) setTimeout(() => el.classList.add('visible'), delay);
-    });
-  }
-
-  // Try font loading, fallback on timeout
-  const fallback = setTimeout(() => {
-    name.classList.add('visible');
-    showContent();
-  }, fontTimeout);
-
-  document.fonts.ready
-    .then(() => {
-      clearTimeout(fallback);
-      name.classList.add('visible');
-      setTimeout(showContent, 250);
-    })
-    .catch(() => {
-      clearTimeout(fallback);
-      name.classList.add('visible');
-      showContent();
-    });
-}
-
-// ---------------------------------------------------------------------------
-// 8. Cursor Glow on Hero (desktop only)
-// ---------------------------------------------------------------------------
-function initCursorGlow() {
-  if (Device.mobile() || Device.reducedMotion()) return;
-
+// 7. Photographic cover
+function initCover() {
   const hero = document.querySelector('.hero');
-  if (!hero) return;
+  const images = hero.querySelectorAll('.covers img');
+  const buttons = hero.querySelectorAll('.frames button');
+  const credit = hero.querySelector('.cover-credit');
+  const stories = ['IMG_4451.JPG', '1.JPG', 'IMG_8467.JPG'].map(key =>
+    photoStories.find(story => story.key === key));
+  let selected = 0;
+  function render() {
+    const en = currentLanguage === 'en';
+    buttons.forEach((button, i) => {
+      const title = stories[i].mood[currentLanguage];
+      button.title = title;
+      button.setAttribute('aria-label', (en ? 'Show cover: ' : '切换封面：') + title);
+      button.setAttribute('aria-pressed', i === selected);
+      images[i].classList.toggle('current', i === selected);
+    });
+    credit.textContent = '0' + (selected + 1) + ' / 03  ·  ' + stories[selected].mood[currentLanguage] + ' ↗';
+  }
+  buttons.forEach((button, i) => button.addEventListener('click', () => {
+    selected = i;
+    render();
+  }));
+  window.addEventListener('languagechanged', render);
+  render();
 
-  hero.addEventListener('mousemove', (e) => {
-    const rect = hero.getBoundingClientRect();
-    hero.style.setProperty('--cursor-x', `${e.clientX - rect.left}px`);
-    hero.style.setProperty('--cursor-y', `${e.clientY - rect.top}px`);
-    hero.classList.add('glow-active');
-  });
-
-  hero.addEventListener('mouseleave', () => {
-    hero.classList.remove('glow-active');
-  });
+  const dock = document.querySelector('.scene-dock');
+  new IntersectionObserver(([entry]) => {
+    dock.classList.toggle('past-cover', !entry.isIntersecting);
+  }, { rootMargin: '-80px 0px 0px' }).observe(hero);
 }
 
 // ---------------------------------------------------------------------------
@@ -1268,31 +1232,6 @@ function initContactActions() {
 }
 
 // ---------------------------------------------------------------------------
-// 12. Background Image Preloader
-// ---------------------------------------------------------------------------
-function preloadBackground() {
-  const img = new Image();
-  let loaded = false;
-
-  img.onload = () => {
-    if (!loaded) {
-      loaded = true;
-      document.querySelector('.hero')?.classList.add('background-loaded');
-    }
-  };
-
-  // Try relative path first (works for GitHub Pages)
-  img.src = './images/background.jpg';
-
-  // Mobile/slow-connection timeout for fallback CSS gradient
-  if (Device.slowConnection() || Device.mobile()) {
-    setTimeout(() => {
-      if (!loaded) console.log('Background: using CSS gradient fallback');
-    }, 3000);
-  }
-}
-
-// ---------------------------------------------------------------------------
 // 13. Bootstrap
 // ---------------------------------------------------------------------------
 document.addEventListener('DOMContentLoaded', () => {
@@ -1301,8 +1240,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavScroll();
   initActiveNavTracking();
   initScrollAnimations();
-  initHeroAnimation();
-  initCursorGlow();
+  initCover();
   initStatsCounter();
   initGallery();
   initScrollProgress();
@@ -1316,5 +1254,4 @@ document.addEventListener('DOMContentLoaded', () => {
   initJourneyMap();
   initCommandPalette();
   initContactActions();
-  preloadBackground();
 });
