@@ -1519,10 +1519,10 @@ function paintNewYear(g,im,card){
  g.translate(540,749);g.scale(1,.81);halo(0,0,591,'#03102d',.87);g.restore()
  g.save();g.textAlign='center';g.textBaseline='middle';g.shadowColor='#010926';g.shadowBlur=16
  function text(t,y,face,color,max=914){g.fillStyle=color;g.font=face;g.fillText(t,xmid,y,max)}
- text('H A P P Y   N E W   Y E A R',482,'25px Georgia, serif','#ffe5aa')
- line(271,482,335,482,'#ffe1a0',1.5,.82);line(745,482,809,482,'#ffe1a0',1.5,.82)
+ text('幸 会',475,'60px '+family,'#ffe6aa')
+ line(337,475,431,475,'#ffe1a0',1.5,.82);line(649,475,743,475,'#ffe1a0',1.5,.82)
  g.globalAlpha=1
- text('2027',582,'italic 138px Georgia, serif','#ffe5a2')
+ text('2027',587,'italic 130px Georgia, serif','#ffe5a2')
  const seg=typeof Intl.Segmenter==='function'?new Intl.Segmenter('zh',{granularity:'grapheme'}):null
  function rows(value,size,maxWidth){
   const parts=seg?Array.from(seg.segment(value),s=>s.segment):Array.from(value)
