@@ -8,74 +8,36 @@
     <meta name="author" content="Mervin Shi">
     <meta name="theme-color" content="#090908">
     <title>Mervin Shi | AI Explorer</title>
-    <link rel="stylesheet" href="styles.css?v=folio-2">
-    <link rel="stylesheet" href="exhibition.css?v=1">
-    <style>
-        @font-face {
-            font-family: 'MingMeiXiangChunTian';
-            src: url('AaZhuNiWoMingMeiXiangChunTian/AaZhuNiWoMingMeiXiangChunTian-2.ttf') format('truetype');
-            font-weight: normal;
-            font-style: normal;
-            font-display: swap;
-        }
-    </style>
+    <link rel="preload" as="font" type="font/woff2" href="signature.woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="stylesheet" href="exhibition.css?v=3">
 </head>
 <body>
-    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-    <div class="motion-backdrop" aria-hidden="true"></div>
-    <div class="motion-cursor" aria-hidden="true"></div>
-    <div class="motion-route-flash" id="motionRouteFlash" aria-hidden="true"></div>
-    <div class="scene-dock" aria-label="场景切换">
-        <button class="scene-dock-link active" type="button" data-scene-target="#about" data-lang-zh="档案" data-lang-en="Archive">档案</button>
-        <button class="scene-dock-link" type="button" data-scene-target="#projects" data-lang-zh="工作台" data-lang-en="Projects">工作台</button>
-        <button class="scene-dock-link" type="button" data-scene-target="#gallery" data-lang-zh="暗房" data-lang-en="Darkroom">暗房</button>
-        <button class="scene-dock-link" type="button" data-scene-target="#console" data-lang-zh="控制台" data-lang-en="Console">控制台</button>
-        <button class="scene-dock-link" type="button" data-scene-target="#mission" data-lang-zh="任务" data-lang-en="Mission">任务</button>
-        <button class="scene-dock-link" type="button" data-scene-target="#journey" data-lang-zh="轨迹" data-lang-en="Journey">轨迹</button>
-        <span class="scene-divider" aria-hidden="true"></span>
-        <button class="scene-mode active" type="button" data-scene-mode="lacquer" aria-label="Lacquer mode">01</button>
-        <button class="scene-mode" type="button" data-scene-mode="notebook" aria-label="Notebook mode">02</button>
-        <button class="scene-mode" type="button" data-scene-mode="signal" aria-label="Signal mode">03</button>
-    </div>
 
     <!-- Navigation -->
     <nav class="nav" role="navigation" aria-label="主导航">
         <div class="nav-container">
-            <a href="#" class="nav-logo" aria-label="Mervin Shi 首页">MervinShi</a>
-            <button class="nav-toggle" id="navToggle" aria-label="菜单" aria-expanded="false">
-                <span></span><span></span><span></span>
-            </button>
+            <a href="#top" class="nav-logo">Mervin Shi</a>
             <ul class="nav-menu" id="navMenu" role="menubar">
                 <li role="none"><a href="#about" class="nav-link" role="menuitem" data-lang-zh="关于" data-lang-en="About">关于</a></li>
                 <li role="none"><a href="#projects" class="nav-link" role="menuitem" data-lang-zh="项目" data-lang-en="Projects">项目</a></li>
                 <li role="none"><a href="#gallery" class="nav-link" role="menuitem" data-lang-zh="摄影" data-lang-en="Gallery">摄影</a></li>
+                <li role="none"><a href="#journey" class="nav-link" role="menuitem" data-lang-zh="轨迹" data-lang-en="Journey">轨迹</a></li>
                 <li role="none"><a href="#education" class="nav-link" role="menuitem" data-lang-zh="教育" data-lang-en="Education">教育</a></li>
                 <li role="none"><a href="#console" class="nav-link" role="menuitem" data-lang-zh="履历" data-lang-en="Console">履历</a></li>
                 <li role="none"><a href="#skills" class="nav-link" role="menuitem" data-lang-zh="技能" data-lang-en="Skills">技能</a></li>
                 <li role="none"><a href="#mission" class="nav-link" role="menuitem" data-lang-zh="任务" data-lang-en="Mission">任务</a></li>
                 <li role="none"><a href="#interests" class="nav-link" role="menuitem" data-lang-zh="兴趣" data-lang-en="Interests">兴趣</a></li>
-                <li role="none"><a href="#journey" class="nav-link" role="menuitem" data-lang-zh="轨迹" data-lang-en="Journey">轨迹</a></li>
                 <li role="none"><a href="#contact" class="nav-link" role="menuitem" data-lang-zh="联系" data-lang-en="Contact">联系</a></li>
-                <li class="nav-dropdown" role="none">
-                    <button class="nav-lang-btn" onclick="toggleLangDropdown()" aria-label="切换语言" aria-expanded="false" aria-haspopup="true">
-                        <span class="current-lang">中文</span>
-                        <span class="dropdown-arrow" aria-hidden="true">▼</span>
-                    </button>
-                    <div class="nav-dropdown-menu" id="langDropdown" role="menu">
-                        <a href="javascript:void(0)" onclick="setLanguage('zh')" role="menuitem">中文</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('en')" role="menuitem">English</a>
-                    </div>
-                </li>
             </ul>
-            <button type="button" class="quick-search" data-command-open aria-label="搜索 / Search" title="搜索 / Search">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-            </button>
+            <button class="site-language" type="button" id="language">English</button>
+            <button type="button" class="quick-search" data-command-open data-lang-zh="目录" data-lang-en="Index">目录</button>
         </div>
     </nav>
 
-    <header class="hero">
+    <header class="hero" id="top">
         <div class="covers" aria-hidden="true">
-            <img class="current" src="images/cover-city.jpg" fetchpriority="high" alt="">
+            <img class="current" src="images/dusk.jpg" fetchpriority="high" alt="">
             <img src="images/1.JPG" fetchpriority="low" alt="">
             <img src="images/cover-lake.jpg" fetchpriority="low" alt="">
         </div>
@@ -87,14 +49,16 @@
                 <p class="hero-description" data-lang-zh="哈尔滨工业大学（深圳） · 计算机科学与技术本科生" data-lang-en="Computer Science undergraduate at HIT Shenzhen">哈尔滨工业大学（深圳） · 计算机科学与技术本科生</p>
                 <div class="hero-actions">
                     <a href="#projects" class="btn btn-primary" data-lang-zh="查看项目" data-lang-en="Projects">查看项目</a>
+                    <a href="#journey" class="btn btn-secondary" data-lang-zh="成长轨迹" data-lang-en="Journey">成长轨迹</a>
                     <a href="./resume/Resume_CN.pdf" id="heroResume" class="btn btn-secondary" target="_blank" rel="noopener" data-lang-zh="查看简历" data-lang-en="Resume">查看简历</a>
                 </div>
             </div>
         </div>
         <div class="cover-bar">
-            <a href="#gallery" aria-live="polite" class="cover-credit"></a>
+            <a href="#about" class="descend" data-lang-zh="向下探索" data-lang-en="Explore">向下探索</a>
+            <a href="photos.html#8" aria-live="polite" class="cover-credit"></a>
             <div class="frames">
-                <button type="button" aria-pressed="true"><img src="images/cover-city.jpg" alt=""></button>
+                <button type="button" aria-pressed="true"><img src="images/dusk.jpg" alt=""></button>
                 <button type="button" aria-pressed="false"><img src="images/1.JPG" alt=""></button>
                 <button type="button" aria-pressed="false"><img src="images/cover-lake.jpg" alt=""></button>
             </div>
@@ -110,36 +74,19 @@
                     <span class="section-label" aria-hidden="true">01</span>
                     <h2 class="section-title" id="about-title" data-lang-zh="关于我" data-lang-en="About Me">关于我</h2>
                 </header>
-                <div class="about-content">
-                    <p data-lang-zh="我在哈工大（深圳）学习计算机科学与技术。做效率工具时，我关心智能体能否把任务真正做完；做情感陪伴模型和多语言叙事引擎时，我更在意一句话听起来是否自然。我的工作从数据标注、提示词迭代一直延伸到前端交互。" data-lang-en="I study computer science at HIT Shenzhen. In productivity tools, I care about whether an agent can finish a task. In companion models and multilingual storytelling, I listen for how natural a line sounds. My work spans data annotation, prompt design and frontend interactions.">我在哈工大（深圳）学习计算机科学与技术。做效率工具时，我关心智能体能否把任务真正做完；做情感陪伴模型和多语言叙事引擎时，我更在意一句话听起来是否自然。我的工作从数据标注、提示词迭代一直延伸到前端交互。</p>
-                </div>
-                <div class="hero-orbit" aria-label="探索入口">
-                    <button class="hero-orbit-chip active" type="button" data-hero-topic="ai">AI</button>
-                    <button class="hero-orbit-chip" type="button" data-hero-topic="photo" data-lang-zh="摄影" data-lang-en="Photo">摄影</button>
-                    <button class="hero-orbit-chip" type="button" data-hero-topic="campus" data-lang-zh="校园" data-lang-en="Campus">校园</button>
-                    <button class="hero-orbit-chip" type="button" data-hero-topic="travel" data-lang-zh="旅行" data-lang-en="Travel">旅行</button>
-                </div>
-                <aside class="hero-insight" id="heroInsight" aria-live="polite">
-                    <span class="hero-insight-kicker" data-lang-zh="信号 01" data-lang-en="SIGNAL 01">信号 01</span>
-                    <strong data-lang-zh="AI 应用与交互系统" data-lang-en="AI Applications & Interaction Systems">AI 应用与交互系统</strong>
-                    <p data-lang-zh="围绕 Code Agent、MCP、Skill、Plan-and-Execute 和大模型 API，把 AI 能力转译成真实工具与交互产品。" data-lang-en="Working with Code Agents, MCP, Skills, Plan-and-Execute, and LLM APIs to translate AI capability into real tools and interactive products.">围绕 Code Agent、MCP、Skill、Plan-and-Execute 和大模型 API，把 AI 能力转译成真实工具与交互产品。</p>
-                </aside>
-                <div class="archive-grid" aria-label="个人档案">
-                    <button class="archive-card active" type="button" data-archive="curiosity">
-                        <span data-lang-zh="档案 01" data-lang-en="ARCHIVE 01">档案 01</span>
-                        <strong data-lang-zh="GPA 89 / 前 13.8%" data-lang-en="GPA 89 / Top 13.8%">GPA 89 / 前 13.8%</strong>
-                        <p data-lang-zh="在多项目并行下保持稳定成绩，概率论满分、微积分 99/100。" data-lang-en="Maintained strong academic performance while running multiple projects; full-mark Probability and 99/100 Calculus.">在多项目并行下保持稳定成绩，概率论满分、微积分 99/100。</p>
-                    </button>
-                    <button class="archive-card" type="button" data-archive="builder">
-                        <span data-lang-zh="档案 02" data-lang-en="ARCHIVE 02">档案 02</span>
-                        <strong data-lang-zh="AI Agent 实践" data-lang-en="AI Agent Practice">AI Agent 实践</strong>
-                        <p data-lang-zh="熟悉 Code Agent、MCP、Skill、Harness 调度与工具调用流程。" data-lang-en="Exploring Code Agents, MCP, Skills, harness scheduling, and tool-use workflows.">熟悉 Code Agent、MCP、Skill、Harness 调度与工具调用流程。</p>
-                    </button>
-                    <button class="archive-card" type="button" data-archive="lens">
-                        <span data-lang-zh="档案 03" data-lang-en="ARCHIVE 03">档案 03</span>
-                        <strong data-lang-zh="跨角色推进" data-lang-en="Cross-role Delivery">跨角色推进</strong>
-                        <p data-lang-zh="在产品、前端、数据标注、Prompt 与项目管理之间推进协作。" data-lang-en="Driving collaboration across product, frontend, data annotation, prompt iteration, and project management.">在产品、前端、数据标注、Prompt 与项目管理之间推进协作。</p>
-                    </button>
+                <div class="intro">
+                    <div class="about-content">
+                        <p data-lang-zh="我在哈工大（深圳）学习计算机科学与技术。做效率工具时，我关心智能体能否把任务真正做完；做情感陪伴模型和多语言叙事引擎时，我更在意一句话听起来是否自然。我的工作从数据标注、提示词迭代一直延伸到前端交互。" data-lang-en="I study computer science at HIT Shenzhen. In productivity tools, I care about whether an agent can finish a task. In companion models and multilingual storytelling, I listen for how natural a line sounds. My work spans data annotation, prompt design and frontend interactions.">我在哈工大（深圳）学习计算机科学与技术。做效率工具时，我关心智能体能否把任务真正做完；做情感陪伴模型和多语言叙事引擎时，我更在意一句话听起来是否自然。我的工作从数据标注、提示词迭代一直延伸到前端交互。</p>
+                    </div>
+                    <div class="interlude">
+                        <div class="hero-orbit" aria-label="探索入口">
+                            <button class="hero-orbit-chip active" type="button" data-hero-topic="ai">AI</button>
+                            <button class="hero-orbit-chip" type="button" data-hero-topic="photo" data-lang-zh="摄影" data-lang-en="Photo">摄影</button>
+                            <button class="hero-orbit-chip" type="button" data-hero-topic="campus" data-lang-zh="校园" data-lang-en="Campus">校园</button>
+                            <button class="hero-orbit-chip" type="button" data-hero-topic="travel" data-lang-zh="旅行" data-lang-en="Travel">旅行</button>
+                        </div>
+                        <aside id="heroInsight" aria-live="polite"></aside>
+                    </div>
                 </div>
             </div>
         </section>
@@ -207,11 +154,69 @@
             </div>
         </section>
 
+        <!-- Journey Section -->
+        <section id="journey" class="journey-section" aria-labelledby="journey-title">
+            <div class="journey-stage">
+                <div class="journey-head">
+                    <h2 id="journey-title"><small>04</small> <span data-lang-zh="成长轨迹" data-lang-en="Journey">成长轨迹</span></h2>
+                    <a href="#education" data-lang-zh="继续阅读" data-lang-en="Continue">继续阅读</a>
+                </div>
+                <div class="chapters">
+                    <article class="chapter" id="chapter-1">
+                        <img class="landscape" src="images/dusk.jpg" alt="" loading="lazy">
+                        <div class="chapter-copy">
+                            <p class="chapter-date" data-lang-zh="2024.09" data-lang-en="2024.09">2024.09</p>
+                            <h3 data-lang-zh="在深圳学计算机" data-lang-en="Computer science in Shenzhen">在深圳学计算机</h3>
+                            <p class="chapter-text" data-lang-zh="在哈工大（深圳）读计算机科学与技术。课堂上学概率论和微积分，课后把写下的代码放到网页上，看看别人怎么用。" data-lang-en="I started studying computer science at HIT Shenzhen. Between probability and calculus classes, I put code on the web to see how people used it.">在哈工大（深圳）读计算机科学与技术。课堂上学概率论和微积分，课后把写下的代码放到网页上，看看别人怎么用。</p>
+                            <a href="#education" class="chapter-link" data-lang-zh="教育背景" data-lang-en="Education">教育背景</a>
+                        </div>
+                        <a class="chapter-credit" href="photos.html#8" data-lang-zh="摄影 · 晚来之光" data-lang-en="Photo · Late light">摄影 · 晚来之光</a>
+                    </article>
+                    <article class="chapter" id="chapter-2">
+                        <img class="landscape" src="images/flight.jpg" alt="" loading="lazy">
+                        <div class="chapter-copy">
+                            <p class="chapter-date" data-lang-zh="2025.06" data-lang-en="2025.06">2025.06</p>
+                            <h3 data-lang-zh="新加坡的夏天" data-lang-en="A summer in Singapore">新加坡的夏天</h3>
+                            <p class="chapter-text" data-lang-zh="在新加坡国立大学的计算思维暑校，我和同学一起拆解问题，也练习把解法讲给不同背景的人听。课程项目获得 A 级评价。" data-lang-en="At the National University of Singapore, I studied computational thinking and practiced explaining solutions to classmates from different backgrounds. The course project received an A.">在新加坡国立大学的计算思维暑校，我和同学一起拆解问题，也练习把解法讲给不同背景的人听。课程项目获得 A 级评价。</p>
+                            <a href="#education" class="chapter-link" data-lang-zh="暑校经历" data-lang-en="Summer school">暑校经历</a>
+                        </div>
+                        <a class="chapter-credit" href="photos.html#5" data-lang-zh="摄影 · 旅途痕迹" data-lang-en="Photo · Travel trace">摄影 · 旅途痕迹</a>
+                    </article>
+                    <article class="chapter" id="chapter-3">
+                        <img class="landscape" src="images/tide.jpg" alt="" loading="lazy">
+                        <div class="chapter-copy">
+                            <p class="chapter-date" data-lang-zh="2025" data-lang-en="2025">2025</p>
+                            <h3 data-lang-zh="让对话有回应" data-lang-en="Listening between lines">让对话有回应</h3>
+                            <p class="chapter-text" data-lang-zh="做情感陪伴模型时，我标注了五千多条对话，也把模型的回复接到前端。第一句话何时出现，成了我关心的交互细节。" data-lang-en="I annotated over 5,000 examples and connected a companion model to a streaming interface. I started paying attention to how long it took for the first words to arrive.">做情感陪伴模型时，我标注了五千多条对话，也把模型的回复接到前端。第一句话何时出现，成了我关心的交互细节。</p>
+                            <a href="companion.html" class="chapter-link" data-lang-zh="走进陪伴模型" data-lang-en="Explore Companion AI">走进陪伴模型</a>
+                        </div>
+                        <a class="chapter-credit" href="photos.html#13" data-lang-zh="摄影 · 静止信号" data-lang-en="Photo · Still signal">摄影 · 静止信号</a>
+                    </article>
+                    <article class="chapter" id="chapter-4">
+                        <img class="landscape" src="images/1.JPG" alt="" loading="lazy">
+                        <div class="chapter-copy">
+                            <p class="chapter-date" data-lang-zh="现在" data-lang-en="Now">现在</p>
+                            <h3 data-lang-zh="把智能体带进日常" data-lang-en="Agents in everyday work">把智能体带进日常</h3>
+                            <p class="chapter-text" data-lang-zh="从这个网站到模板站和个人知识库，我把重复的步骤交给智能体，自己拆任务、检查结果，再把有效的做法留给下一次。" data-lang-en="On this site, a template library and my personal wiki, I delegate repeatable steps to agents, check the results and keep what works for the next iteration.">从这个网站到模板站和个人知识库，我把重复的步骤交给智能体，自己拆任务、检查结果，再把有效的做法留给下一次。</p>
+                            <a href="agent.html" class="chapter-link" data-lang-zh="探索智能体工作流" data-lang-en="Explore Agent Workflows">探索智能体工作流</a>
+                        </div>
+                        <a class="chapter-credit" href="photos.html#1" data-lang-zh="摄影 · 银色空气" data-lang-en="Photo · Silver air">摄影 · 银色空气</a>
+                    </article>
+                </div>
+                <div class="track">
+                    <button type="button" aria-controls="chapter-1"><span>01</span> <b data-lang-zh="深圳" data-lang-en="Shenzhen">深圳</b></button>
+                    <button type="button" aria-controls="chapter-2"><span>02</span> <b data-lang-zh="暑校" data-lang-en="Summer school">暑校</b></button>
+                    <button type="button" aria-controls="chapter-3"><span>03</span> <b data-lang-zh="对话" data-lang-en="Dialogue">对话</b></button>
+                    <button type="button" aria-controls="chapter-4"><span>04</span> <b data-lang-zh="智能体" data-lang-en="Agents">智能体</b></button>
+                </div>
+            </div>
+        </section>
+
         <!-- Education Section -->
         <section class="section section-alt" id="education" aria-labelledby="education-title">
             <div class="container">
                 <header class="section-header">
-                    <span class="section-label" aria-hidden="true">04</span>
+                    <span class="section-label" aria-hidden="true">05</span>
                     <h2 class="section-title" id="education-title" data-lang-zh="教育背景" data-lang-en="Education">教育背景</h2>
                 </header>
                 <article class="education-card">
@@ -246,7 +251,7 @@
         <section class="section console-section" id="console" aria-labelledby="console-title">
             <div class="container">
                 <header class="section-header">
-                    <span class="section-label" aria-hidden="true">05</span>
+                    <span class="section-label" aria-hidden="true">06</span>
                     <h2 class="section-title" id="console-title" data-lang-zh="履历控制台" data-lang-en="Resume Console">履历控制台</h2>
                 </header>
                 <div class="console-grid">
@@ -284,7 +289,7 @@
         <section class="section section-alt" id="skills" aria-labelledby="skills-title">
             <div class="container">
                 <header class="section-header">
-                    <span class="section-label" aria-hidden="true">06</span>
+                    <span class="section-label" aria-hidden="true">07</span>
                     <h2 class="section-title" id="skills-title" data-lang-zh="专业技术栈" data-lang-en="Tech Stack">专业技术栈</h2>
                 </header>
                 <div class="tech-stack-container">
@@ -349,7 +354,7 @@
         <section class="section mission-section" id="mission" aria-labelledby="mission-title">
             <div class="container">
                 <header class="section-header">
-                    <span class="section-label" aria-hidden="true">07</span>
+                    <span class="section-label" aria-hidden="true">08</span>
                     <h2 class="section-title" id="mission-title" data-lang-zh="探索任务" data-lang-en="Signal Mission">探索任务</h2>
                 </header>
                 <div class="mission-shell">
@@ -385,47 +390,41 @@
         <section class="section" id="interests" aria-labelledby="interests-title">
             <div class="container">
                 <header class="section-header">
-                    <span class="section-label" aria-hidden="true">08</span>
+                    <span class="section-label" aria-hidden="true">09</span>
                     <h2 class="section-title" id="interests-title" data-lang-zh="兴趣爱好" data-lang-en="Interests">兴趣爱好</h2>
                 </header>
                 <div class="interests-grid">
                     <div class="interest-item">
-                        <span class="interest-icon">📸</span>
                         <h3 data-lang-zh="摄影创作" data-lang-en="Photography">摄影创作</h3>
                         <p data-lang-zh="专注风光、旅行、人文纪实摄影。用镜头定格旅途与日常，在光影中感受世界，记录探索足迹。" data-lang-en="Focusing on landscape, travel, and documentary photography. Capturing journeys and daily life through lens, feeling world in light and shadow, recording exploration footsteps.">
                             专注风光、旅行、人文纪实摄影。用镜头定格旅途与日常，在光影中感受世界，记录探索足迹。
                         </p>
                     </div>
                     <div class="interest-item">
-                        <span class="interest-icon">🏃</span>
                         <h3 data-lang-zh="户外运动" data-lang-en="Outdoor Sports">户外运动</h3>
                         <p data-lang-zh="热爱徒步、跑步等户外活动。在大自然中释放活力，在挑战中磨砺意志，保持身心健康。" data-lang-en="Passionate about hiking, running, and other outdoor activities. Releasing vitality in nature, honing will in challenges, maintaining physical and mental health.">
                             热爱徒步、跑步等户外活动。在大自然中释放活力，在挑战中磨砺意志，保持身心健康。
                         </p>
                     </div>
                     <div class="interest-item">
-                        <span class="interest-icon">✈️</span>
                         <h3 data-lang-zh="旅行探索" data-lang-en="Travel Exploration">旅行探索</h3>
                         <p data-lang-zh="用脚步丈量世界，用心感受不同文化。在旅途中拓宽视野，在探索中发现自我，积累人生阅历。" data-lang-en="Measuring the world with footsteps, feeling different cultures with heart. Broadening horizons during journeys, discovering self in exploration, accumulating life experience.">
                             用脚步丈量世界，用心感受不同文化。在旅途中拓宽视野，在探索中发现自我，积累人生阅历。
                         </p>
                     </div>
                     <div class="interest-item">
-                        <span class="interest-icon">🎬</span>
                         <h3 data-lang-zh="影视鉴赏" data-lang-en="Film Appreciation">影视鉴赏</h3>
                         <p data-lang-zh="欣赏各类影视作品，感受叙事艺术与视觉魅力。从优秀作品中汲取灵感，培养审美素养与人文情怀。" data-lang-en="Appreciating various films and TV shows, feeling narrative art and visual charm. Drawing inspiration from excellent works, cultivating aesthetic literacy and humanistic sentiments.">
                             欣赏各类影视作品，感受叙事艺术与视觉魅力。从优秀作品中汲取灵感，培养审美素养与人文情怀。
                         </p>
                     </div>
                     <div class="interest-item">
-                        <span class="interest-icon">📚</span>
                         <h3 data-lang-zh="品阅书籍" data-lang-en="Reading Books">品阅书籍</h3>
                         <p data-lang-zh="热爱阅读各类书籍，从文学经典到科技前沿，在文字中汲取智慧，在阅读中沉淀思想，拓展认知边界，培养深度思考能力。" data-lang-en="Passionate about reading various books, from literary classics to cutting-edge technology. Gaining wisdom from words, settling thoughts through reading, expanding cognitive boundaries, and cultivating deep thinking abilities.">
                             热爱阅读各类书籍，从文学经典到科技前沿，在文字中汲取智慧，在阅读中沉淀思想，拓展认知边界，培养深度思考能力。
                         </p>
                     </div>
                     <div class="interest-item">
-                        <span class="interest-icon">🎵</span>
                         <h3 data-lang-zh="欣赏音乐" data-lang-en="Music Appreciation">欣赏音乐</h3>
                         <p data-lang-zh="热爱音乐，享受旋律带来的情感共鸣。最喜欢的歌手：泰勒·斯威夫特、孙燕姿、梦龙、拉娜·德雷。" data-lang-en="Passionate about music, enjoying the emotional resonance brought by melodies. Favorite singers: Taylor Swift, Stefanie Sun, Imagine Dragons, Lana Del Rey.">
                             热爱音乐，享受旋律带来的情感共鸣。最喜欢的歌手：泰勒·斯威夫特、孙燕姿、梦龙、拉娜·德雷。
@@ -440,44 +439,6 @@
             </div>
         </section>
 
-        <!-- Journey Section -->
-        <section class="section journey-section" id="journey" aria-labelledby="journey-title">
-            <div class="container">
-                <header class="section-header">
-                    <span class="section-label" aria-hidden="true">09</span>
-                    <h2 class="section-title" id="journey-title" data-lang-zh="成长轨迹" data-lang-en="Journey Map">成长轨迹</h2>
-                </header>
-                <div class="journey-map" aria-label="成长轨迹地图">
-                    <svg class="journey-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                        <path class="journey-route-shadow" d="M 19 52 C 30 36, 39 29, 46 28 S 62 54, 68 64 S 76 45, 82 38" />
-                        <path class="journey-route-line" d="M 19 52 C 30 36, 39 29, 46 28 S 62 54, 68 64 S 76 45, 82 38" />
-                    </svg>
-                    <span class="journey-runner" aria-hidden="true"></span>
-                    <button class="journey-node active" type="button" data-journey="hit" style="--x: 20%; --y: 52%;">
-                        <span>2024</span>
-                        <strong data-lang-zh="哈工大深圳" data-lang-en="HIT Shenzhen">哈工大深圳</strong>
-                    </button>
-                    <button class="journey-node" type="button" data-journey="nus" style="--x: 46%; --y: 28%;">
-                        <span>2025</span>
-                        <strong data-lang-zh="新国大" data-lang-en="NUS">新国大</strong>
-                    </button>
-                    <button class="journey-node" type="button" data-journey="photo" style="--x: 68%; --y: 64%;">
-                        <span>2025</span>
-                        <strong data-lang-zh="陪伴模型" data-lang-en="Companion LLM">陪伴模型</strong>
-                    </button>
-                    <button class="journey-node" type="button" data-journey="ai" style="--x: 82%; --y: 38%;">
-                        <span>Agent</span>
-                        <strong data-lang-zh="效率工具" data-lang-en="Agent Tools">效率工具</strong>
-                    </button>
-                    <aside class="journey-card" id="journeyCard" aria-live="polite">
-                        <span data-lang-zh="节点 01" data-lang-en="NODE 01">节点 01</span>
-                        <strong data-lang-zh="哈工大深圳" data-lang-en="HIT Shenzhen">哈工大深圳</strong>
-                        <p data-lang-zh="在工科训练中搭建技术底盘，把课堂、项目和自学连接成稳定的成长系统。" data-lang-en="Building a technical foundation through engineering training, connecting classes, projects, and self-learning into a stable growth system.">在工科训练中搭建技术底盘，把课堂、项目和自学连接成稳定的成长系统。</p>
-                    </aside>
-                </div>
-            </div>
-        </section>
-
         <!-- Contact Section -->
         <section class="section section-alt" id="contact" aria-labelledby="contact-title">
             <div class="container">
@@ -487,21 +448,18 @@
                 </header>
                 <div class="contact-content">
                     <div class="contact-item">
-                        <span class="contact-icon" aria-hidden="true">📧</span>
                         <div>
                             <strong data-lang-zh="邮箱" data-lang-en="Email">邮箱</strong>
                             <a href="mailto:mervinshi66@gmail.com" aria-label="发送邮件到 mervinshi66@gmail.com">mervinshi66@gmail.com</a>
                         </div>
                     </div>
                     <div class="contact-item">
-                        <span class="contact-icon" aria-hidden="true">📱</span>
                         <div>
                             <strong data-lang-zh="电话" data-lang-en="Phone">电话</strong>
                             <span>+86 173 1282 1717</span>
                         </div>
                     </div>
                     <div class="contact-item">
-                        <span class="contact-icon" aria-hidden="true">🐙</span>
                         <div>
                             <strong>GitHub</strong>
                             <a href="https://github.com/MervinShi" target="_blank" rel="noopener noreferrer" aria-label="访问 MervinShi 的 GitHub 主页">github.com/MervinShi</a>
@@ -509,7 +467,6 @@
                     </div>
                     <div class="contact-actions">
                         <a href="./resume/Resume_CN.pdf" id="resumeLink" class="btn btn-primary" target="_blank" rel="noopener noreferrer" aria-label="下载个人简历 PDF">
-                            <span aria-hidden="true">📄</span>
                             <span id="resumeText" data-lang-zh="下载个人简历 PDF" data-lang-en="Download Resume PDF">下载个人简历 PDF</span>
                         </a>
                         <p class="contact-note" data-lang-zh="小红书@Mervin" data-lang-en="RedNote @Mervin">
@@ -530,7 +487,7 @@
                     <span class="stat-label" data-lang-zh="GPA / 100" data-lang-en="GPA / 100">GPA / 100</span>
                 </div>
                 <div class="stat-item">
-                    <span class="stat-number"><span class="counter" data-target="14">0</span>%</span>
+                    <span class="stat-number"><span class="counter" data-target="13.8">0</span>%</span>
                     <span class="stat-label" data-lang-zh="专业前列" data-lang-en="Top Ranking">专业前列</span>
                 </div>
                 <div class="stat-item">
@@ -549,11 +506,7 @@
     <footer class="footer" role="contentinfo">
         <div class="container">
             <div class="footer-content">
-                <div class="footer-social">
-                    <a href="mailto:mervinshi66@gmail.com" class="footer-social-link" aria-label="Email">📧</a>
-                    <a href="https://github.com/MervinShi" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="GitHub">🐙</a>
-                    <a href="#" class="footer-social-link" aria-label="小红书">📕</a>
-                </div>
+                <a class="back-top" href="#top" data-lang-zh="返回封面" data-lang-en="Back to cover">返回封面</a>
                 <p data-lang-zh="© 2026 Mervin Shi | 用好奇心与代码构建" data-lang-en="© 2026 Mervin Shi | Built with curiosity & code">© 2026 Mervin Shi | 用好奇心与代码构建</p>
                 <p data-lang-zh="哈工大深圳 | 计算机科学与技术 | 人工智能探索者" data-lang-en="HIT Shenzhen | Computer Science & Technology | AI Explorer">哈工大深圳 | 计算机科学与技术 | 人工智能探索者</p>
             </div>
@@ -561,18 +514,23 @@
     </footer>
 
 
-    <div class="command-palette" id="commandPalette" aria-hidden="true">
-        <div class="command-panel" role="dialog" aria-modal="true" aria-labelledby="commandTitle">
+    <dialog class="command-palette" id="commandPalette" aria-labelledby="commandTitle">
+        <div class="command-panel">
             <div class="command-head">
-                <span id="commandTitle" data-lang-zh="命令面板" data-lang-en="COMMAND">命令面板</span>
+                <span id="commandTitle" data-lang-zh="探索目录" data-lang-en="Index">探索目录</span>
                 <button type="button" id="commandClose" aria-label="关闭">×</button>
             </div>
             <div class="command-list">
-                <button type="button" data-command-target="#console" data-lang-zh="打开履历控制台" data-lang-en="Open Resume Console">打开履历控制台</button>
-                <button type="button" data-command-target="#projects" data-lang-zh="跳转到项目工作台" data-lang-en="Open Project Workbench">跳转到项目工作台</button>
-                <button type="button" data-command-target="#mission" data-lang-zh="启动探索任务" data-lang-en="Launch Signal Mission">启动探索任务</button>
-                <button type="button" data-command-target="#gallery" data-lang-zh="进入摄影暗房" data-lang-en="Enter Photo Darkroom">进入摄影暗房</button>
-                <button type="button" data-command-target="#journey" data-lang-zh="查看成长轨迹" data-lang-en="View Journey Map">查看成长轨迹</button>
+                <button type="button" data-command-target="#about" data-lang-zh="01　关于" data-lang-en="01　About">01　关于</button>
+                <button type="button" data-command-target="#projects" data-lang-zh="02　项目" data-lang-en="02　Projects">02　项目</button>
+                <button type="button" data-command-target="#gallery" data-lang-zh="03　摄影" data-lang-en="03　Gallery">03　摄影</button>
+                <button type="button" data-command-target="#journey" data-lang-zh="04　轨迹" data-lang-en="04　Journey">04　轨迹</button>
+                <button type="button" data-command-target="#education" data-lang-zh="05　教育" data-lang-en="05　Education">05　教育</button>
+                <button type="button" data-command-target="#console" data-lang-zh="06　履历" data-lang-en="06　Console">06　履历</button>
+                <button type="button" data-command-target="#skills" data-lang-zh="07　技能" data-lang-en="07　Skills">07　技能</button>
+                <button type="button" data-command-target="#mission" data-lang-zh="08　任务" data-lang-en="08　Mission">08　任务</button>
+                <button type="button" data-command-target="#interests" data-lang-zh="09　兴趣" data-lang-en="09　Interests">09　兴趣</button>
+                <button type="button" data-command-target="#contact" data-lang-zh="10　联系" data-lang-en="10　Contact">10　联系</button>
                 <button type="button" data-command-scene="lacquer" data-lang-zh="切换漆光模式" data-lang-en="Switch Lacquer Mode">切换漆光模式</button>
                 <button type="button" data-command-scene="notebook" data-lang-zh="切换手记模式" data-lang-en="Switch Notebook Mode">切换手记模式</button>
                 <button type="button" data-command-scene="signal" data-lang-zh="切换信号模式" data-lang-en="Switch Signal Mode">切换信号模式</button>
@@ -580,11 +538,12 @@
                 <button type="button" data-command-action="copy-email" data-lang-zh="复制邮箱" data-lang-en="Copy Email">复制邮箱</button>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <div class="site-toast" id="siteToast" role="status" aria-live="polite"></div>
 
     <script src="art.js" defer></script>
-    <script src="script.js?v=folio-2" defer></script>
+    <script src="script.js?v=3" defer></script>
+    <script src="sequence.js" defer></script>
 </body>
 </html>
