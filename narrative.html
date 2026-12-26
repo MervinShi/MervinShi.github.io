@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>多语言叙事引擎 | Mervin Shi</title>
+  <link rel="stylesheet" href="exhibition.css?v=1">
+  <script src="edition.js" defer></script>
+  <script src="art.js" defer></script>
+  <script src="case.js" defer></script>
+</head>
+<body class="edition case">
+  <nav class="mast">
+    <a href="index.html">Mervin Shi</a>
+    <a href="index.html#projects" data-lang-zh="全部项目" data-lang-en="All projects">全部项目</a>
+    <button type="button" id="language">English</button>
+  </nav>
+  <main data-art="narrative">
+    <header class="poster">
+      <div class="poster-copy">
+        <small>03 / 03　 ·　 <span data-lang-zh="项目负责人" data-lang-en="Project lead">项目负责人</span></small>
+        <h1 data-lang-zh="多语言叙事引擎" data-lang-en="Narrative Engine">多语言叙事引擎</h1>
+        <p data-lang-zh="让同一个故事在三种语言里保留线索，也保留各自的声音。" data-lang-en="One story, three languages. Keep the clues intact without losing each voice.">让同一个故事在三种语言里保留线索，也保留各自的声音。</p>
+        <a href="#demo" data-lang-zh="体验交互示例" data-lang-en="Explore example">体验交互示例</a>
+      </div>
+      <canvas aria-hidden="true"></canvas>
+      <small>Qwen2.5 · Few-shot</small>
+    </header>
+    <section id="demo" class="example">
+      <div>
+        <small data-lang-zh="交互示例 · 预设内容" data-lang-en="Interactive example · scripted">交互示例 · 预设内容</small>
+        <h2 data-lang-zh="末班车" data-lang-en="The last train">末班车</h2>
+        <p data-lang-zh="故事线索：一张旧车票、午夜、一封信。" data-lang-en="Story clues: an old ticket, midnight, a letter.">故事线索：一张旧车票、午夜、一封信。</p>
+      </div>
+      <div class="controls">
+        <div><button type="button" aria-pressed="true" data-lang-zh="中文" data-lang-en="Chinese">中文</button>
+          <button type="button" aria-pressed="false" data-lang-zh="英语" data-lang-en="English">英语</button>
+          <button type="button" aria-pressed="false" data-lang-zh="日语" data-lang-en="Japanese">日语</button></div>
+        <p aria-live="polite" id="output"></p>
+      </div>
+    </section>
+    <section class="essay">
+      <h2 data-lang-zh="项目手记" data-lang-en="Field notes">项目手记</h2>
+      <div>
+        <p data-lang-zh="基于 Qwen2.5 等开源大模型的中、英、日三语故事生成系统。" data-lang-en="A Chinese-English-Japanese story generation system based on Qwen2.5 and similar open models.">基于 Qwen2.5 等开源大模型的中、英、日三语故事生成系统。</p>
+        <h3 data-lang-zh="问题" data-lang-en="Challenge">问题</h3>
+        <p data-lang-zh="多语言故事生成容易出现事实不稳、文化适配不足和输出风格漂移。" data-lang-en="Multilingual story generation often suffers from unstable facts, weak cultural adaptation, and drifting style.">多语言故事生成容易出现事实不稳、文化适配不足和输出风格漂移。</p>
+        <h3 data-lang-zh="我的工作" data-lang-en="My work">我的工作</h3>
+        <p data-lang-zh="设计角色设定、情节约束、文化注入等多层 Prompt 模板，对比 CoT、Few-shot 等策略。" data-lang-en="Designed layered prompt templates for role setting, plot constraints, and cultural injection; compared CoT and few-shot strategies.">设计角色设定、情节约束、文化注入等多层 Prompt 模板，对比 CoT、Few-shot 等策略。</p>
+        <h3 data-lang-zh="结果" data-lang-en="Outcome">结果</h3>
+        <p data-lang-zh="组织 4 人团队完成系统研发，并从一致性、可读性、文化适配度等维度评测，项目获评优秀。" data-lang-en="Led a four-person team through development and evaluation across consistency, readability, and cultural adaptation; received an Excellent rating.">组织 4 人团队完成系统研发，并从一致性、可读性、文化适配度等维度评测，项目获评优秀。</p>
+        <h3 data-lang-zh="复盘" data-lang-en="Reflection">复盘</h3>
+        <p data-lang-zh="Prompt 工程不只是提示词写作，也包含需求分析、评测标准和交付节奏管理。" data-lang-en="Prompt engineering is not just writing prompts; it includes requirements analysis, evaluation design, and delivery management.">Prompt 工程不只是提示词写作，也包含需求分析、评测标准和交付节奏管理。</p>
+      </div>
+    </section>
+    <a class="next" data-art="agent" href="agent.html">
+      <small data-lang-zh="下一个项目" data-lang-en="Next project">下一个项目</small>
+      <strong data-lang-zh="智能体工作流" data-lang-en="Agent Workflows">智能体工作流</strong>
+    </a>
+  </main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>摄影手记 | Mervin Shi</title>
+  <link rel="stylesheet" href="exhibition.css?v=1">
+  <script src="edition.js" defer></script>
+  <script src="photos.js" defer></script>
+</head>
+<body class="edition darkroom">
+  <nav class="mast">
+    <a href="index.html">Mervin Shi</a>
+    <a href="index.html#gallery" data-lang-zh="返回主页" data-lang-en="Back home">返回主页</a>
+    <button type="button" id="language">English</button>
+  </nav>
+  <main>
+    <header class="photo-head">
+      <h1 data-lang-zh="摄影手记" data-lang-en="Photographs">摄影手记</h1>
+      <div class="categories">
+        <button type="button" aria-pressed="true" data-lang-zh="全部" data-lang-en="All">全部</button>
+        <button type="button" aria-pressed="false" data-lang-zh="山水" data-lang-en="Nature">山水</button>
+        <button type="button" aria-pressed="false" data-lang-zh="建筑" data-lang-en="Architecture">建筑</button>
+        <button type="button" aria-pressed="false" data-lang-zh="街景" data-lang-en="Street">街景</button>
+      </div>
+    </header>
+    <div class="sheet"></div>
+    <dialog aria-labelledby="caption">
+      <div class="viewer">
+        <div class="tools">
+          <small id="position"></small>
+          <button id="zoom" type="button" aria-pressed="false">2×</button>
+          <button id="close" type="button">×</button>
+        </div>
+        <div class="negative"><img alt=""></div>
+        <div class="caption-row">
+          <button id="prev" type="button">←</button>
+          <div aria-live="polite">
+            <h2 id="caption"></h2>
+            <p></p>
+          </div>
+          <button id="next" type="button">→</button>
+        </div>
+        <div class="reel"></div>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>

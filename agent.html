@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>智能体工作流 | Mervin Shi</title>
+  <link rel="stylesheet" href="exhibition.css?v=1">
+  <script src="edition.js" defer></script>
+  <script src="art.js" defer></script>
+  <script src="case.js" defer></script>
+</head>
+<body class="edition case">
+  <nav class="mast">
+    <a href="index.html">Mervin Shi</a>
+    <a href="index.html#projects" data-lang-zh="全部项目" data-lang-en="All projects">全部项目</a>
+    <button type="button" id="language">English</button>
+  </nav>
+  <main data-art="agent">
+    <header class="poster">
+      <div class="poster-copy">
+        <small>01 / 03　 ·　 <span data-lang-zh="开发与自动化" data-lang-en="Development & automation">开发与自动化</span></small>
+        <h1 data-lang-zh="智能体工作流" data-lang-en="Agent Workflows">智能体工作流</h1>
+        <p data-lang-zh="从个人网站到知识库，拆解一次任务如何从计划走到验证。" data-lang-en="From a website to a knowledge base, follow a task from plan to verification.">从个人网站到知识库，拆解一次任务如何从计划走到验证。</p>
+        <a href="#demo" data-lang-zh="体验交互示例" data-lang-en="Explore example">体验交互示例</a>
+      </div>
+      <canvas aria-hidden="true"></canvas>
+      <small>MCP · Claude Code · Cursor</small>
+    </header>
+    <section id="demo" class="example">
+      <div>
+        <small data-lang-zh="交互示例 · 预设内容" data-lang-en="Interactive example · scripted">交互示例 · 预设内容</small>
+        <h2 data-lang-zh="一次网站更新" data-lang-en="A site update">一次网站更新</h2>
+        <p data-lang-zh="任务：为个人网站更新双语简历。" data-lang-en="Task: update both résumés on a personal site.">任务：为个人网站更新双语简历。</p>
+      </div>
+      <div class="controls">
+        <div><button type="button" aria-pressed="true" data-lang-zh="计划" data-lang-en="Plan">计划</button>
+          <button type="button" aria-pressed="false" data-lang-zh="执行" data-lang-en="Execute">执行</button>
+          <button type="button" aria-pressed="false" data-lang-zh="验证" data-lang-en="Verify">验证</button>
+          <button type="button" aria-pressed="false" data-lang-zh="修正" data-lang-en="Revise">修正</button></div>
+        <p aria-live="polite" id="output"></p>
+      </div>
+    </section>
+    <section class="essay">
+      <h2 data-lang-zh="项目手记" data-lang-en="Field notes">项目手记</h2>
+      <div>
+        <p data-lang-zh="以个人网站、模板站和知识库为实践场景，探索 AI Agent 如何进入真实工作流。" data-lang-en="Exploring how AI agents enter real workflows through website iteration, template sites, and knowledge bases.">以个人网站、模板站和知识库为实践场景，探索 AI Agent 如何进入真实工作流。</p>
+        <h3 data-lang-zh="问题" data-lang-en="Challenge">问题</h3>
+        <p data-lang-zh="AI 工具如果只停留在对话层，很难持续降低重复操作成本。" data-lang-en="AI tools that stay at the chat layer do not sustainably reduce repetitive work.">AI 工具如果只停留在对话层，很难持续降低重复操作成本。</p>
+        <h3 data-lang-zh="我的工作" data-lang-en="My work">我的工作</h3>
+        <p data-lang-zh="研究 Claude Code、Cursor、Harness 调度、MCP、Skill 与 Plan-and-Execute，并沉淀 Prompt / Workflow 模板。" data-lang-en="Studied Claude Code, Cursor, harness scheduling, MCP, Skills, and Plan-and-Execute while building prompt/workflow templates.">研究 Claude Code、Cursor、Harness 调度、MCP、Skill 与 Plan-and-Execute，并沉淀 Prompt / Workflow 模板。</p>
+        <h3 data-lang-zh="结果" data-lang-en="Outcome">结果</h3>
+        <p data-lang-zh="完成个人网站多轮迭代、hit-ppt-templates 模板站、LLM-Wiki 个人知识库等实践。" data-lang-en="Iterated the personal website, built hit-ppt-templates, and created an LLM-Wiki personal knowledge base.">完成个人网站多轮迭代、hit-ppt-templates 模板站、LLM-Wiki 个人知识库等实践。</p>
+        <h3 data-lang-zh="复盘" data-lang-en="Reflection">复盘</h3>
+        <p data-lang-zh="AI Agent 的价值在于把计划、工具调用、校验和修正形成稳定闭环。" data-lang-en="The value of AI agents comes from closing the loop: plan, tool call, verify, and revise.">AI Agent 的价值在于把计划、工具调用、校验和修正形成稳定闭环。</p>
+      </div>
+    </section>
+    <a class="next" data-art="companion" href="companion.html">
+      <small data-lang-zh="下一个项目" data-lang-en="Next project">下一个项目</small>
+      <strong data-lang-zh="情感陪伴大模型" data-lang-en="Companion AI">情感陪伴大模型</strong>
+    </a>
+  </main>
+</body>
+</html>

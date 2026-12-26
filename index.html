@@ -8,7 +8,8 @@
     <meta name="author" content="Mervin Shi">
     <meta name="theme-color" content="#090908">
     <title>Mervin Shi | AI Explorer</title>
-    <link rel="stylesheet" href="styles.css?v=folio-1">
+    <link rel="stylesheet" href="styles.css?v=folio-2">
+    <link rel="stylesheet" href="exhibition.css?v=1">
     <style>
         @font-face {
             font-family: 'MingMeiXiangChunTian';
@@ -26,10 +27,10 @@
     <div class="motion-route-flash" id="motionRouteFlash" aria-hidden="true"></div>
     <div class="scene-dock" aria-label="场景切换">
         <button class="scene-dock-link active" type="button" data-scene-target="#about" data-lang-zh="档案" data-lang-en="Archive">档案</button>
+        <button class="scene-dock-link" type="button" data-scene-target="#projects" data-lang-zh="工作台" data-lang-en="Projects">工作台</button>
+        <button class="scene-dock-link" type="button" data-scene-target="#gallery" data-lang-zh="暗房" data-lang-en="Darkroom">暗房</button>
         <button class="scene-dock-link" type="button" data-scene-target="#console" data-lang-zh="控制台" data-lang-en="Console">控制台</button>
         <button class="scene-dock-link" type="button" data-scene-target="#mission" data-lang-zh="任务" data-lang-en="Mission">任务</button>
-        <button class="scene-dock-link" type="button" data-scene-target="#projects" data-lang-zh="工作台" data-lang-en="Workbench">工作台</button>
-        <button class="scene-dock-link" type="button" data-scene-target="#gallery" data-lang-zh="暗房" data-lang-en="Darkroom">暗房</button>
         <button class="scene-dock-link" type="button" data-scene-target="#journey" data-lang-zh="轨迹" data-lang-en="Journey">轨迹</button>
         <span class="scene-divider" aria-hidden="true"></span>
         <button class="scene-mode active" type="button" data-scene-mode="lacquer" aria-label="Lacquer mode">01</button>
@@ -46,12 +47,12 @@
             </button>
             <ul class="nav-menu" id="navMenu" role="menubar">
                 <li role="none"><a href="#about" class="nav-link" role="menuitem" data-lang-zh="关于" data-lang-en="About">关于</a></li>
+                <li role="none"><a href="#projects" class="nav-link" role="menuitem" data-lang-zh="项目" data-lang-en="Projects">项目</a></li>
+                <li role="none"><a href="#gallery" class="nav-link" role="menuitem" data-lang-zh="摄影" data-lang-en="Gallery">摄影</a></li>
                 <li role="none"><a href="#education" class="nav-link" role="menuitem" data-lang-zh="教育" data-lang-en="Education">教育</a></li>
                 <li role="none"><a href="#console" class="nav-link" role="menuitem" data-lang-zh="履历" data-lang-en="Console">履历</a></li>
                 <li role="none"><a href="#skills" class="nav-link" role="menuitem" data-lang-zh="技能" data-lang-en="Skills">技能</a></li>
                 <li role="none"><a href="#mission" class="nav-link" role="menuitem" data-lang-zh="任务" data-lang-en="Mission">任务</a></li>
-                <li role="none"><a href="#projects" class="nav-link" role="menuitem" data-lang-zh="项目" data-lang-en="Projects">项目</a></li>
-                <li role="none"><a href="#gallery" class="nav-link" role="menuitem" data-lang-zh="摄影" data-lang-en="Gallery">摄影</a></li>
                 <li role="none"><a href="#interests" class="nav-link" role="menuitem" data-lang-zh="兴趣" data-lang-en="Interests">兴趣</a></li>
                 <li role="none"><a href="#journey" class="nav-link" role="menuitem" data-lang-zh="轨迹" data-lang-en="Journey">轨迹</a></li>
                 <li role="none"><a href="#contact" class="nav-link" role="menuitem" data-lang-zh="联系" data-lang-en="Contact">联系</a></li>
@@ -106,7 +107,7 @@
         <section class="section" id="about" aria-labelledby="about-title">
             <div class="container">
                 <header class="section-header">
-                    <span class="section-label" aria-hidden="true">🧑‍💻</span>
+                    <span class="section-label" aria-hidden="true">01</span>
                     <h2 class="section-title" id="about-title" data-lang-zh="关于我" data-lang-en="About Me">关于我</h2>
                 </header>
                 <div class="about-content">
@@ -143,11 +144,74 @@
             </div>
         </section>
 
+        <!-- Projects Section -->
+        <section class="section" id="projects" aria-labelledby="projects-title">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-label" aria-hidden="true">02</span>
+                    <h2 class="section-title" id="projects-title" data-lang-zh="精选项目" data-lang-en="Selected work">精选项目</h2>
+                </header>
+                <div class="project-filters" aria-label="项目筛选">
+                    <button class="project-filter active" type="button" data-project-filter="all" data-lang-zh="全部" data-lang-en="All">全部</button>
+                    <button class="project-filter" type="button" data-project-filter="Agent" data-lang-zh="智能体" data-lang-en="Agent">智能体</button>
+                    <button class="project-filter" type="button" data-project-filter="Frontend" data-lang-zh="前端" data-lang-en="Frontend">前端</button>
+                    <button class="project-filter" type="button" data-project-filter="LLM" data-lang-zh="大模型" data-lang-en="LLM">大模型</button>
+                </div>
+                <div class="work-list">
+                    <a class="work" href="agent.html" data-project-tags="Agent Frontend Prompt" data-art="agent">
+                        <div class="print" aria-hidden="true"><canvas></canvas><span>01 / 03</span></div>
+                        <div class="work-copy">
+                            <small data-lang-zh="开发与自动化" data-lang-en="Development & automation">开发与自动化</small>
+                            <h3 data-lang-zh="智能体工作流" data-lang-en="Agent Workflows">智能体工作流</h3>
+                            <p data-lang-zh="从个人网站到知识库，拆解一次任务如何从计划走到验证。" data-lang-en="From a website to a knowledge base, follow a task from plan to verification.">从个人网站到知识库，拆解一次任务如何从计划走到验证。</p>
+                            <small>MCP · Claude Code · Cursor</small>
+                            <strong data-lang-zh="查看项目" data-lang-en="View project">查看项目</strong>
+                        </div>
+                    </a>
+                    <a class="work" href="companion.html" data-project-tags="LLM Frontend Agent" data-art="companion">
+                        <div class="print" aria-hidden="true"><canvas></canvas><span>02 / 03</span></div>
+                        <div class="work-copy">
+                            <small data-lang-zh="前端与数据标注" data-lang-en="Frontend & annotation">前端与数据标注</small>
+                            <h3 data-lang-zh="情感陪伴大模型" data-lang-en="Companion AI">情感陪伴大模型</h3>
+                            <p data-lang-zh="把等待模型回复的几秒钟，变成一段有节奏的对话。" data-lang-en="Turning the wait for a model response into a conversation with its own rhythm.">把等待模型回复的几秒钟，变成一段有节奏的对话。</p>
+                            <small>React 18 · WeChat · API</small>
+                            <strong data-lang-zh="查看项目" data-lang-en="View project">查看项目</strong>
+                        </div>
+                    </a>
+                    <a class="work" href="narrative.html" data-project-tags="LLM Prompt" data-art="narrative">
+                        <div class="print" aria-hidden="true"><canvas></canvas><span>03 / 03</span></div>
+                        <div class="work-copy">
+                            <small data-lang-zh="项目负责人" data-lang-en="Project lead">项目负责人</small>
+                            <h3 data-lang-zh="多语言叙事引擎" data-lang-en="Narrative Engine">多语言叙事引擎</h3>
+                            <p data-lang-zh="让同一个故事在三种语言里保留线索，也保留各自的声音。" data-lang-en="One story, three languages. Keep the clues intact without losing each voice.">让同一个故事在三种语言里保留线索，也保留各自的声音。</p>
+                            <small>Qwen2.5 · Few-shot</small>
+                            <strong data-lang-zh="查看项目" data-lang-en="View project">查看项目</strong>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="gallery" aria-labelledby="gallery-title">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-label" aria-hidden="true">03</span>
+                    <h2 class="section-title" id="gallery-title" data-lang-zh="摄影手记" data-lang-en="Photographs">摄影手记</h2>
+                </header>
+                <div class="photo-spread">
+                    <a href="photos.html#1"><img loading="lazy" src="images/proofs/1.JPG" alt=""><span data-lang-zh="银色空气" data-lang-en="Silver air">银色空气</span></a>
+                    <a href="photos.html#3"><img loading="lazy" src="images/proofs/3.JPG" alt=""><span data-lang-zh="纵向手记" data-lang-en="Vertical note">纵向手记</span></a>
+                    <a href="photos.html#13"><img loading="lazy" src="images/proofs/IMG_8961.JPG" alt=""><span data-lang-zh="静止信号" data-lang-en="Still signal">静止信号</span></a>
+                </div>
+                <a class="photo-index" href="photos.html" data-lang-zh="进入影展 · 13 幅作品" data-lang-en="Enter exhibition · 13 photographs">进入影展 · 13 幅作品</a>
+            </div>
+        </section>
+
         <!-- Education Section -->
         <section class="section section-alt" id="education" aria-labelledby="education-title">
             <div class="container">
                 <header class="section-header">
-                    <span class="section-label" aria-hidden="true">🎓</span>
+                    <span class="section-label" aria-hidden="true">04</span>
                     <h2 class="section-title" id="education-title" data-lang-zh="教育背景" data-lang-en="Education">教育背景</h2>
                 </header>
                 <article class="education-card">
@@ -182,7 +246,7 @@
         <section class="section console-section" id="console" aria-labelledby="console-title">
             <div class="container">
                 <header class="section-header">
-                    <span class="section-label" aria-hidden="true">⌘</span>
+                    <span class="section-label" aria-hidden="true">05</span>
                     <h2 class="section-title" id="console-title" data-lang-zh="履历控制台" data-lang-en="Resume Console">履历控制台</h2>
                 </header>
                 <div class="console-grid">
@@ -220,7 +284,7 @@
         <section class="section section-alt" id="skills" aria-labelledby="skills-title">
             <div class="container">
                 <header class="section-header">
-                    <span class="section-label" aria-hidden="true">💻</span>
+                    <span class="section-label" aria-hidden="true">06</span>
                     <h2 class="section-title" id="skills-title" data-lang-zh="专业技术栈" data-lang-en="Tech Stack">专业技术栈</h2>
                 </header>
                 <div class="tech-stack-container">
@@ -285,7 +349,7 @@
         <section class="section mission-section" id="mission" aria-labelledby="mission-title">
             <div class="container">
                 <header class="section-header">
-                    <span class="section-label" aria-hidden="true">◈</span>
+                    <span class="section-label" aria-hidden="true">07</span>
                     <h2 class="section-title" id="mission-title" data-lang-zh="探索任务" data-lang-en="Signal Mission">探索任务</h2>
                 </header>
                 <div class="mission-shell">
@@ -317,88 +381,11 @@
             </div>
         </section>
 
-        <!-- Projects Section -->
-        <section class="section" id="projects" aria-labelledby="projects-title">
-            <div class="container">
-                <header class="section-header">
-                    <span class="section-label" aria-hidden="true">🚀</span>
-                    <h2 class="section-title" id="projects-title" data-lang-zh="项目经历" data-lang-en="Projects">项目经历</h2>
-                </header>
-                <div class="project-filters" aria-label="项目筛选">
-                    <button class="project-filter active" type="button" data-project-filter="all" data-lang-zh="全部" data-lang-en="All">全部</button>
-                    <button class="project-filter" type="button" data-project-filter="Agent" data-lang-zh="智能体" data-lang-en="Agent">智能体</button>
-                    <button class="project-filter" type="button" data-project-filter="Frontend" data-lang-zh="前端" data-lang-en="Frontend">前端</button>
-                    <button class="project-filter" type="button" data-project-filter="LLM" data-lang-zh="大模型" data-lang-en="LLM">大模型</button>
-                </div>
-                <div class="projects-grid">
-                    <article class="project-card" data-project-id="agent" data-project-tags="Agent MCP Skill Prompt Frontend">
-                        <div class="project-icon" aria-hidden="true">🤖</div>
-                        <h3 data-lang-zh="AI Agent 策略与效率工具实践" data-lang-en="AI Agent Strategy & Productivity Tools">AI Agent 策略与效率工具实践</h3>
-                        <p class="project-desc" data-lang-zh="围绕 Code Agent、MCP、Skill 与 Plan-and-Execute 流程，沉淀个人网站迭代、模板站、知识库与效率工具实践。" data-lang-en="Practiced Code Agent, MCP, Skills, and Plan-and-Execute workflows across website iteration, template sites, knowledge bases, and productivity tools.">围绕 Code Agent、MCP、Skill 与 Plan-and-Execute 流程，沉淀个人网站迭代、模板站、知识库与效率工具实践。</p>
-                        <div class="project-tags">
-                            <span class="tag">Code Agent</span><span class="tag">MCP</span><span class="tag">Skill</span><span class="tag">Workflow</span>
-                        </div>
-                        <button class="project-open" type="button" data-project-open="agent" data-lang-zh="查看实验记录" data-lang-en="View Lab Notes">查看实验记录</button>
-                    </article>
-                    <article class="project-card" data-project-id="companion" data-project-tags="React Frontend LLM Streaming WeChat">
-                        <div class="project-icon" aria-hidden="true">💬</div>
-                        <h3 data-lang-zh="情感陪伴大模型" data-lang-en="Empathetic Companion LLM">情感陪伴大模型</h3>
-                        <p class="project-desc" data-lang-zh="面向青少年情感支持场景，参与共情对话 Agent 产品设计，负责前端、小程序原型、流式输出与数据标注。" data-lang-en="Designed an empathetic conversational agent for adolescent emotional support, covering frontend, Mini Program prototype, streaming output, and data annotation.">面向青少年情感支持场景，参与共情对话 Agent 产品设计，负责前端、小程序原型、流式输出与数据标注。</p>
-                        <div class="project-tags">
-                            <span class="tag">React 18</span><span class="tag">LLM Streaming</span><span class="tag">5000+ 标注</span><span class="tag">300+ 用户</span>
-                        </div>
-                        <button class="project-open" type="button" data-project-open="companion" data-lang-zh="查看实验记录" data-lang-en="View Lab Notes">查看实验记录</button>
-                    </article>
-                    <article class="project-card" data-project-id="narrative" data-project-tags="LLM Prompt Qwen ProjectLead">
-                        <div class="project-icon" aria-hidden="true">📚</div>
-                        <h3 data-lang-zh="多语言智能叙事引擎" data-lang-en="Multilingual Narrative Engine">多语言智能叙事引擎</h3>
-                        <p class="project-desc" data-lang-zh="基于 Qwen2.5 等开源大模型，构建中英日三语故事生成引擎，设计角色设定、情节约束与文化注入模板。" data-lang-en="Built a Chinese-English-Japanese story generation engine based on Qwen2.5 and similar models, with role, plot, and cultural prompt templates.">基于 Qwen2.5 等开源大模型，构建中英日三语故事生成引擎，设计角色设定、情节约束与文化注入模板。</p>
-                        <div class="project-tags">
-                            <span class="tag">Qwen2.5</span><span class="tag">Prompt</span><span class="tag">项目负责人</span><span class="tag">优秀评级</span>
-                        </div>
-                        <button class="project-open" type="button" data-project-open="narrative" data-lang-zh="查看实验记录" data-lang-en="View Lab Notes">查看实验记录</button>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Gallery Section -->
-        <section class="section section-alt" id="gallery" aria-labelledby="gallery-title">
-            <div class="container">
-                <header class="section-header">
-                    <span class="section-label" aria-hidden="true">📸</span>
-                    <h2 class="section-title" id="gallery-title" data-lang-zh="摄影作品集" data-lang-en="Photography Gallery">摄影作品集</h2>
-                </header>
-                <div class="gallery-intro">
-                    <p data-lang-zh="「用镜头定格旅途与日常，在光影中感受世界」" data-lang-en="Capturing journeys and daily life through lens, feeling world in light and shadow">
-                        「用镜头定格旅途与日常，在光影中感受世界」
-                    </p>
-                    <p data-lang-zh="专注风光、旅行、人文纪实摄影，用画面记录探索足迹；摄影既是爱好，也为产品设计、交互视觉提供灵感，展现技术之外的审美与感知力。"
-data-lang-en="Focusing on landscape, travel, and documentary photography, recording exploration footsteps through images. Photography is not only a hobby but also provides inspiration for product design and interaction visuals, showcasing aesthetic sensibility beyond technical skills.">
-                        专注风光、旅行、人文纪实摄影，用画面记录探索足迹；
-                        摄影既是爱好，也为产品设计、交互视觉提供灵感，展现技术之外的审美与感知力。
-                    </p>
-                </div>
-                <div class="gallery-container" role="region" aria-label="摄影作品集">
-                    <button class="gallery-nav gallery-nav-left" onclick="scrollGallery(-1)" aria-label="向左滚动查看更多照片">
-                        <span aria-hidden="true">‹</span>
-                    </button>
-                    <div class="gallery-scroll" id="galleryScroll" role="scrollbar" aria-live="polite">
-                        <!-- 图片将通过JavaScript动态加载 -->
-                    </div>
-                    <button class="gallery-nav gallery-nav-right" onclick="scrollGallery(1)" aria-label="向右滚动查看更多照片">
-                        <span aria-hidden="true">›</span>
-                    </button>
-                </div>
-                <p class="gallery-note" data-lang-zh="持续更新中" data-lang-en="Continuously Updating"><em>持续更新中</em></p>
-            </div>
-        </section>
-
         <!-- Interests Section -->
         <section class="section" id="interests" aria-labelledby="interests-title">
             <div class="container">
                 <header class="section-header">
-                    <span class="section-label" aria-hidden="true">🌍</span>
+                    <span class="section-label" aria-hidden="true">08</span>
                     <h2 class="section-title" id="interests-title" data-lang-zh="兴趣爱好" data-lang-en="Interests">兴趣爱好</h2>
                 </header>
                 <div class="interests-grid">
@@ -457,7 +444,7 @@ data-lang-en="Focusing on landscape, travel, and documentary photography, record
         <section class="section journey-section" id="journey" aria-labelledby="journey-title">
             <div class="container">
                 <header class="section-header">
-                    <span class="section-label" aria-hidden="true">⌖</span>
+                    <span class="section-label" aria-hidden="true">09</span>
                     <h2 class="section-title" id="journey-title" data-lang-zh="成长轨迹" data-lang-en="Journey Map">成长轨迹</h2>
                 </header>
                 <div class="journey-map" aria-label="成长轨迹地图">
@@ -495,7 +482,7 @@ data-lang-en="Focusing on landscape, travel, and documentary photography, record
         <section class="section section-alt" id="contact" aria-labelledby="contact-title">
             <div class="container">
                 <header class="section-header">
-                    <span class="section-label" aria-hidden="true">📮</span>
+                    <span class="section-label" aria-hidden="true">10</span>
                     <h2 class="section-title" id="contact-title" data-lang-zh="联系我" data-lang-en="Contact">联系我</h2>
                 </header>
                 <div class="contact-content">
@@ -573,30 +560,6 @@ data-lang-en="Focusing on landscape, travel, and documentary photography, record
         </div>
     </footer>
 
-    <aside class="project-drawer" id="projectDrawer" aria-hidden="true" aria-labelledby="drawerTitle">
-        <button class="drawer-close" type="button" id="drawerClose" aria-label="关闭">×</button>
-        <span class="drawer-kicker" id="drawerKicker" data-lang-zh="实验记录" data-lang-en="LAB NOTE">实验记录</span>
-        <h2 id="drawerTitle">Project</h2>
-        <p id="drawerSummary"></p>
-        <div class="drawer-grid">
-            <div>
-                <strong data-lang-zh="问题" data-lang-en="Problem">问题</strong>
-                <p id="drawerProblem"></p>
-            </div>
-            <div>
-                <strong data-lang-zh="方法" data-lang-en="Method">方法</strong>
-                <p id="drawerMethod"></p>
-            </div>
-            <div>
-                <strong data-lang-zh="结果" data-lang-en="Result">结果</strong>
-                <p id="drawerResult"></p>
-            </div>
-            <div>
-                <strong data-lang-zh="反思" data-lang-en="Reflection">反思</strong>
-                <p id="drawerReflection"></p>
-            </div>
-        </div>
-    </aside>
 
     <div class="command-palette" id="commandPalette" aria-hidden="true">
         <div class="command-panel" role="dialog" aria-modal="true" aria-labelledby="commandTitle">
@@ -621,6 +584,7 @@ data-lang-en="Focusing on landscape, travel, and documentary photography, record
 
     <div class="site-toast" id="siteToast" role="status" aria-live="polite"></div>
 
-    <script src="script.js?v=folio-1" defer></script>
+    <script src="art.js" defer></script>
+    <script src="script.js?v=folio-2" defer></script>
 </body>
 </html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>情感陪伴大模型 | Mervin Shi</title>
+  <link rel="stylesheet" href="exhibition.css?v=1">
+  <script src="edition.js" defer></script>
+  <script src="art.js" defer></script>
+  <script src="case.js" defer></script>
+</head>
+<body class="edition case">
+  <nav class="mast">
+    <a href="index.html">Mervin Shi</a>
+    <a href="index.html#projects" data-lang-zh="全部项目" data-lang-en="All projects">全部项目</a>
+    <button type="button" id="language">English</button>
+  </nav>
+  <main data-art="companion">
+    <header class="poster">
+      <div class="poster-copy">
+        <small>02 / 03　 ·　 <span data-lang-zh="前端与数据标注" data-lang-en="Frontend & annotation">前端与数据标注</span></small>
+        <h1 data-lang-zh="情感陪伴大模型" data-lang-en="Companion AI">情感陪伴大模型</h1>
+        <p data-lang-zh="把等待模型回复的几秒钟，变成一段有节奏的对话。" data-lang-en="Turning the wait for a model response into a conversation with its own rhythm.">把等待模型回复的几秒钟，变成一段有节奏的对话。</p>
+        <a href="#demo" data-lang-zh="体验交互示例" data-lang-en="Explore example">体验交互示例</a>
+      </div>
+      <canvas aria-hidden="true"></canvas>
+      <small>React 18 · WeChat · API</small>
+    </header>
+    <section id="demo" class="example">
+      <div>
+        <small data-lang-zh="交互示例 · 预设内容" data-lang-en="Interactive example · scripted">交互示例 · 预设内容</small>
+        <h2 data-lang-zh="同一句话，三种回应" data-lang-en="One message, three replies">同一句话，三种回应</h2>
+        <p data-lang-zh="“今天做了很久的演示，好像没人听懂。”" data-lang-en="“I worked so hard on that presentation. I don’t think anyone understood it.”">“今天做了很久的演示，好像没人听懂。”</p>
+      </div>
+      <div class="controls">
+        <div><button type="button" aria-pressed="true" data-lang-zh="倾听" data-lang-en="Listen">倾听</button>
+          <button type="button" aria-pressed="false" data-lang-zh="追问" data-lang-en="Ask">追问</button>
+          <button type="button" aria-pressed="false" data-lang-zh="回顾" data-lang-en="Reflect">回顾</button></div>
+        <p aria-live="polite" id="output"></p>
+      </div>
+    </section>
+    <section class="essay">
+      <h2 data-lang-zh="项目手记" data-lang-en="Field notes">项目手记</h2>
+      <div>
+        <p data-lang-zh="面向青少年情感支持的共情对话 Agent 产品实践。" data-lang-en="An empathetic conversational agent product for adolescent emotional support.">面向青少年情感支持的共情对话 Agent 产品实践。</p>
+        <h3 data-lang-zh="问题" data-lang-en="Challenge">问题</h3>
+        <p data-lang-zh="情感支持产品既要响应及时，也要能稳定呈现共情、追踪状态并处理异常。" data-lang-en="Emotional-support products need timely responses, stable empathy, state tracking, and robust failure handling.">情感支持产品既要响应及时，也要能稳定呈现共情、追踪状态并处理异常。</p>
+        <h3 data-lang-zh="我的工作" data-lang-en="My work">我的工作</h3>
+        <p data-lang-zh="使用 React 18、React Router 和微信小程序原型搭建对话界面与情绪追踪仪表盘，对接大模型 API 流式输出。" data-lang-en="Built chat and emotion-dashboard interfaces with React 18, React Router, and a WeChat Mini Program prototype; integrated streaming LLM APIs.">使用 React 18、React Router 和微信小程序原型搭建对话界面与情绪追踪仪表盘，对接大模型 API 流式输出。</p>
+        <h3 data-lang-zh="结果" data-lang-en="Outcome">结果</h3>
+        <p data-lang-zh="标注 5000+ 条情感对话数据，辅助模型共情准确率提升 23%，系统试点 300+ 用户。" data-lang-en="Annotated 5,000+ emotional utterances, helped improve empathy accuracy by 23%, and supported a 300+ user pilot.">标注 5000+ 条情感对话数据，辅助模型共情准确率提升 23%，系统试点 300+ 用户。</p>
+        <h3 data-lang-zh="复盘" data-lang-en="Reflection">复盘</h3>
+        <p data-lang-zh="AI 陪伴类产品需要把交互细节、数据质量和伦理敏感度放在同等重要的位置。" data-lang-en="AI companion products must treat interaction detail, data quality, and ethical sensitivity as equally important.">AI 陪伴类产品需要把交互细节、数据质量和伦理敏感度放在同等重要的位置。</p>
+      </div>
+    </section>
+    <a class="next" data-art="narrative" href="narrative.html">
+      <small data-lang-zh="下一个项目" data-lang-en="Next project">下一个项目</small>
+      <strong data-lang-zh="多语言叙事引擎" data-lang-en="Narrative Engine">多语言叙事引擎</strong>
+    </a>
+  </main>
+</body>
+</html>

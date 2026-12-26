@@ -168,9 +168,13 @@ function initNavScroll() {
 // ---------------------------------------------------------------------------
 // 5. Active Nav Link Tracking
 // ---------------------------------------------------------------------------
+window.addEventListener('pageshow', event => {
+  if (event.persisted) applyLanguage(localStorage.getItem('siteLanguage') || 'zh');
+});
+
 function initActiveNavTracking() {
   const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-link');
+  const navLinks = document.querySelectorAll('.nav-link, [data-scene-target]');
   if (!sections.length || !navLinks.length) return;
 
   let ticking = false;
@@ -186,7 +190,8 @@ function initActiveNavTracking() {
             }
           });
           navLinks.forEach((link) => {
-            link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+            const target = link.dataset.sceneTarget || link.getAttribute('href');
+            link.classList.toggle('active', target === '#' + current);
           });
           ticking = false;
         });
@@ -276,62 +281,6 @@ const heroTopics = {
   },
 };
 
-const projectNotes = {
-  agent: {
-    zh: {
-      title: 'AI Agent 策略与效率工具实践',
-      summary: '以个人网站、模板站和知识库为实践场景，探索 AI Agent 如何进入真实工作流。',
-      problem: 'AI 工具如果只停留在对话层，很难持续降低重复操作成本。',
-      method: '研究 Claude Code、Cursor、Harness 调度、MCP、Skill 与 Plan-and-Execute，并沉淀 Prompt / Workflow 模板。',
-      result: '完成个人网站多轮迭代、hit-ppt-templates 模板站、LLM-Wiki 个人知识库等实践。',
-      reflection: 'AI Agent 的价值在于把计划、工具调用、校验和修正形成稳定闭环。',
-    },
-    en: {
-      title: 'AI Agent Strategy & Productivity Tools',
-      summary: 'Exploring how AI agents enter real workflows through website iteration, template sites, and knowledge bases.',
-      problem: 'AI tools that stay at the chat layer do not sustainably reduce repetitive work.',
-      method: 'Studied Claude Code, Cursor, harness scheduling, MCP, Skills, and Plan-and-Execute while building prompt/workflow templates.',
-      result: 'Iterated the personal website, built hit-ppt-templates, and created an LLM-Wiki personal knowledge base.',
-      reflection: 'The value of AI agents comes from closing the loop: plan, tool call, verify, and revise.',
-    },
-  },
-  companion: {
-    zh: {
-      title: '情感陪伴大模型',
-      summary: '面向青少年情感支持的共情对话 Agent 产品实践。',
-      problem: '情感支持产品既要响应及时，也要能稳定呈现共情、追踪状态并处理异常。',
-      method: '使用 React 18、React Router 和微信小程序原型搭建对话界面与情绪追踪仪表盘，对接大模型 API 流式输出。',
-      result: '标注 5000+ 条情感对话数据，辅助模型共情准确率提升 23%，系统试点 300+ 用户。',
-      reflection: 'AI 陪伴类产品需要把交互细节、数据质量和伦理敏感度放在同等重要的位置。',
-    },
-    en: {
-      title: 'Empathetic Companion LLM',
-      summary: 'An empathetic conversational agent product for adolescent emotional support.',
-      problem: 'Emotional-support products need timely responses, stable empathy, state tracking, and robust failure handling.',
-      method: 'Built chat and emotion-dashboard interfaces with React 18, React Router, and a WeChat Mini Program prototype; integrated streaming LLM APIs.',
-      result: 'Annotated 5,000+ emotional utterances, helped improve empathy accuracy by 23%, and supported a 300+ user pilot.',
-      reflection: 'AI companion products must treat interaction detail, data quality, and ethical sensitivity as equally important.',
-    },
-  },
-  narrative: {
-    zh: {
-      title: '多语言智能叙事引擎',
-      summary: '基于 Qwen2.5 等开源大模型的中、英、日三语故事生成系统。',
-      problem: '多语言故事生成容易出现事实不稳、文化适配不足和输出风格漂移。',
-      method: '设计角色设定、情节约束、文化注入等多层 Prompt 模板，对比 CoT、Few-shot 等策略。',
-      result: '组织 4 人团队完成系统研发，并从一致性、可读性、文化适配度等维度评测，项目获评优秀。',
-      reflection: 'Prompt 工程不只是提示词写作，也包含需求分析、评测标准和交付节奏管理。',
-    },
-    en: {
-      title: 'Multilingual Narrative Engine',
-      summary: 'A Chinese-English-Japanese story generation system based on Qwen2.5 and similar open models.',
-      problem: 'Multilingual story generation often suffers from unstable facts, weak cultural adaptation, and drifting style.',
-      method: 'Designed layered prompt templates for role setting, plot constraints, and cultural injection; compared CoT and few-shot strategies.',
-      result: 'Led a four-person team through development and evaluation across consistency, readability, and cultural adaptation; received an Excellent rating.',
-      reflection: 'Prompt engineering is not just writing prompts; it includes requirements analysis, evaluation design, and delivery management.',
-    },
-  },
-};
 
 const journeyNotes = {
   hit: {
@@ -362,18 +311,8 @@ const journeyNotes = {
 
 const photoStories = [
   { key: '1.JPG', mood: { zh: '银色空气', en: 'SILVER AIR' }, zh: '一张适合慢慢看的风景，重点不是目的地，而是空气里的层次。', en: 'A landscape meant to be read slowly; the point is not the destination but the layers in the air.' },
-  { key: '2.JPG', mood: { zh: '柔软远方', en: 'SOFT DISTANCE' }, zh: '远处的线条和近处的光，让画面像一段安静的停顿。', en: 'Distant lines and nearby light turn the frame into a quiet pause.' },
-  { key: '3.JPG', mood: { zh: '纵向手记', en: 'VERTICAL NOTE' }, zh: '纵向构图把视线收紧，也让细节更像一枚标本。', en: 'The vertical frame tightens the gaze and makes details feel like a specimen.' },
-  { key: '4.JPG', mood: { zh: '暗房观察', en: 'DARKROOM STUDY' }, zh: '更重的明暗关系，让照片接近暗房里的观察。', en: 'A heavier light-dark relationship brings the image close to a darkroom study.' },
-  { key: '5.JPG', mood: { zh: '旅途痕迹', en: 'TRAVEL TRACE' }, zh: '旅途中偶然出现的秩序，是最值得保存的部分。', en: 'The accidental order found while traveling is often the part worth keeping.' },
-  { key: '6.JPG', mood: { zh: '开放画幅', en: 'OPEN FRAME' }, zh: '宽幅画面给空间留白，也给观看者留下进入的余地。', en: 'The wide frame leaves room for space, and for the viewer to enter.' },
-  { key: '7.JPG', mood: { zh: '安静竖幅', en: 'QUIET VERTICAL' }, zh: '竖幅像一扇窄门，把日常切成更庄重的片段。', en: 'A vertical frame works like a narrow door, turning daily life into a more deliberate fragment.' },
-  { key: 'IMG_4449.JPG', mood: { zh: '晚来之光', en: 'LATE LIGHT' }, zh: '光线变晚时，颜色会自动变得克制。', en: 'When the light gets late, color naturally becomes restrained.' },
-  { key: 'IMG_4450.JPG', mood: { zh: '旷野记忆', en: 'FIELD MEMORY' }, zh: '这类照片像记忆的索引，不解释，只提示。', en: 'This kind of photo works like an index of memory: it does not explain, it hints.' },
   { key: 'IMG_4451.JPG', mood: { zh: '平静表面', en: 'CALM SURFACE' }, zh: '安静的表面下，藏着构图和等待。', en: 'Beneath the calm surface sit composition and waiting.' },
   { key: 'IMG_8467.JPG', mood: { zh: '日常边缘', en: 'EDGE OF DAY' }, zh: '日常边缘的光，比正中央的风景更有余味。', en: 'The light at the edge of a day often lasts longer than the central view.' },
-  { key: 'IMG_8469.JPG', mood: { zh: '路线标记', en: 'ROUTE MARK' }, zh: '旅行留下的不是地点清单，而是一串被光标记过的瞬间。', en: 'Travel leaves not a list of places but a sequence of moments marked by light.' },
-  { key: 'IMG_8961.JPG', mood: { zh: '静止信号', en: 'STILL SIGNAL' }, zh: '当画面足够安静，细节会自己发出信号。', en: 'When the frame is quiet enough, details begin to signal on their own.' },
 ];
 
 const sceneModeLabels = {
@@ -467,177 +406,6 @@ function initStatsCounter() {
   );
 
   counters.forEach((c) => observer.observe(c));
-}
-
-// ---------------------------------------------------------------------------
-// 10. Gallery System
-// ---------------------------------------------------------------------------
-function initGallery() {
-  const galleryScroll = document.getElementById('galleryScroll');
-  if (!galleryScroll) return;
-
-  const imageFiles = [
-    { file: '1.JPG', orientation: 'horizontal' },
-    { file: '2.JPG', orientation: 'horizontal' },
-    { file: '3.JPG', orientation: 'vertical' },
-    { file: '4.JPG', orientation: 'vertical' },
-    { file: '5.JPG', orientation: 'vertical' },
-    { file: '6.JPG', orientation: 'horizontal' },
-    { file: '7.JPG', orientation: 'vertical' },
-    { file: 'IMG_4449.JPG', orientation: 'horizontal' },
-    { file: 'IMG_4450.JPG', orientation: 'horizontal' },
-    { file: 'IMG_4451.JPG', orientation: 'horizontal' },
-    { file: 'IMG_8467.JPG', orientation: 'horizontal' },
-    { file: 'IMG_8469.JPG', orientation: 'horizontal' },
-    { file: 'IMG_8961.JPG', orientation: 'vertical' },
-  ];
-
-  const galleryItems = document.createElement('div');
-  galleryItems.className = 'gallery-items';
-
-  // Group by orientation
-  const horizontalFiles = imageFiles.filter((f) => f.orientation === 'horizontal');
-  const verticalFiles = imageFiles.filter((f) => f.orientation === 'vertical');
-
-  function buildSection(labelZh, labelEn, files, itemClass, itemsContainerClass) {
-    const section = document.createElement('div');
-    section.className = 'gallery-section';
-
-    const label = document.createElement('div');
-    label.className = 'gallery-section-label';
-    label.innerHTML = `<span data-lang-zh="${labelZh}" data-lang-en="${labelEn}">${labelZh}</span>`;
-    section.appendChild(label);
-
-    const itemsContainer = document.createElement('div');
-    itemsContainer.className = itemsContainerClass;
-
-    files.forEach((img, idx) => {
-      const item = document.createElement('div');
-      item.className = `gallery-item ${itemClass}`;
-
-      const image = document.createElement('img');
-      image.alt = `Photo ${idx + 1}`;
-      image.dataset.src = `./images/${img.file}`;
-      image.loading = 'lazy';
-      image.decoding = 'async';
-
-      item.appendChild(image);
-      item.addEventListener('click', () => openLightbox(`./images/${img.file}`), { passive: true });
-      itemsContainer.appendChild(item);
-    });
-
-    section.appendChild(itemsContainer);
-    return section;
-  }
-
-  galleryItems.appendChild(
-    buildSection('横向摄影', 'Horizontal', horizontalFiles, 'gallery-item-horizontal', 'gallery-items-horizontal'),
-  );
-  galleryItems.appendChild(
-    buildSection('纵向摄影', 'Vertical', verticalFiles, 'gallery-item-vertical', 'gallery-items-vertical'),
-  );
-  galleryScroll.appendChild(galleryItems);
-
-  // Lazy-load images
-  const imgObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const img = entry.target;
-          if (img.dataset.src && !img.src) {
-            img.src = img.dataset.src;
-            img.onload = () => img.classList.add('loaded');
-            img.onerror = () => {
-              img.src =
-                'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23e8e8ed" width="400" height="300"/%3E%3Ctext fill="%23999" x="50%25" y="50%25" text-anchor="middle" dy=".3em"%3E📷%3C/text%3E%3C/svg%3E';
-              img.classList.add('loaded');
-            };
-          }
-          imgObserver.unobserve(img);
-        }
-      });
-    },
-    { rootMargin: '80px', threshold: 0.05 },
-  );
-
-  galleryScroll.querySelectorAll('img[data-src]').forEach((img) => imgObserver.observe(img));
-
-  // Re-apply language to gallery labels
-  applyLanguage(currentLanguage);
-}
-
-function scrollGallery(direction) {
-  const scroll = document.getElementById('galleryScroll');
-  if (!scroll) return;
-  scroll.scrollBy({ left: direction * 380, behavior: 'smooth' });
-}
-
-// Story lightbox
-function openLightbox(src) {
-  const initialFile = src.split('/').pop();
-  let activeIndex = Math.max(0, photoStories.findIndex((item) => item.key === initialFile));
-
-  const lb = document.createElement('div');
-  lb.className = 'lightbox';
-  lb.innerHTML = `
-    <div class="lightbox-content">
-      <button class="lightbox-close" type="button" aria-label="关闭">&times;</button>
-      <button class="story-nav story-nav-prev" type="button" aria-label="上一张">‹</button>
-      <button class="story-nav story-nav-next" type="button" aria-label="下一张">›</button>
-      <img src="" alt="Gallery Image">
-      <aside class="photo-story">
-        <span></span>
-        <strong></strong>
-        <p></p>
-        <small></small>
-      </aside>
-    </div>`;
-
-  document.body.appendChild(lb);
-  document.body.style.overflow = 'hidden';
-
-  const image = lb.querySelector('img');
-  const storyMood = lb.querySelector('.photo-story span');
-  const storyTitle = lb.querySelector('.photo-story strong');
-  const storyBody = lb.querySelector('.photo-story p');
-  const storyCount = lb.querySelector('.photo-story small');
-
-  function renderStory(index) {
-    activeIndex = (index + photoStories.length) % photoStories.length;
-    const story = photoStories[activeIndex];
-    image.src = `./images/${story.key}`;
-    storyMood.textContent = story.mood[currentLanguage === 'zh' ? 'zh' : 'en'];
-    storyTitle.textContent = story.key;
-    storyBody.textContent = currentLanguage === 'zh' ? story.zh : story.en;
-    storyCount.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(photoStories.length).padStart(2, '0')}`;
-  }
-
-  const close = () => {
-    lb.remove();
-    document.body.style.overflow = '';
-    document.removeEventListener('keydown', onKey);
-    window.removeEventListener('languagechanged', onLanguageChange);
-  };
-
-  lb.querySelector('.lightbox-close').addEventListener('click', close);
-  lb.querySelector('.story-nav-prev').addEventListener('click', () => renderStory(activeIndex - 1));
-  lb.querySelector('.story-nav-next').addEventListener('click', () => renderStory(activeIndex + 1));
-  lb.addEventListener('click', (e) => {
-    if (e.target === lb) close();
-  });
-
-  const onKey = (e) => {
-    if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft') renderStory(activeIndex - 1);
-    if (e.key === 'ArrowRight') renderStory(activeIndex + 1);
-  };
-  const onLanguageChange = () => {
-    if (document.body.contains(lb)) renderStory(activeIndex);
-    else window.removeEventListener('languagechanged', onLanguageChange);
-  };
-  document.addEventListener('keydown', onKey);
-  window.addEventListener('languagechanged', onLanguageChange);
-  renderStory(activeIndex);
 }
 
 // ---------------------------------------------------------------------------
@@ -825,20 +593,6 @@ function initSceneDock() {
     button.addEventListener('click', () => setSceneMode(button.dataset.sceneMode));
   });
 
-  const sections = [...document.querySelectorAll('#about, #console, #mission, #projects, #gallery, #journey')];
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const active = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (!active) return;
-      document.querySelectorAll('[data-scene-target]').forEach((button) => {
-        button.classList.toggle('active', button.dataset.sceneTarget === `#${active.target.id}`);
-      });
-    },
-    { rootMargin: '-35% 0px -45%', threshold: [0.12, 0.35, 0.6] },
-  );
-  sections.forEach((section) => observer.observe(section));
 
   setSceneMode(localStorage.getItem('siteSceneMode') || 'lacquer', false);
 }
@@ -1018,6 +772,8 @@ function initMissionGame() {
     if (startButton) startButton.textContent = currentLanguage === 'zh' ? '暂停任务' : 'Pause Mission';
   });
   document.addEventListener('keydown', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.top >= innerHeight || rect.bottom <= 0 || document.querySelector('.command-palette.open')) return;
     const key = event.key.toLowerCase();
     if (['arrowleft', 'arrowright', 'arrowup', 'arrowdown', 'w', 'a', 's', 'd'].includes(key)) {
       keys.add(key);
@@ -1040,50 +796,22 @@ function initMissionGame() {
 }
 
 function initProjectInteractions() {
-  const drawer = document.getElementById('projectDrawer');
-  const close = document.getElementById('drawerClose');
-  const cards = document.querySelectorAll('.project-card[data-project-id]');
-  const filters = document.querySelectorAll('.project-filter[data-project-filter]');
-  const skillNodes = document.querySelectorAll('.skill-node[data-skill-filter]');
-  if (!drawer) return;
-  let selectedProjectId = null;
-
-  function openProject(id) {
-    const note = projectNotes[id];
-    if (!note) return;
-    selectedProjectId = id;
-    const lang = currentLanguage === 'en' ? 'en' : 'zh';
-    const content = note[lang];
-    document.getElementById('drawerTitle').textContent = content.title;
-    document.getElementById('drawerSummary').textContent = content.summary;
-    document.getElementById('drawerProblem').textContent = content.problem;
-    document.getElementById('drawerMethod').textContent = content.method;
-    document.getElementById('drawerResult').textContent = content.result;
-    document.getElementById('drawerReflection').textContent = content.reflection;
-    drawer.classList.add('open');
-    drawer.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('drawer-open');
-  }
-
-  function closeProject() {
-    drawer.classList.remove('open');
-    drawer.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('drawer-open');
-    selectedProjectId = null;
-  }
+  const cards = document.querySelectorAll('.work');
+  const filters = document.querySelectorAll('[data-project-filter]');
+  const skillNodes = document.querySelectorAll('[data-skill-filter]');
 
   function applyFilter(filter) {
-    cards.forEach((card) => {
-      const tags = card.dataset.projectTags || '';
-      const active = filter === 'all' || tags.toLowerCase().includes(filter.toLowerCase());
-      card.classList.toggle('dimmed', !active);
+    cards.forEach(card => {
+      card.hidden = filter !== 'all' && !card.dataset.projectTags.split(' ').includes(filter);
     });
-    filters.forEach((button) => button.classList.toggle('active', button.dataset.projectFilter === filter));
+    filters.forEach(button => {
+      const active = button.dataset.projectFilter === filter;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', active);
+    });
   }
 
-  document.querySelectorAll('[data-project-open]').forEach((button) => {
-    button.addEventListener('click', () => openProject(button.dataset.projectOpen));
-  });
+  applyFilter('all');
 
   filters.forEach((button) => {
     button.addEventListener('click', () => applyFilter(button.dataset.projectFilter));
@@ -1100,13 +828,6 @@ function initProjectInteractions() {
     });
   });
 
-  close?.addEventListener('click', closeProject);
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeProject();
-  });
-  window.addEventListener('languagechanged', () => {
-    if (drawer.classList.contains('open') && selectedProjectId) openProject(selectedProjectId);
-  });
 }
 
 function initJourneyMap() {
@@ -1242,7 +963,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollAnimations();
   initCover();
   initStatsCounter();
-  initGallery();
   initScrollProgress();
   initReactiveMotionLayer();
   initHeroExplorer();
