@@ -456,9 +456,55 @@ body:has(#reply[open]){overflow:hidden}
 #reply .returnBottom{margin-right:8px}
 @media(max-width:620px){.ink{font-size:clamp(20px,5.47vw,24px)}.vellum{padding-inline:7.6%}.letterActions .replyBtn{font-size:15px;padding-inline:12px}}
 
+body:has(#letterExport[open]){overflow:hidden}
+#letterExport{width:min(94vw,576px);max-height:94vh;max-height:94dvh;background:#0c1c39;color:#fff1ce;border:1px solid #e5be7877;box-shadow:0 30px 100px #01061988;border-radius:16px;padding:0;overflow:hidden}
+#letterExport[open]{display:flex;flex-direction:column}
+#letterExport [hidden]{display:none}
+#letterExport .printTitle{display:flex;align-items:center;justify-content:space-between;flex:none;padding:4px 8px 4px 19px;font-size:19px;letter-spacing:.08em}
+#letterExport .printTitle button{width:42px;font:26px Georgia}
+#letterExport .printView{overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin;background:#08172f}
+#letterExport img{width:100%;display:block;max-height:none;-webkit-touch-callout:default;user-select:auto}
+#letterExport [role=status]{padding:10px 4px 4px;text-align:center;font-size:15px;color:#ffebc6;line-height:1.4}
+#letterExport nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:4px 6px 14px}
+#letterExport nav:has(a[hidden]){padding:0 0 10px}
+#letterExport nav button,#letterExport a{font-size:16px;letter-spacing:.02em;min-height:42px;padding:7px 10px}
+#letterExport nav button:disabled{opacity:.38;cursor:default}
+#letterExport .cta{padding-inline:18px}
+.letterActions button{padding-inline:14px;font-size:16px;min-height:46px}
+.end .saveLetter{display:flex;margin:15px auto 8px}
+.end .cta{font-size:16px;padding:9px 18px}
+.paper .editorHelp{font-size:16px;color:#71472c;line-height:1.7;margin:12px 0}
+.paper .draftNote{font-size:14px;line-height:1.6;margin:6px 0 15px;color:#795b47}
+.paper .namePreview{font-family:var(--letter);color:#813625;font-size:21px;display:block;line-height:1.55;margin-top:6px;overflow-wrap:anywhere}
+.paper .namePreview:empty{display:none}
+.paper .linkResult{margin:12px 0 24px}
+.paper .linkResult button{margin-top:12px}
+@media(max-width:670px){
+ .letterActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,400px);gap:9px}
+ .letterActions button.ghost:not(.replyBtn){order:0}
+ .letterActions button,.letterActions .replyBtn{padding:9px 4px;letter-spacing:.025em;font-size:clamp(14px,4.2vw,16px);gap:5px}
+ .letterActions button:last-child:nth-child(3){grid-column:1/-1}
+ .end button,.end .cta{font-size:15px;padding:9px 12px;letter-spacing:.025em}
+}
+@media(max-width:374px){
+ #letterExport nav{gap:3px}
+ #letterExport nav button,#letterExport .cta{font-size:14px;padding:6px 7px}
+ .end button,.end .cta{margin-inline:3px;padding-inline:9px;font-size:14px}
+}
+@media(max-height:500px){
+ #letterExport .printTitle{padding-block:0;font-size:16px}
+ #letterExport [role=status]{font-size:14px;padding:5px 4px 0}
+ #letterExport nav{padding-block:4px}
+}
 </style><body><div id="glaze"></div><canvas id="sky" aria-hidden="true"></canvas>
 <header><button class="brand" onclick="if(!dirty||confirm('返回封面，放弃未保存的修改？'))location.reload()"><svg viewBox="0 0 32 32" aria-hidden="true"><g id="ice"><path d="M16 1v30m-4-26 4 4 4-4m-8 22 4-4 4 4M14 4l2-3 2 3M14 28l2 3 2-3"/></g><use href="#ice" transform="rotate(60 16 16)"/><use href="#ice" transform="rotate(120 16 16)"/><circle cx="16" cy="16" r="5"/></svg>幸会 <i>2027</i></button><nav id="tools"></nav></header>
-<main></main><audio id="music" loop></audio><dialog onclick="this.close()"></dialog><dialog id="reply" aria-label="给 Mervin 回信"></dialog><div hidden id="toast" role="status"></div><script>
+<main></main><audio id="music" loop></audio><dialog onclick="this.close()"></dialog><dialog id="reply" aria-label="给 Mervin 回信"></dialog><dialog id="letterExport" aria-label="保存新年贺信">
+ <div class="printTitle">保存新年贺信<button autofocus aria-label="关闭图片预览" onclick="this.closest('dialog').close()">×</button></div>
+ <div class="printView"></div>
+ <div role="status"></div>
+ <nav aria-label="保存图片"><button class="prev" hidden>上一张</button><a class="cta" hidden download>下载图片</a><button class="ghost sharePrint" hidden>分享</button><button class="next" hidden>下一张</button></nav>
+</dialog>
+<div hidden id="toast" role="status"></div><script>
 const $=s=>document.querySelector(s), main=$('main'),tools=$('#tools'),music=$('#music'),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const demo={to:'小陈',from:'Mervin',letter:'平时很少正经地跟你说这些。\n\n那次我们坐在便利店门口吃冰淇淋，聊着聊着，连末班车都开走了。我已经记不清那天聊了什么，却还记得你一路笑着陪我走回去。\n\n新的一年，希望我们都有忙不完的正事，也有随时可以一起浪费的时间。',mem:[{date:'2026 · 夏',text:'那天的冰淇淋化得太快，最后一口是喝掉的。'}],award:'年度最佳散步搭子',wish:'愿我们常常见面，慢慢走回家。',secret:'下次冰淇淋我请！'}
 let d=demo,id=location.pathname.split('/c/')[1],pass='',editing='',preview=false,tmp,fire=false,timer,files={},clicks=0
@@ -484,7 +530,10 @@ async function generate(){let payload=await pack(d),a=document.createElement('a'
 const single=template.replace(/@font-face\{font-family:(LongCang|NoteHand);[^}]+\}/g,(rule,family)=>family===(d.hand==='pen'?'NoteHand':'LongCang')?rule:'')
 a.href=URL.createObjectURL(new Blob([single.replace("const embedded=''","const embedded='"+payload+"'")],{type:'text/html;charset=utf-8'}));a.download=d.to+'-2027.html';a.textContent='下载专属 HTML';a.className='cta'
 let url=location.href.split('#')[0]+'#'+payload
-paper('<h2>写给 '+esc(d.to)+'</h2><p>下载后可直接用浏览器打开。'+(d.pass?'请另行告知收信人暗号。':'持有文件或链接的人都可阅读。')+'</p><div id="export"></div><br>'+(location.protocol==='https:'&&url.length<2000?'<input id="url" readonly><button onclick="copyLink()">复制专属链接</button>':location.protocol==='file:'?'离线版可导出文件。网站上线后，短文字贺卡还可生成分享链接。':'附件或文字较多，请分享下载的文件以免链接被截断。')+'<nav><button onclick="back()">返回编辑</button><button onclick="editor()">新建一封</button></nav>')
+const hasLink=location.protocol==='https:'&&url.length<2000
+ const hint=hasLink?'把专属链接发给这位朋友，对方点开就能拆信。':location.protocol==='file:'?'请将下载的 HTML 文件发给朋友，用浏览器打开。':'这封信较长或带有附件。请将下载的 HTML 文件发给朋友，用浏览器打开，避免链接被截断。'
+ paper('<h2>写给 '+esc(d.to)+'</h2><p class="editorHelp">'+hint+'</p><p class="draftNote">'+(d.pass?'请另行告知收信人暗号。':'持有文件或链接的人都可阅读。')+'</p>'+(hasLink?'<div class="linkResult"><input id="url" aria-label="专属链接" readonly><button class="cta" onclick="copyLink()">复制专属链接</button></div>':'')+'<div id="export"></div><nav><button onclick="back()">返回编辑</button><button onclick="editor()">新建一封</button></nav>')
+ if(hasLink)a.className=''
  $('#export').append(a);if($('#url'))$('#url').value=url
 }
 
@@ -658,7 +707,7 @@ function traceAutograph(g,time,color){
  g.restore()
  return tip
 }
-function signedByMervin(){return /^mervin$/i.test(String(d.from||'').trim())}
+function signedByMervin(name=d.from){return /^mervin$/i.test(String(name||'').trim())}
 function drawSignature(canvas,time){
  const resolution=Math.min(4,Math.max(1,Math.ceil(devicePixelRatio||1)))
  const target=Math.round(canvas.clientWidth*resolution)
@@ -821,9 +870,9 @@ function show(s,c=''){
 }
 function paper(s){show(s,'paper')}
 function cover(){
- quiet();beat=0
+ quiet();beat=0;readingCopy=null
  if(d.music)music.src=d.music;else music.removeAttribute('src')
- tools.innerHTML='<button class="sound" onclick="toggleMusic()"><i></i><i></i><i></i><i></i><i></i></button>'+(preview?'<button onclick="back()">返回编辑</button>':payload?'':'<button onclick="quiet();editor()">'+icon+'写一封信</button>')
+ tools.innerHTML='<button class="sound" onclick="toggleMusic()"><i></i><i></i><i></i><i></i><i></i></button>'+(preview?'<button onclick="back()">返回编辑</button>':payload?'':'<button onclick="quiet();editor()">'+icon+'制作贺卡</button>')
  soundUI();document.body.className=['rose','film'].includes(d.theme)?d.theme:'';document.body.classList.toggle('penNote',d.hand==='pen')
  show('<div class="eyebrow">NEW YEAR’S POST</div><h1 class="title"><img src="'+assets.title+'" alt="一封新年信"></h1><p class="intro">很高兴，我的 2026 里有你</p><button aria-label="拆开信封" class="parcel" onclick="unseal()"><span class="face" aria-hidden="true"><i class="back"></i><span class="hinge"><i class="lid"></i><i class="inner"></i></span><span class="slip"><b>2027</b><small>✧　幸会　✧</small></span><i class="pocket"></i><i class="sealShadow"></i><i class="wax"></i><i class="glint"></i></span></button><p class="address"><b>'+esc(d.to)+'</b><em>亲启</em></p><button class="hint" onclick="unseal()"><span>✧</span>　轻触火漆，拆开来信　<span>✧</span></button>','home')
 }
@@ -855,8 +904,182 @@ function memory(n){
  paper('<div class="memory"><small>OUR MEMORIES　·　'+(n+1)+' / '+d.mem.length+'</small><h2>'+esc(m.date||'2026')+'</h2>'+(m.img?'<img class="photo" onclick="zoom(this.src)" alt="共同回忆">':'')+'<p>'+esc(m.text)+'</p><nav><button onclick="'+(n?'memory('+(n-1)+')':'letter(true)')+'">'+(n?'上一张':'返回信纸')+'</button><button class="cta" onclick="memory('+(n+1)+')">'+(n+1===d.mem.length?'一起放烟花':'下一张')+'</button></nav></div>')
  if(m.img)$('.photo').src=m.img
 }
+// The animated reader and the saved picture share the same copy, including the day count.
+let readingCopy
+function letterCopy(card){
+ const days=Math.floor((Date.now()+28800000-Date.parse(card.since))/86400000)+1
+ const paragraphs=card.letter.trim().split(/\n\s*\n/)
+ if(days>0)paragraphs.unshift('今天是我们认识的第 '+days+' 天。')
+ return {name:card.to,greeting:'致 '+card.to+'：',date:'31 Dec. 2026',paragraphs,
+  hand:card.hand==='pen'?'NoteHand':'LongCang',signature:card.from||'',award:card.award||''}
+}
+function saveLetterButton(){
+ return '<button class="ghost saveLetter" onclick="saveLetter()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>保存新年贺信</button>'
+}
+
+const printWidth=1200,printInset=123,printTop=164,printBottom=192,printLimit=4080
+function letterPages(g,copy){
+ const family=copy.hand+', Ink, "Kaiti SC", KaiTi, serif'
+ const size=copy.hand==='NoteHand'?49:54
+ const width=printWidth-2*printInset
+ const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('zh',{granularity:'grapheme'}):null
+ function wrap(text,font){
+  g.font=font
+  const chars=segmenter?Array.from(segmenter.segment(text),s=>s.segment):Array.from(text)
+  const lines=[]
+  let start=0
+  while(start<chars.length){
+   let end=start+1
+   while(end<chars.length&&g.measureText(chars.slice(start,end+1).join('')).width<=width)end++
+   if(end<chars.length){
+    // Keep adjacent Latin word fragments together, and keep punctuation with its text.
+    const latin=c=>/[A-Za-z0-9_]/.test(c)
+    let cut=end
+    while(cut>start&&latin(chars[cut-1])&&latin(chars[cut]))cut--
+    if(cut>start)end=cut
+    while(end>start+1&&(/[，。；！：？、…》】”’）」』,.!?:;%]/u.test(chars[end])||/[《【“‘（「『(]/u.test(chars[end-1])))end--
+   }
+   lines.push(chars.slice(start,end).join(''))
+   start=end
+  }
+  return lines.length?lines:['']
+ }
+ const entries=[]
+ function add(text,px,leading,color,align='left',gap=0){
+  const font=px+'px '+family
+  for(const line of text.split('\n')){
+   for(const value of wrap(line,font)){
+    entries.push({value,font,leading,color,align,gap,height:gap+leading})
+    gap=0
+   }
+  }
+ }
+ add(copy.greeting,size+12,98,'#703821')
+ for(const p of copy.paragraphs)add(p,size,88,'#35271c','left',27)
+ const bodyCount=entries.length
+ if(signedByMervin(copy.signature))entries.push({autograph:true,gap:39,height:191})
+ else if(copy.signature)add(copy.signature,size+4,86,'#183452','right',39)
+ if(copy.award)add('✧ '+copy.award+' ✧',42,69,'#853e28','center',32)
+ // Reserve space for the last line and signature together. Balance pages for very long letters.
+ const capacity=printLimit-printTop-printBottom
+ const blocks=entries.slice(0,bodyCount-1).map(row=>[row])
+ blocks.push(entries.slice(bodyCount-1))
+ const heights=blocks.map(block=>block.reduce((sum,row)=>sum+row.height,0))
+ const pages=[]
+ let remaining=heights.reduce((sum,height)=>sum+height,0)
+ for(let i=0;i<blocks.length;){
+  const target=remaining/Math.ceil(remaining/capacity)
+  let h=0,rows=[]
+  while(i<blocks.length){
+   const next=h+heights[i]
+   if(h&&(next>capacity||(next>target&&h>=target)))break
+   rows.push(...blocks[i]);h=next;i++
+  }
+  remaining-=h
+  const height=Math.max(1090,h+printTop+printBottom)
+  pages.push({rows,height,top:printTop+Math.floor((height-h-printTop-printBottom)*.32)})
+ }
+ return pages
+}
+function drawLetterPage(canvas,paper,copy,pages,index){
+ const page=pages[index],w=printWidth,h=page.height
+ canvas.width=w;canvas.height=h
+ const g=canvas.getContext('2d')
+ g.fillStyle='#fff0cf';g.fillRect(0,0,w,h)
+ // Mirror the reader's nine-slice parchment so the gold corners never stretch.
+ const sx=[0,158,paper.width-158,paper.width],sy=[0,160,paper.height-160,paper.height]
+ const dx=[0,174,w-174,w],dy=[0,176,h-176,h]
+ for(let y=0;y<3;y++)for(let x=0;x<3;x++){
+  g.drawImage(paper,sx[x],sy[y],sx[x+1]-sx[x],sy[y+1]-sy[y],dx[x],dy[y],dx[x+1]-dx[x],dy[y+1]-dy[y])
+ }
+ g.textBaseline='middle';g.textAlign='right';g.fillStyle='#866334'
+ g.font='italic 32px Georgia, serif'
+ g.fillText(copy.date,w-printInset,111)
+ let top=page.top
+ for(const row of page.rows){
+  if(row.autograph){
+   const scale=428/signW
+   g.save();g.translate(w-printInset-428,top+row.gap);g.scale(scale,scale)
+   traceAutograph(g,signatureTime,'#162e51');g.restore()
+  }else{
+   g.font=row.font;g.fillStyle=row.color;g.textAlign=row.align
+   const x=row.align==='right'?w-printInset:row.align==='center'?w/2:printInset
+   g.fillText(row.value,x,top+row.gap+row.leading/2,w-2*printInset)
+  }
+  top+=row.height
+ }
+ if(pages.length>1){
+  g.textAlign='center';g.fillStyle='#866334';g.font='italic 30px Georgia, serif'
+  g.fillText((index+1)+'  /  '+pages.length,w/2,h-94)
+ }
+}
+async function saveLetter(){
+ const box=$('#letterExport')
+ if(box.open)return
+ const copy=readingCopy||letterCopy(d)
+ const pane=box.querySelector('.printView'),status=box.querySelector('[role=status]')
+ const prev=box.querySelector('.prev'),next=box.querySelector('.next')
+ const save=box.querySelector('a'),share=box.querySelector('.sharePrint')
+ const canvas=document.createElement('canvas'),paper=new Image()
+ let pages,index=0,url='',file
+ function release(){
+  if(url)URL.revokeObjectURL(url)
+  url='';file=null;save.removeAttribute('href');pane.replaceChildren()
+ }
+ function clear(){
+  release();save.hidden=share.hidden=prev.hidden=next.hidden=true
+  status.textContent='正在铺开信纸…'
+ }
+ clear()
+ box.onclose=()=>{release();canvas.width=canvas.height=0;prev.onclick=next.onclick=share.onclick=box.onclose=null}
+ box.showModal()
+ const active=()=>box.open&&box.onclose===cleanup
+ const cleanup=box.onclose
+ function failed(){
+  if(active())status.textContent='图片生成失败，请关闭后重试。'
+ }
+ async function render(i){
+  if(!active()||i<0||i>=pages.length)return
+  clear();index=i
+  try{
+   drawLetterPage(canvas,paper,copy,pages,index)
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
+   if(!active())return
+   canvas.width=canvas.height=1
+   if(!blob)throw Error('PNG')
+   url=URL.createObjectURL(blob)
+   const img=new Image()
+   img.alt='新年贺信 · 第 '+(index+1)+' 张';img.src=url
+   await img.decode()
+   if(!active())return
+   pane.replaceChildren(img);pane.scrollTop=0
+   const multi=pages.length>1
+   const name='新年贺信-'+copy.name.replace(/[\\/:*?"<>|\x00-\x1f]/g,'_')+(multi?'-'+String(index+1).padStart(2,'0'):'')+'.png'
+   save.href=url;save.download=name;save.textContent=multi?'下载本张':'下载图片';save.hidden=false
+   prev.hidden=next.hidden=!multi;prev.disabled=index===0;next.disabled=index===pages.length-1
+   status.textContent=(multi?'第 '+(index+1)+' / '+pages.length+' 张，请逐张保存。':'')+'手机可长按图片保存'
+   if(navigator.share&&navigator.canShare&&typeof File==='function'){
+    try{file=new File([blob],name,{type:'image/png'});share.hidden=!navigator.canShare({files:[file]})}catch{}
+   }
+  }catch{failed()}
+ }
+ prev.onclick=()=>render(index-1);next.onclick=()=>render(index+1)
+ share.onclick=async()=>{
+  try{await navigator.share({files:[file]})}
+  catch(e){if(active()&&e.name!=='AbortError')status.textContent='请点击下载或长按图片保存'}
+ }
+ try{
+  const value=getComputedStyle(document.documentElement).getPropertyValue('--vellum').trim()
+  paper.src=value.slice(4,-1).trim().replace(/^["']|["']$/g,'')
+  await Promise.all([paper.decode(),document.fonts.load('54px '+copy.hand,'新年'),document.fonts.load('42px Ink','新年')])
+  if(!active())return
+  pages=letterPages(canvas.getContext('2d'),copy)
+  await render(0)
+ }catch{failed()}
+}
+
 function letter(instant=false,start=null){
- clicks=0;let days=Math.floor((Date.now()+28800000-Date.parse(d.since))/86400000)+1
+ clicks=0;readingCopy=letterCopy(d)
  const seg=typeof Intl.Segmenter==='function'?new Intl.Segmenter('zh',{granularity:'grapheme'}):null
  function words(txt){let chars=seg?Array.from(seg.segment(txt),s=>s.segment):Array.from(txt);const unit=c=>'<span>'+esc(c)+'</span>'
  let out=''
@@ -867,8 +1090,8 @@ function letter(instant=false,start=null){
   else out+=unit(chars[i])
  }
  return out}
- let text='<div class="greeting">'+words('致 '+d.to+'：')+'</div>'+(days>0?'<div class="para">'+words('今天是我们认识的第 '+days+' 天。')+'</div>':'')+d.letter.trim().split(/\n\s*\n/).map(p=>'<div class="para">'+p.split('\n').map(words).join('<br>')+'</div>').join('')+'<div class="signature">'+(signedByMervin()?'<button class="signBox" disabled aria-label="Mervin，重播签名" title="重播签名"><canvas width="1008" height="348" aria-hidden="true">Mervin</canvas></button>':words(d.from))+'</div>'
- show('<article class="vellum"><div class="sheet"><div class="dateline">31 Dec. 2026</div><div class="ink">'+text+'</div><div class="extras">'+(d.award?'<div>✧ '+esc(d.award)+' ✧</div>':'')+(d.secret?'<button onclick="if(++clicks===5)this.textContent=d.secret">❄ 轻触五次</button>':'')+(d.voice?'<audio controls></audio>':'')+'</div></div></article><div class="letterActions"></div>','reading')
+ let text='<div class="greeting">'+words(readingCopy.greeting)+'</div>'+readingCopy.paragraphs.map(p=>'<div class="para">'+p.split('\n').map(words).join('<br>')+'</div>').join('')+'<div class="signature">'+(signedByMervin()?'<button class="signBox" disabled aria-label="Mervin，重播签名" title="重播签名"><canvas width="1008" height="348" aria-hidden="true">Mervin</canvas></button>':words(d.from))+'</div>'
+ show('<article class="vellum"><div class="sheet"><div class="dateline">'+readingCopy.date+'</div><div class="ink">'+text+'</div><div class="extras">'+(d.award?'<div>✧ '+esc(d.award)+' ✧</div>':'')+(d.secret?'<button onclick="if(++clicks===5)this.textContent=d.secret">❄ 轻触五次</button>':'')+(d.voice?'<audio controls></audio>':'')+'</div></div></article><div class="letterActions"></div>','reading')
  const current=sequence,page=$('.vellum'),sheet=$('.sheet'),chars=[...sheet.querySelectorAll('.ink span')]
  const autographCanvas=sheet.querySelector('.signBox canvas')
  const pen=new Image()
@@ -904,7 +1127,7 @@ function letter(instant=false,start=null){
    }
   }else{btn.setAttribute('aria-label','Mervin');btn.removeAttribute('title')}
  }
- $('.letterActions').innerHTML=replyButton()+(d.mem.length?'<button class="ghost" onclick="memory(0)">看看回忆</button>':'')+'<button class="cta" onclick="finish()">一起放烟花</button>'
+ $('.letterActions').innerHTML=replyButton()+saveLetterButton()+(d.mem.length?'<button class="ghost" onclick="memory(0)">看看回忆</button>':'')+'<button class="cta" onclick="finish()">一起放烟花</button>'
  }
  if(instant||reduced){done();return}
  stopWriting=done
@@ -977,7 +1200,7 @@ function letter(instant=false,start=null){
 }
 function finish(){
  if(fire)return
- show('<div class="eyebrow">HAPPY NEW YEAR</div><i class="year">2027</i><h2>'+esc(d.to)+'，新年快乐！</h2><p class="wish">'+esc(d.wish)+'</p><p class="foot">轻触夜空，绽放烟花</p>'+replyButton()+'<button class="cta" onclick="poster()">保存贺卡</button><button class="ghost" onclick="wish()">许愿</button><button class="ghost" onclick="cover()">重读</button>','end')
+ show('<div class="eyebrow">HAPPY NEW YEAR</div><i class="year">2027</i><h2>'+esc(d.to)+'，新年快乐！</h2><p class="wish">'+esc(d.wish)+'</p><p class="foot">轻触夜空，绽放烟花</p>'+saveLetterButton()+replyButton()+'<button class="cta" onclick="poster()">保存烟花海报</button><button class="ghost" onclick="wish()">许愿</button><button class="ghost" onclick="cover()">重读</button>','end')
  fire=true;startShow()
 }
 
@@ -1069,8 +1292,13 @@ async function editor(token='',restore=false){
  tools.innerHTML='<a onclick="location.reload()">示范贺卡</a>';document.body.className=''
  let rows=''
  for(let i=0;i<5;i++){let m=d.mem[i]||{};files['img'+i]=m.img;rows+='<details><summary>回忆 '+(i+1)+(m.text||m.img?' · 已填写':'')+'</summary><label>时间<input name="date'+i+'" value="'+esc(m.date)+'"></label><label>配文<textarea name="text'+i+'">'+esc(m.text)+'</textarea></label>'+upload('img'+i,'照片','image')+'</details>'}
- paper('<small>WINTER POST　 /　2027</small><h2>我的新年邮局</h2>草稿仅存于此浏览器，含明文暗号。已发出的文件和链接无法撤回。<div class="cards"><button onclick="editor()">＋ 新建</button>'+list.map(x=>'<button onclick="editor(\''+x.id+'\')">'+esc(x.name)+'</button>').join('')+'</div>'+(token?'<button onclick="removeCard()">删除本机草稿</button>':'')+'<form oninput="dirty=true">'+field('to','收信人 *','text',32)+field('from','署名','text',32)+'<label>信纸笔迹<select name="hand"><option value="brush">龙藏体 · 行书</option><option value="pen">清松手写 · 硬笔</option></select><div class="sampleHand">愿我们常常见面，慢慢走回家。</div></label>'+field('letter','想说的话 *','area',5000)+field('wish','烟花祝福','text',80)+'<label>夜空色调<select name="theme"><option value="">冬夜蓝</option><option value="rose">暮色紫</option><option value="film">老胶片</option></select></label><details><summary>照片与共同回忆</summary>'+rows+'</details><details><summary>相识日期、颁奖与彩蛋</summary>'+field('since','相识日期','date')+field('award','年度奖项')+field('secret','隐藏留言')+'</details><details><summary>语音和音乐</summary>拆信时播放内置伴奏，上传音乐可以替换。请使用有权分享的音频，所有附件合计建议不超过 5 MB。'+upload('voice','语音祝福','audio')+upload('music','背景音乐','audio')+'</details><details><summary>定时展示和加密暗号</summary>'+field('unlock','北京时间，仅控制展示，留空立即开启','datetime-local')+field('pass','加密暗号，建议使用独立长口令')+'</details><nav id="post"><button type=button onclick="submitCard(true)">预览</button><button class="cta" id="save">'+'制作贺卡'+'</button></nav></form>')
+ paper('<small>WINTER POST　 /　2027</small><h2>我的新年邮局</h2><p class="editorHelp">填好收信人和正文，点「预览」试着拆信。制作后，把专属链接或文件发给这位朋友。</p><p class="draftNote">草稿和明文暗号仅存于此浏览器。发出的贺卡无法撤回。</p><div class="cards"><button onclick="editor()">＋ 新建</button>'+list.map(x=>'<button onclick="editor(\''+x.id+'\')">'+esc(x.name)+'</button>').join('')+'</div>'+(token?'<button onclick="removeCard()">删除本机草稿</button>':'')+'<form oninput="dirty=true">'+field('to','收信人 *','text',32)+'<output class="namePreview" aria-live="polite"></output>'+field('from','署名','text',32)+'<label>信纸笔迹<select name="hand"><option value="brush">龙藏体 · 行书</option><option value="pen">清松手写 · 硬笔</option></select><div class="sampleHand">愿我们常常见面，慢慢走回家。</div></label>'+field('letter','想说的话 *','area',5000)+field('wish','烟花祝福','text',80)+'<label>夜空色调<select name="theme"><option value="">冬夜蓝</option><option value="rose">暮色紫</option><option value="film">老胶片</option></select></label><details><summary>照片与共同回忆</summary>'+rows+'</details><details><summary>相识日期、颁奖与彩蛋</summary>'+field('since','相识日期','date')+field('award','年度奖项')+field('secret','隐藏留言')+'</details><details><summary>语音和音乐</summary>拆信时播放内置伴奏，上传音乐可以替换。请使用有权分享的音频，所有附件合计建议不超过 5 MB。'+upload('voice','语音祝福','audio')+upload('music','背景音乐','audio')+'</details><details><summary>定时展示和加密暗号</summary>'+field('unlock','北京时间，仅控制展示，留空立即开启','datetime-local')+field('pass','加密暗号，建议使用独立长口令')+'</details><nav id="post"><button type=button onclick="submitCard(true)">预览</button><button class="cta" id="save">'+'制作贺卡'+'</button></nav></form>')
  $('select[name=theme]').value=d.theme||''
+ const recipient=$('input[name=to]'),sample=$('.namePreview')
+ recipient.placeholder='朋友的名字或昵称'
+ recipient.oninput=()=>{const name=recipient.value.trim();sample.textContent=name?name+' 亲启　·　致 '+name+'：':''}
+ recipient.oninput()
+ $('textarea[name=letter]').placeholder='从正文开始写，称呼和落款会自动加上。'
  const hand=$('select[name=hand]');hand.value=d.hand==='pen'?'pen':'brush'
  hand.onchange=()=>document.body.classList.toggle('penNote',hand.value==='pen')
  hand.onchange();$('form').onsubmit=e=>{e.preventDefault();submitCard(false)}
@@ -1079,12 +1307,15 @@ function back(){clearTimeout(tmp);quiet();preview=false;editor(editing,true)}
 async function submitCard(view){
  if(main.textContent.includes('处理中…'))return toast('请等待附件处理完成')
  let a=Object.fromEntries(new FormData($('form')));if(!a.to.trim()||!a.letter.trim())return toast('请填写收信人和信件')
- a.from=a.from.trim()||'Mervin';a.mem=[];for(let i=0;i<5;i++){let m={date:a['date'+i],text:a['text'+i],img:files['img'+i]};if(m.text||m.img)a.mem.push(m);delete a['date'+i];delete a['text'+i]}
+ a.to=a.to.trim();a.from=a.from.trim()||'Mervin';a.mem=[];for(let i=0;i<5;i++){let m={date:a['date'+i],text:a['text'+i],img:files['img'+i]};if(m.text||m.img)a.mem.push(m);delete a['date'+i];delete a['text'+i]}
  d={...a,voice:files.voice,music:files.music};if(view){preview=true;cover();return}
  let btn=$('#save');btn.disabled=true;try{let r;try{r=await api('save',{id:editing,data:d})}catch{toast('本机空间不足，未保存草稿');r={id:editing}};dirty=false;editing=r.id;await generate()}finally{btn.disabled=false}}
 async function copyLink(){let el=$('#url');el.select();try{await navigator.clipboard.writeText(el.value);toast('链接已复制')}catch{toast('请长按选中的链接复制')}}
 async function removeCard(){if(confirm('仅删除本机草稿？')){await api('remove',{id:editing});dirty=false;editor()}}
-if(payload==='reply'){
+if(!embedded&&payload==='write'){
+ history.replaceState(null,'',location.href.split('#')[0])
+ editor()
+}else if(payload==='reply'){
  tools.innerHTML=''
  paper('<div class="memory"><small>WINTER POST &nbsp; / &nbsp; 2027</small><h2>见字如面</h2><p style="text-align:center">愿新的一年，我们还有很多话可以慢慢说。</p><button class="cta" onclick="openReply()">给 Mervin 回信</button></div>')
  openReply()
