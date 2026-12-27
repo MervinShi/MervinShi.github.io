@@ -508,7 +508,7 @@ body:has(#letterExport[open]){overflow:hidden}
 dialog:first-of-type img{display:block;margin:auto;object-fit:contain;max-height:calc(92dvh - 70px)}
 .end .wish{overflow-wrap:anywhere}
 @media(max-width:520px){.end button{margin:5px 3px}}
-</style><style>:root{--landscape:url(./postoffice/asset6.webp)}
+</style><style>:root{--landscape:url(./scenery-2027/village-b49014a07.webp)}
 body:before{background:var(--landscape) 50% 68%/cover no-repeat!important;transform:scale(1.033)}
 #glaze{background:linear-gradient(#02103555,#06143a60 51%,#000b29a5)}
 header{z-index:22;padding-top:max(env(safe-area-inset-top),clamp(14px,3vh,32px))}
@@ -617,7 +617,54 @@ body[data-mood=finale] .end::before{content:'';position:absolute;inset:-14% -10%
 #letterExport .printView{background:#0b283a}
 dialog::backdrop,#reply::backdrop,#landmarkNotes::backdrop{background:#0118238a;backdrop-filter:blur(3px)}
 @media(max-width:500px){#tools a{font-size:13px;padding:6px 10px}header{padding-inline:4.6vw}.home h1{font-size:clamp(46px,8.5svh,70px)}#write form{padding:29px 22px}#write form label{margin-top:14px}}
-</style><body><div id="arrival"><video id="arrivalScore" muted playsinline webkit-playsinline preload="auto" aria-label="幸会 2027，越过山海" src="./flight-2027-atlas.mp4?v=85f485d2f1"></video><button class="watch" hidden onclick="resumePost()">播放投信动画</button><div id="meter"><button id="shuttle" type="button" aria-label="暂停"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"></path><path class="play" d="M3 1 15 8 3 15z"></path></svg></button><div class="strip"><i></i><input type="range" id="scrub" min="0" max="89.88" step=".04" value="0" aria-label="飞行进度"><output for="scrub" aria-live="off"></output></div><span id="timer">0:00</span><button type="button" id="lmInfo" aria-label="地标说明与选段" aria-haspopup="dialog" aria-controls="landmarkNotes" title="地标说明与选段"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M9 9h1v5h1m-1-8v.3"/></svg></button></div>
+#postCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#landmarkNotes{max-height:80dvh;overflow:auto}
+#landmarkNotes .lmEntry{padding:6px 0;margin:0}
+#arrivalScore{display:none!important}#postCanvas{visibility:hidden}#postCanvas.ready{visibility:visible}
+#arrival .watch{top:73%;letter-spacing:.12em;font:21px Ink;background:#ffebbf;color:#472b1c;padding:12px 26px;border:1px solid #fff3d9;box-shadow:0 4px 26px #20122255;white-space:nowrap;cursor:pointer}
+#arrival .watch:not([hidden])~#meter{visibility:hidden}
+body::before,body.rose::before,body.film::before,body[data-mood]::before{background-position:64% 58%!important}
+:root{--night-glass:linear-gradient(180deg,#061a3460,#06182983 51%,#091327aa)}
+#travel{position:absolute;inset:0;pointer-events:none;z-index:1;color:#ffedc4}
+#travel[hidden],#travel [hidden]{display:none!important}
+#travel button{pointer-events:auto;cursor:pointer;display:flex;align-items:center;justify-content:center;color:inherit;margin:0;padding:0}
+#travel #album{position:absolute;bottom:max(9.4vh,63px);right:4.5%;gap:7px;background:#102642bf;padding:9px 14px;border-radius:32px;border:1px solid #f6d99978;box-shadow:0 4px 16px #1120432c;backdrop-filter:blur(10px);font:16px Ink,serif}
+#album span{font:13px Georgia,serif;letter-spacing:.06em}
+#travel p{position:absolute;right:4.5%;bottom:max(9.4vh,63px);margin:0 138px 0 0;padding:10px 12px;background:#12243dd9;color:#fff0cc;border-radius:12px;font:16px Ink,serif}
+#travel .pin{position:absolute;top:0;left:0;min-height:42px;width:42px;height:42px;border:0;background:transparent;will-change:transform}
+.pin:before{content:"+";box-sizing:border-box;display:grid;place-items:center;height:24px;width:24px;background:#0b2541bd;color:#ffedbf;border:1px solid #fff2ca;border-radius:50%;font:20px/20px Georgia;box-shadow:0 0 0 4px #ffdb9030,0 1px 8px #16162770;transition:.25s}
+.pin.seen:before{content:"✦";background:#9c3c23;font-size:14px}
+.pin:hover:before,.pin:focus-visible:before{transform:scale(1.2);background:#962e17}
+@media(hover:hover){.pin:hover:after,.pin:focus-visible:after{position:absolute;bottom:100%;content:attr(data-name);white-space:nowrap;background:#0c2443e6;color:#ffe9b7;border-radius:12px;padding:6px 12px;font:16px Ink}}
+#stampBook{position:fixed;box-sizing:border-box;margin:auto;inset:0;width:min(434px,92vw);height:fit-content;min-height:0;max-width:94vw;max-height:89dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:#fff4d9;color:#492b1c;box-shadow:0 25px 110px #070d1b80;border-radius:20px;border:1px solid #e8c685;padding:14px 22px 22px;text-align:center;font:18px/1.55 Ink,serif;letter-spacing:0}
+#stampBook::backdrop{background:#09172999;backdrop-filter:blur(6px)}
+#stampBook .bookhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cdae77;margin:0 0 14px;color:#965230;letter-spacing:.11em;font-size:14px}
+#stampBook button,#stampBook a{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font:17px Ink,serif;border:0;text-shadow:none;color:#623821;background:none;text-decoration:none;padding:5px 10px;margin:0;min-height:40px}
+#stampBook .shut{font:26px Georgia;padding:0;width:40px}
+#stampBook .postmark{display:block;width:100%;height:auto;max-height:35dvh;object-fit:contain;margin:auto}
+#stampBook h2,#stampBook .bookcount{font:normal 32px LongCang,Ink;margin:11px 0 6px;color:#78351e;letter-spacing:.06em}
+#stampBook small{font:14px Ink;letter-spacing:.05em;color:#875437}
+#stampBook .inspect{font:15px/1.6 system-ui,sans-serif;color:#61442e;margin:7px auto}
+#stampBook .greetingLine{font:22px/1.35 LongCang,Ink;padding:8px 0;border-block:1px solid #e5c798;color:#99381c}
+#stampBook nav{display:flex;flex-wrap:wrap;justify-content:space-between;margin:5px auto}
+#stampBook .keep{display:flex;background:#813921;color:#fff5da;border-radius:28px;width:100%;margin:8px 0 0;min-height:42px}
+#stampBook .shelf>div{display:grid;grid-template-columns:42px repeat(3,1fr);gap:5px;align-items:center;margin:8px 0}
+#stampBook .shelf strong{font-weight:400;font-size:15px}
+#stampBook .shelf button{flex-direction:column;font-size:13px;padding:6px 1px 3px;gap:4px;align-self:stretch;border-radius:6px;border:1px dashed #bf9d69}
+#stampBook .shelf canvas{max-width:100%;width:66px;height:auto;opacity:.6;filter:sepia(1)}
+#stampBook .shelf .taken canvas,#stampBook .shelf button:hover canvas{opacity:1;filter:none}
+#stampBook .shelf .taken{background:#f5dfb2;border:1px solid #d79b5b}
+#stampBook .shelf span{line-height:1.2}
+@media(max-width:500px){#stampBook{padding:10px 14px 16px}#travel #album{font-size:14px;gap:4px;padding:7px 10px}#travel p{font-size:13px;margin-right:112px}#stampBook .shelf>div{grid-template-columns:34px repeat(3,1fr)}}
+#stampBook #saveAlbum{border:1px solid #b48957;border-radius:18px;font:14px Ink;min-height:32px;padding:4px 10px;margin-left:10px;vertical-align:middle}
+@media(max-width:420px){#stampBook .bookcount{font-size:25px}#stampBook small{font-size:12px}}
+
+#travel[data-stop="0"] p{bottom:auto;top:16%;left:4.5%;right:auto;margin:0;font-size:14px}
+@media(max-aspect-ratio: 1/1){#travel[data-stop="0"] p{top:27%;font-size:12px}
+#travel[data-stop="0"] #album,#travel[data-stop="6"] #album{bottom:22%}
+}
+@media(max-height:450px){#travel[data-stop="0"] p{display:none}}
+</style><body><div id="arrival"><canvas id="postCanvas" aria-label="越过山海 · 绘梦"></canvas><audio id="arrivalScore" hidden muted playsinline webkit-playsinline preload="auto" aria-label="幸会 2027，越过山海" src="./scenery-2027/flight-0f62145e8.m4a"></audio><button class="watch" hidden onclick="beginDream()">开启旅程　♫</button><div id="meter"><button id="shuttle" type="button" aria-label="暂停"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"></path><path class="play" d="M3 1 15 8 3 15z"></path></svg></button><div class="strip"><i></i><input type="range" id="scrub" min="0" max="89.88" step=".04" value="0" aria-label="飞行进度"><output for="scrub" aria-live="off"></output></div><span id="timer">0:00</span><button type="button" id="lmInfo" aria-label="地标说明与选段" aria-haspopup="dialog" aria-controls="landmarkNotes" title="地标说明与选段"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M9 9h1v5h1m-1-8v.3"/></svg></button></div>
 </div><div id="glaze"></div><canvas id="sky" aria-hidden="true"></canvas>
 <header><button class="brand" onclick="startPost(true)" aria-label="幸会 2027，重播投信"><svg viewBox="0 0 32 32" aria-hidden="true"><g id="ice"><path d="M16 1v30m-4-26 4 4 4-4m-8 22 4-4 4 4M14 4l2-3 2 3M14 28l2 3 2-3"/></g><use href="#ice" transform="rotate(60 16 16)"/><use href="#ice" transform="rotate(120 16 16)"/><circle cx="16" cy="16" r="5"/></svg>幸会 <i>2027</i></button><nav id="tools"></nav></header>
 <main></main><audio id="music" loop></audio><dialog onclick="this.close()"></dialog><dialog id="letterExport" aria-label="保存新年贺信">
@@ -628,12 +675,7 @@ dialog::backdrop,#reply::backdrop,#landmarkNotes::backdrop{background:#0118238a;
 </dialog><dialog id="landmarkNotes" aria-labelledby="landmarkTitle">
  <button class="lmDismiss" type="button" aria-label="关闭地标说明" autofocus>×</button>
  <h2 id="landmarkTitle">沿途的风景</h2>
- <div class="lmEntry"><button type="button" data-time="13" aria-label="播放悉尼段"><span>悉尼歌剧院</span><small>0:13　▶</small></button>
- <p><a target="_blank" rel="noopener noreferrer" href="https://sketchfab.com/3d-models/sydney-opera-house-sydney-australia-73267b70f8fd46a8a175bd51f1c77b1c">Sydney Opera House, Sydney, Australia</a><br>Brian Trepanier（CMBC）</p></div>
- <div class="lmEntry"><button type="button" data-time="31" aria-label="播放北京段"><span>故宫殿宇</span><small>0:31　▶</small></button>
- <p><a target="_blank" rel="noopener noreferrer" href="https://sketchfab.com/3d-models/forbidden-city-model-5d300689fcae47ed980b38f680f59e02">Forbidden city model - 故宫模型</a><br>Naffis Tang</p></div>
- <p class="lmCredit">两件模型均采用 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可。为配合飞行路线，调整了建筑比例、位置与材质，并修整了悉尼海岸的网格。</p>
-</dialog>
+<div class="lmEntry"><button type="button" data-time="0"><span>云海启程</span><small>0:00　▶</small></button></div><div class="lmEntry"><button type="button" data-time="5"><span>纽约</span><small>0:05　▶</small></button></div><div class="lmEntry"><button type="button" data-time="13"><span>悉尼</span><small>0:13　▶</small></button></div><div class="lmEntry"><button type="button" data-time="23"><span>日本</span><small>0:23　▶</small></button></div><div class="lmEntry"><button type="button" data-time="31"><span>北京</span><small>0:31　▶</small></button></div><div class="lmEntry"><button type="button" data-time="44"><span>迪拜</span><small>0:44　▶</small></button></div><div class="lmEntry"><button type="button" data-time="51"><span>巴黎</span><small>0:51　▶</small></button></div><div class="lmEntry"><button type="button" data-time="64"><span>伦敦</span><small>1:04　▶</small></button></div><div class="lmEntry"><button type="button" data-time="73"><span>新年钟声</span><small>1:13　▶</small></button></div><div class="lmEntry"><button type="button" data-time="77"><span>雪村</span><small>1:17　▶</small></button></div></dialog>
 
 <div hidden id="toast" role="status"></div><script>
 const $=s=>document.querySelector(s), main=$('main'),tools=$('#tools'),music=$('#music'),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -641,7 +683,7 @@ const d={to:(new URLSearchParams(location.search).get('to')||'我的朋友').rep
 let tmp,fire=false,timer,clicks=0
 function toast(t){$('#toast').textContent=t;$('#toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('#toast').hidden=true,3200)}
 
-const assets={title:"./postoffice/asset7.webp",nib:"./postoffice/asset8.webp",mobile:"./postoffice/asset6.webp"}
+const assets={title:"./postoffice/asset7.webp",nib:"./postoffice/asset8.webp",mobile:"./scenery-2027/village-b49014a07.webp"}
 // Quiet clockwork accompaniment. The harmony changes with the reading stage.
 let ac,master,interval,nextBeat,beat=0,enabled=false,muted=false,ring,room,playingVoice=false;
 const harmony=[[38,45,54,57,61,64,69],[35,42,50,54,57,62,66],[31,38,47,50,57,59,66],[33,40,49,52,54,59,64],[42,49,52,57,61,64,69],[35,42,50,54,57,61,66],[28,35,50,55,59,62,66],[33,40,50,52,57,61,64]]
@@ -1168,6 +1210,8 @@ function finish(){
  if(fire)return
  show('<div class="eyebrow">幸 会</div><i class="year">2027</i><h2>'+esc(d.to)+'，新年快乐！</h2><p class="wish">'+esc(d.wish)+'</p><p class="foot">轻触夜空，绽放烟花</p>'+replyButton()+'<button class="cta" onclick="poster()">保存烟花海报</button><button class="ghost" onclick="cover()">重读</button>','end')
  fire=true;startShow()
+ const end=document.querySelector('.end');if(end&&window.viewTravelBook){
+ const stamps=document.createElement('button');stamps.className='ghost';stamps.textContent='山海邮册';stamps.onclick=window.viewTravelBook;end.appendChild(stamps)}
 }
 
 function zoom(src){$('dialog').innerHTML='<img alt="长按保存或轻触关闭">';$('dialog img').src=src;$('dialog').showModal()}
@@ -1407,17 +1451,17 @@ function measure(){
  const el=main.querySelector('.parcel')
  if(!el||!active)return
  el.style.removeProperty('transform')
- const box=el.getBoundingClientRect(),v=track.getBoundingClientRect()
+ const box=el.getBoundingClientRect(),v=film.getBoundingClientRect()
  const fill=Math.max(v.width/1280,v.height/720)
- rest={el,x:v.left+v.width/2+18.99*fill-box.left-box.width/2,y:v.top+v.height/2+91.811*fill-box.top-box.height/2,size:132*fill/Math.max(1,box.width),px:fill}
+ rest={el,x:v.left+v.width/2+18.99*fill-box.left-box.width/2,y:v.top+v.height/2+91.811*fill-box.top-box.height/2,size:64*fill/Math.max(1,box.width),px:fill}
 }
 function settle(){
  if(!active||!rest)return
  const t=track.currentTime
- const P=smooth(87.36,89.27,t),A=smooth(87.36,88.15,t),E=smooth(87.43,88.91,t)
+ const P=smooth(87.36,89.27,t),A=smooth(87.02,87.41,t),E=smooth(87.43,88.91,t)
  const k=1-P,sway=Math.sin(Math.PI*P),{el,x,y,size,px}=rest
  const scale=size*(1-E)+E+.026*sway*E
- el.style.transform='translate3d('+(x*k)+'px,'+(y*k-27*px*sway)+'px,0) perspective(970px) rotateZ('+(k*4.55+1.03*Math.sin(2*Math.PI*P))+'deg) rotateX('+(69.66*(1-smooth(87.37,88.85,t)))+'deg) scale('+scale+')'
+ el.style.transform='translate3d('+(x*k)+'px,'+(y*k-27*px*sway)+'px,0) perspective(970px) rotateZ('+(k*4.55+1.03*Math.sin(2*Math.PI*P))+'deg) rotateX('+(10*(1-smooth(87.37,88.85,t)))+'deg) scale('+scale+')'
  el.style.opacity=A
  el.style.setProperty('--catch',smooth(88.61,88.97,t)*(1-smooth(88.97,89.41,t)))
  for(const item of main.querySelectorAll('.home > :not(.parcel)')){
@@ -1426,24 +1470,939 @@ function settle(){
   item.style.transform='translate3d(0,'+(1-a)*16+'px,0)'
   item.style.opacity=a
  }
- layer.style.opacity=1-smooth(87.40,88.58,t)
+ layer.style.opacity=1-smooth(87.18,88.62,t)
 }
-const focusKeys=[635,636,638,639,640,641,642,643,644,645,645,646,646,646,646,645,645,644,643,642,641,640,639,637,636,635,635,635,636,637,639,641,644,647,651,654,658,662,665,669,672,674,677,678,679,679,679,678,677,676,675,675,674,673,670,668,664,660,657,654,653,653,655,658,662,668,674,681,688,696,703,712,721,731,741,753,764,774,783,791,796,799,800,801,800,800,801,802,803,804,806,807,809,811,812,813,814,813,812,808,803,797,790,782,773,765,757,749,742,736,731,727,724,723,723,725,727,730,733,736,739,742,744,747,749,751,752,753,752,749,744,737,727,715,700,684,663,642,619,596,575,559,545,534,526,519,515,514,516,522,530,541,555,572,590,610,632,655,677,701,723,745,765,784,800,815,826,835,841,843,842,838,830,819,806,790,772,753,732,710,687,664,641,619,598,579,562,546,534,525,518,514,514,518,524,533,545,560,577,595,617,638,661,684,707,729,751,770,789,805,818,829,836,841,842,840,835,826,816,803,787,768,749,727,704,681,657,635,613,593,573,557,543,531,522,517,514,515,519,526,536,549,564,582,601,622,644,667,690,713,735,756,775,793,808,820,830,838,841,843,840,834,825,813,798,781,761,741,718,696,673,651,629,608,588,570,553,540,529,521,517,515,517,521,529,538,549,562,577,594,610,626,639,650,659,666,671,674,676,676,675,674,673,671,670,669,669,671,673,677,680,684,688,692,696,700,704,708,713,718,722,727,730,733,734,734,733,731,728,724,718,713,707,702,696,691,685,680,676,671,667,661,655,650,644,638,632,626,621,615,610,604,599,594,589,585,581,577,574,571,568,566,564,563,562,560,559,559,559,559,559,560,562,563,565,568,571,575,579,584,590,595,602,610,618,627,636,646,656,667,677,688,700,711,722,733,743,753,763,771,779,786,793,799,802,805,807,808,807,805,801,797,792,785,778,769,760,751,741,729,718,707,695,684,672,660,649,637,626,615,605,595,585,576,568,560,552,545,539,534,528,523,518,515,511,508,504,501,497,494,491,488,485,483,480,477,474,472,469,466,464,461,459,456,454,451,448,446,444,442,439,437,435,433,430,428,427,424,423,422,421,419,418,418,417,416,416,416,416,417,418,419,420,422,423,425,428,431,435,438,441,445,450,454,458,462,467,472,477,482,486,491,496,501,505,509,513,518,522,526,530,534,539,543,548,553,558,565,571,578,585,591,598,605,611,616,621,624,625,626,625,623,621,619,617,616,616,617,620,623,626,630,634,638,642,646,651,656,662,669,676,683,689,694,698,700,700,699,696,693,687,682,677,671,665,660,655,651,647,643,640,636,633,630,627,625,622,620,617,615,613,611,609,606,604,602,600,598,595,593,591,588,586,584,582,579,577,575,573,570,568,565,563,560,558,556,554,552,550,548,547,545,543,542,540,539,538,537,536,534,534,533,533,533,532,533,533,533,534,535,537,539,541,543,546,549,553,556,560,565,570,575,581,587,592,598,604,610,616,621,628,634,640,645,651,657,662,669,676,683,689,697,704,711,718,724,731,738,744,750,755,760,765,770,774,778,781,784,787,789,791,793,794,795,796,796,796,796,795,793,792,790,788,786,782,779,775,770,766,761,754,748,742,735,728,720,711,702,692,682,671,659,646,633,620,607,595,584,575,568,563,560,558,559,560,562,563,564,564,563,560,557,554,550,546,542,539,535,531,528,525,522,521,520,519,520,522,525,528,533,537,542,547,552,556,560,563,567,569,571,572,574,575,577,578,579,581,582,584,585,586,587,588,589,589,590,590,591,591,591,591,591,590,590,590,589,589,589,588,587,586,586,586,585,584,584,584,583,583,582,582,582,582,582,582,582,583,583,584,584,584,585,586,587,588,589,590,591,592,593,594,595,596,597,598,599,600,601,602,603,603,603,604,604,605,605,605,605,604,604,604,603,602,601,601,600,599,598,597,596,595,594,593,592,591,590,589,588,587,586,585,584,584,583,582,581,581,581,581,580,580,580,580,581,581,581,581,581,582,582,582,583,583,584,584,585,586,587,587,588,589,590,591,592,594,595,596,598,599,601,602,604,605,607,608,610,612,613,615,616,617,618,620,621,621,622,623,624,625,625,626,627,627,627,628,629,629,629,630,631,632,633,633,634,635,636,637,638,640,641,643,645,646,648,650,652,654,657,658,660,663,665,667,670,672,674,676,678,680,681,683,684,685,685,686,687,687,687,687,687,686,685,684,683,682,681,680,678,677,676,675,675,674,673,673,672,672,671,670,669,668,667,666,665,663,662,660,659,657,656,654,652,651,649,647,646,644,642,640,639,637,635,634,632,630,629,628,626,625,624,623,622,620,619,617,614,611,607,604,600,597,594,592,590,590,590,590,592,594,597,600,603,607,611,614,618,622,626,629,633,637,640,643,646,649,651,653,655,657,658,660,660,661,661,661,660,659,657,655,652,649,644,637,630,621,610,599,586,572,557,542,527,512,497,484,471,459,449,441,434,429,425,423,422,422,424,427,431,436,441,447,454,462,471,480,490,500,511,523,534,546,558,570,582,593,605,616,626,636,645,654,662,670,677,684,690,695,701,705,710,714,718,722,726,730,734,737,741,745,749,752,755,758,760,762,764,765,766,766,765,764,762,760,758,755,752,748,743,738,732,726,719,711,704,695,687,678,669,660,651,642,633,625,617,609,601,594,588,581,576,571,567,563,560,557,555,554,552,551,551,551,552,554,556,559,562,566,570,573,576,578,580,581,582,581,580,578,576,573,570,566,562,559,555,551,547,543,540,536,532,530,528,528,529,534,541,550,562,577,593,611,629,647,665,681,694,705,713,719,723,725,726,725,724,721,717,711,705,697,689,679,669,658,647,635,622,609,596,583,570,557,544,532,520,509,498,489,480,473,466,461,456,453,452,452,453,455,458,462,468,475,483,492,502,513,524,536,549,562,575,589,602,615,628,641,653,664,675,685,694,702,709,714,719,723,725,726,725,724,721,717,712,705,698,689,680,669,658,646,634,621,608,595,582,569,556,543,531,519,508,498,489,481,474,467,462,458,455,454,453,454,456,459,464,469,476,484,493,502,513,525,537,549,562,575,589,602,615,628,641,653,664,675,685,694,702,709,715,719,723,725,726,725,723,721,717,713,708,701,694,686,676,664,651,637,620,603,585,567,550,533,519,507,499,494,495,500,510,525,544,568,595,624,655,686,717,745,770,790,804,812,814,809,800,787,771,754,736,719,705,693,685,682,683,689,699,712,728,744,760,775,787,797,805,810,813,814,814,812,809,803,797,789,780,770,760,749,738,727,716,704,692,679,665,651,636,620,604,587,570,553,537,520,504,488,473,458,445,433,424,417,413,412,414,418,426,437,450,466,483,501,521,541,561,580,600,618,635,652,668,683,698,714,731,749,769,790,811,833,854,873,890,902,909,908,900,884,863,838,810,782,754,728,704,684,666,652,641,632,625,620,615,611,608,604,600,596,592,588,584,580,576,572,569,567,567,570,575,585,597,614,633,655,679,703,726,747,765,778,787,792,794,793,789,784,776,767,757,745,732,719,705,690,676,661,647,633,620,607,596,585,576,568,561,556,552,549,548,549,551,555,560,567,575,585,596,608,622,636,651,666,682,698,714,730,745,760,775,788,801,813,823,833,841,848,854,858,861,863,864,864,863,861,858,855,851,846,841,835,828,821,813,805,796,787,777,767,756,745,734,723,713,702,692,681,671,661,651,641,632,623,614,606,599,593,588,584,580,577,575,573,571,570,570,570,569,568,566,563,561,559,557,556,557,558,560,562,565,567,570,573,575,577,579,580,580,580,579,578,576,574,572,571,569,568,568,568,569,570,572,573,574,575,576,576,576,576,577,577,578,579,579,579,578,577,574,571,567,563,558,554,549,544,539,534,529,525,520,516,512,508,504,500,496,492,489,485,481,478,474,471,468,465,462,459,456,454,451,449,447,445,444,442,441,439,438,437,436,435,435,434,434,434,433,433,433,434,434,435,435,436,437,439,440,442,443,445,446,448,449,451,452,454,457,460,464,471,479,489,501,514,527,541,555,568,581,594,607,620,633,646,659,671,683,694,704,715,724,733,740,747,754,759,764,768,771,774,775,776,776,775,773,770,767,762,757,750,742,732,722,712,702,692,683,675,669,664,662,661,662,664,668,672,676,680,684,688,692,696,700,703,707,709,711,711,710,707,701,693,684,672,659,644,629,613,597,583,569,559,551,546,544,545,547,550,555,560,567,575,584,593,603,613,623,634,645,655,665,675,684,692,700,706,712,717,721,724,725,726,725,723,720,715,710,703,694,684,673,661,647,632,617,601,585,570,555,541,528,518,509,503,499,497,497,499,503,508,514,521,529,539,549,560,571,582,593,605,616,627,638,648,658,667,675,681,687,692,696,699,701,703,705,706,707,708,708,707,706,704,701,698,693,687,679,671,662,652,641,631,620,609,599,592,587,584,584,585,587,588,590,593,595,598,601,603,606,609,612,615,618,620,623,625,627,629,631,632,634,635,636,637,638,638,639,639,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640,640],focusY=[332,333,333,334,335,337,339,341,343,345,348,350,353,356,359,362,365,368,370,373,375,378,380,381,383,384,384,385,385,384,384,383,381,380,379,377,376,375,374,373,373,373,374,376,377,379,380,380,379,377,373,367,361,355,349,343,338,334,330,328,326,324,321,318,315,310,306,301,296,291,286,282,279,276,273,272,271,271,272,274,277,280,284,289,295,301,308,317,326,335,345,355,366,375,384,393,400,405,410,412,413,412,410,407,402,397,392,386,381,376,372,369,366,364,363,362,362,363,363,364,364,365,367,369,371,375,380,386,393,401,410,419,428,438,446,454,461,466,469,470,468,465,460,454,446,438,430,422,415,409,405,402,401,401,402,405,408,412,416,422,428,434,441,449,456,463,470,476,482,487,491,495,498,499,499,497,493,487,480,471,462,453,444,435,427,420,413,408,404,401,400,401,402,405,409,414,419,424,430,436,442,449,457,464,471,478,484,490,494,496,498,498,497,495,491,485,478,470,460,450,441,431,423,416,411,407,404,402,402,402,403,406,410,414,420,426,432,439,445,452,459,466,473,480,486,491,496,498,499,499,497,493,488,482,474,466,457,448,439,430,422,415,409,405,403,402,403,404,406,408,412,416,421,426,433,440,447,454,462,469,476,482,488,493,497,500,501,501,500,496,491,484,475,465,455,444,434,424,414,405,397,390,384,378,373,369,366,363,361,359,357,356,354,353,351,350,348,347,345,344,343,342,341,341,342,343,344,346,348,350,353,355,357,359,361,363,365,367,368,370,371,373,374,376,377,379,380,382,383,384,385,385,386,387,387,387,388,388,388,388,388,388,388,389,389,390,390,390,390,390,390,390,389,388,387,386,384,382,380,378,375,372,369,366,362,359,356,354,352,350,348,347,347,346,347,347,348,349,350,352,353,355,357,360,362,364,367,370,373,376,379,383,386,390,394,398,403,408,414,419,425,430,435,440,445,450,455,460,464,467,471,474,477,479,482,484,485,487,488,489,489,489,489,489,488,487,486,484,482,479,477,474,470,467,463,458,454,449,444,438,432,426,420,414,407,401,395,389,384,378,373,367,362,357,352,348,343,339,336,333,331,328,326,325,323,323,323,323,324,326,328,331,334,337,341,345,350,355,361,367,372,378,383,388,393,397,401,406,409,413,416,418,420,422,423,424,424,425,424,424,423,422,421,419,418,415,413,410,406,402,398,393,388,383,379,375,372,370,368,368,368,369,370,372,374,376,377,379,380,381,382,383,383,384,385,386,387,388,389,390,391,393,395,397,399,401,404,406,409,412,415,418,421,423,425,427,429,431,432,434,435,436,437,438,439,440,441,442,444,445,447,448,448,449,450,451,452,453,454,454,455,455,455,454,454,454,454,453,453,452,451,450,449,448,447,446,446,445,445,445,445,445,445,445,445,445,445,445,444,444,443,443,442,441,440,439,437,436,434,432,430,428,426,423,421,419,416,414,412,409,407,405,403,401,399,396,394,391,388,386,383,380,377,373,369,365,361,357,353,349,346,344,341,339,338,337,337,338,339,340,342,343,344,346,347,349,351,353,356,358,360,362,364,365,366,367,368,369,369,369,370,370,370,370,370,369,369,368,368,367,366,365,364,363,363,362,361,360,359,359,358,358,358,358,359,359,360,361,362,363,363,362,361,360,357,354,351,347,344,340,337,334,331,328,326,323,321,320,318,318,318,320,323,326,330,335,341,347,353,359,364,369,373,377,380,382,383,383,383,383,383,382,381,381,381,381,381,381,381,381,381,382,382,383,383,383,384,385,385,386,387,387,388,389,390,392,393,395,396,398,400,402,404,406,408,410,412,414,416,418,420,421,423,424,426,427,428,430,431,432,433,434,435,436,437,438,439,440,440,441,442,443,443,444,444,444,444,443,442,440,439,437,436,434,432,430,428,425,423,420,417,415,412,409,407,404,401,398,396,393,390,387,384,381,378,375,372,369,366,363,360,358,356,354,352,351,349,349,348,348,348,348,349,350,351,352,353,354,355,357,358,359,360,361,363,364,365,367,368,370,372,375,377,379,382,385,388,391,395,398,401,405,408,411,414,417,420,424,427,429,432,435,437,439,442,444,447,450,452,455,457,460,462,464,467,469,472,474,475,476,476,476,476,476,476,475,475,475,475,474,474,474,474,474,474,474,474,475,475,476,476,477,477,478,478,478,478,478,478,477,476,476,475,474,473,472,472,471,470,469,468,467,466,465,463,462,459,457,454,451,447,444,440,436,432,429,425,422,419,416,413,411,409,407,406,404,402,400,398,395,393,391,389,388,386,385,384,382,381,381,380,380,380,380,380,380,380,381,381,381,382,382,383,383,384,384,385,385,385,385,385,385,384,383,381,380,378,376,375,374,372,372,371,371,370,370,370,370,370,370,370,370,371,371,372,372,373,374,374,375,376,377,378,379,380,382,384,386,388,391,394,397,401,404,407,411,414,418,421,425,429,432,436,440,444,449,453,457,461,465,468,471,473,475,476,476,477,476,475,474,473,471,469,467,465,464,462,461,460,459,459,459,459,459,459,460,460,460,461,461,461,461,461,461,461,462,462,463,464,465,466,467,468,469,471,471,472,472,472,472,471,471,470,468,467,465,463,461,459,457,454,452,449,446,442,437,432,427,421,415,409,402,396,389,383,377,372,368,364,361,358,356,355,354,353,353,353,353,354,354,355,355,356,357,358,360,361,363,364,366,368,369,371,372,373,373,373,372,371,369,368,366,364,363,361,359,358,356,355,354,353,352,351,350,349,348,347,347,346,346,347,348,350,352,355,359,363,368,373,379,385,391,398,404,409,414,419,423,426,429,432,435,438,441,444,448,452,456,460,465,469,474,478,482,486,489,491,493,494,494,494,493,492,490,488,485,482,479,476,473,470,467,463,459,455,451,447,442,437,433,428,424,420,416,412,409,406,403,401,399,398,397,396,396,396,396,396,396,396,395,395,395,395,395,395,396,397,399,401,404,407,410,414,418,421,425,429,433,437,441,445,448,452,456,460,464,468,472,476,480,483,487,489,492,493,494,494,494,493,491,490,487,484,481,478,474,470,466,462,459,455,451,448,445,441,437,434,430,427,423,419,416,412,409,406,404,401,400,398,397,397,397,397,397,398,400,402,405,408,412,416,420,425,430,435,440,445,449,452,455,456,457,457,457,456,454,453,451,450,449,448,446,445,443,441,437,433,428,422,414,406,396,387,377,367,358,349,341,334,327,321,315,309,303,298,293,288,283,280,278,278,279,282,287,293,300,309,317,327,336,345,354,362,369,376,382,387,391,395,398,400,402,403,404,403,402,400,396,392,386,379,372,363,355,346,338,331,324,319,314,312,310,310,312,314,317,320,324,328,332,335,338,341,342,343,342,342,340,338,334,330,326,321,315,310,304,299,294,290,286,285,284,286,288,293,299,306,314,322,331,339,347,354,359,364,367,369,372,373,375,376,377,378,379,380,381,383,384,385,387,388,391,393,396,400,405,411,418,426,435,444,455,466,477,489,500,510,519,527,533,538,541,543,543,542,540,538,535,531,526,521,516,511,506,502,499,496,493,492,490,489,488,487,486,486,486,485,485,484,483,482,481,480,478,477,475,474,473,472,472,472,472,472,473,473,474,475,476,477,478,479,480,481,481,482,482,482,481,481,480,478,477,474,472,468,464,460,455,450,444,437,431,424,417,409,402,395,388,382,375,370,365,361,358,355,355,355,356,359,363,368,374,382,389,397,405,414,421,429,436,443,449,455,460,465,470,473,476,478,479,480,479,479,477,476,474,472,470,468,465,463,461,458,455,453,450,447,444,441,438,435,432,429,426,424,422,420,419,418,417,417,417,417,417,418,418,419,420,422,424,427,432,437,445,453,463,474,485,497,509,521,532,542,552,560,567,572,576,579,581,582,583,583,582,581,580,578,577,575,574,573,571,570,569,568,567,566,565,564,563,562,560,559,557,555,553,551,549,546,544,541,539,537,534,532,530,529,527,525,524,523,521,520,519,517,516,515,514,513,512,511,508,505,501,495,487,478,468,456,445,433,423,414,407,402,399,397,396,396,397,398,400,402,405,408,411,413,415,417,418,418,418,418,417,415,413,410,407,404,401,397,393,388,384,379,374,370,365,361,357,354,351,348,347,346,345,345,345,345,345,345,344,344,343,343,342,341,340,338,337,336,335,335,334,334,334,335,336,337,339,341,343,345,347,349,350,351,351,351,351,350,350,349,349,349,350,350,352,354,356,359,362,366,369,373,376,380,384,387,390,394,397,400,403,406,408,411,414,416,418,420,422,424,425,426,427,427,427,427,426,426,425,425,425,425,425,425,426,427,427,429,430,432,433,434,435,435,435,435,434,433,431,429,427,425,423,420,417,414,411,408,405,402,399,396,393,391,389,387,386,385,385,385,385,386,386,385,383,379,374,366,356,345,331,316,300,284,268,253,239,226,216,207,199,192,185,178,171,165,159,153,148,143,140,137,135,135,135,136,138,140,144,147,151,155,159,164,168,172,176,179,183,186,189,192,194,195,197,197,197,197,197,197,198,198,199,199,200,200,201,201,201,201,201,200,199,198,197,196,194,193,191,190,188,186,185,183,181,180,179,178,177,176,175,175,175,176,177,178,180,181,182,181,179,176,173,173,178,189,207,231,260,293,326,357,384,405,420,429,432,431,427,422,416,411,405,400,395,391,386,382,378,375,371,368,366,364,362,361,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360]
+window.createFlight=function(sources){
+'use strict';
+const $=s=>document.querySelector(s),cv=$('#postCanvas'),g=cv.getContext('2d',{alpha:false}),pi=Math.PI,{sin,cos,max,min,abs,pow}=Math
+let W,H,U,T=0,playing=true,stamp=0,ready=false,images=[],seed=1821
+function rand(){return (seed=seed*16807%2147483647)/2147483647}
+const limit=x=>min(1,max(0,x)),sm=x=>limit(x)**2*(3-2*limit(x)),ease=(a,b,x)=>sm((x-a)/(b-a)),mix=(a,b,p)=>a+(b-a)*p
+function resize(){
+ W=innerWidth;H=innerHeight;U=Math.min(H/800,W/940)
+ const d=min(2,devicePixelRatio,2200/max(W,H))
+ cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)
+ if(ready){old=-1;render(T)}
+}
+addEventListener('resize',resize);resize()
+function shape(d,c,line,w=1.2){
+ const p=new Path2D(d)
+ if(c){g.fillStyle=c;g.fill(p)}
+ if(line){g.lineWidth=w;g.strokeStyle=line;g.stroke(p)}
+}
+function dot(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,2*pi);g.fill()}
+function glow(x,y,r,c){
+ let grad=g.createRadialGradient(x,y,0,x,y,r);grad.addColorStop(0,c);grad.addColorStop(1,c.slice(0,7)+'00')
+ g.fillStyle=grad;g.fillRect(x-r,y-r,2*r,2*r)
+}
+const ink='#263549',cream='#fff4d9',red='#d13c2d'
+function wing(q,far){
+ g.save()
+ g.translate(far?4:-4,far?-5:0)
+ if(far){g.translate(3,-4);g.rotate(.24);g.scale(.88,1.02)}
+ const a=far?1.06:1,elbow=-13-q*24,hand=elbow-20*q,tip=hand-22*q+11*cos(phase)*(1-abs(q))
+ 
+ const grad=g.createLinearGradient(-72,tip,-12,0)
+ grad.addColorStop(0,far?'#293a50':'#213453');grad.addColorStop(.45,far?'#51667c':'#527994');grad.addColorStop(1,far?'#9fabb0':'#cee1de')
+ for(let i=0;i<8;i++){
+  let f=i/7,x=-88*a+53*f,y=mix(tip,elbow+15,f)+13*sin(f*pi),b=-34+29*f,h=mix(hand,0,.44+.56*f)
+  shape('M'+b+' '+h+' Q'+(x+11)+' '+y+' '+x+' '+y+' Q'+(x+7)+' '+(y+9)+' '+(b-3)+' '+(h+13)+'Z',grad,ink,.85)
+ }
+ shape('M6 -4 Q-16 '+(elbow-12)+' -42 '+(hand-5)+' L'+(-88*a)+' '+tip+' Q-58 '+hand+' -45 '+(hand+9)+' Q-18 '+(elbow+22)+' -9 9 Q7 9 6 -4',grad,ink,1)
+ shape('M5 -5 Q-22 '+(elbow-13)+' -42 '+(hand-5)+' L'+(-88*a)+' '+tip,null,'#ffe3ac',1.6)
+ for(let i=0;i<5;i++)shape('M'+(-11-6*i)+' '+(mix(elbow,hand,i/5)+3)+' q-6 6 -12 3',null,'#badcd7',1)
+ g.restore()
+}
+let phase=0
+function bird(x,y,t,scale,pitch){
+ phase=2*pi*(1.83*t+.094*sin(2.6*t)+.055*sin(3.9*t))
+ const flap=sin(phase),glide=ease(.36,.93,sin(t*1.51+.65*sin(.86*t))),q=mix(flap*.92,.34+.05*sin(3*t),glide)
+ g.save();g.translate(x,y+2.3*scale*q);g.scale(scale,scale);g.rotate(pitch+.03*q);g.lineJoin='round'
+ wing(q*.89+.095*cos(phase)*(1-glide),true)
+ g.save();g.translate(-19,4);g.rotate(.08*sin(4*t))
+ shape('M7 -8 Q-30 -3 -77 -12 L-31 3 Q-51 6 -74 18 Q-36 14 3 7Z',ink,ink)
+ shape('M-15 -2 L-54 -7 L-18 3M-21 6 L-54 12 L-15 8','#6593a3')
+ g.restore()
+ shape('M-47 3 Q-25 -11 2 -11 Q14 -29 27 -19 Q34 -15 32 -7 Q22 14 3 16 Q-12 16 -47 3',cream,ink,1.7)
+ shape('M-46 3 Q-25 -11 2 -11 Q13 -29 27 -19 L33 -12 Q24 -15 13 -8 L3 -3 Q-21 -5 -46 3',ink)
+ shape('M-33 7 Q0 17 17 7 Q1 23 -33 7','#dab494')
+ shape('M30 -13 L46 -9 L30 -6Z','#dd8a32',ink)
+ dot(24,-13,3.8,ink);dot(25,-14,1.3,'white')
+ shape('M14 -6 Q19 -2 24 -6 Q17 -8 14 -6','#ea9365')
+ g.save();g.translate(41,-9);g.rotate(.14+.14*sin(4.4*t)-pitch*.65);g.globalAlpha=1-ease(86.95,87.43,t)
+ shape('M0 0 L-6 14 L4 14Z',null,'#6d4131',1.3)
+ shape('M-18 13 H16 V35 H-18Z','#ffebbc','#6e4736')
+ shape('M-18 35 L-2 22 L16 35 M-18 13 L-1 26 L16 13',null,'#aa7953')
+ dot(-1,25,3.7,'#af2820');dot(-2,24,1,'#ffbf6b');g.restore()
+ for(let i=0;i<2;i++){
+  let v=6*sin(6*t+i)+i*9
+  shape('M6 -9 Q-14 '+(-21+v)+' -36 -10 T-85 '+v+' L-76 '+(v+5)+' L-83 '+(v+10)+' Q-64 '+(v+12)+' -36 -3 Q-18 '+(-16+v)+' 6 1Z',i?'#ad2720':red,'#8a322b',.8)
+ }
+ shape('M5 -15 Q3 0 17 10 L10 15 Q-5 3 -2 -10Z',red,'#812d21')
+ shape('M1 -10 Q0 -1 11 10',null,'#ffad65',1.6)
+ wing(q,false)
+ g.restore()
+}
+const dust=Array.from({length:480},()=>[rand(),rand(),rand(),rand(),rand()])
+const bursts=[[17.7,.29,.26,160,'#ffb851'],[18.4,.53,.17,94,'#ff8175'],[19.1,.12,.38,95,'#8adfff'],[19.85,.37,.3,171,'#ffdd86'],[20.25,.86,.24,85,'#ff9784'],[21.1,.52,.21,110,'#8de7ff'],[21.55,.18,.22,133,'#ff9b79'],[22.48,.36,.29,188,'#ffd17e'],[23.28,.82,.21,97,'#ffbd77']]
+function stars(t){
+ g.save();g.globalCompositeOperation='lighter';g.lineCap='round'
+ for(const [start,cx,cy,r,color] of bursts){
+  if(start>21.35)continue;let s=t-start-55.8,x=cx*W,y=cy*H/1.05,R=r*U
+  if(s<-.63||s>2.3)continue
+  if(s<0){
+   const h=y+H*.6*(-s/.63)**1.6
+   glow(x,h,15,'#ffc867bb');dot(x,h,2,cream)
+   for(let i=0;i<23;i++){g.globalAlpha=1-i/23;dot(x+sin(i*7)*i*.2,h+i*U*4,1.5*U,'#ffc65f')}
+   g.globalAlpha=1;continue
+  }
+  g.globalAlpha=Math.exp(-s*3)
+  glow(x,y,R*1.6,color+'99');glow(x,y,R*.53,'#fff8d6bb')
+  for(let i=0;i<152;i++){
+   let [a,b,c,d,e]=dust[i],theta=i*2.4+cx,life=1.08+c*1.2
+   if(s>life)continue
+   const v=R*(.36+.66*b**.48),dx=cos(theta)*v,dy=sin(theta)*v
+   g.strokeStyle=color;g.lineWidth=max(.64,U*(1.15+1.1*a));g.beginPath()
+   for(let j=0;j<6;j++){
+    let age=max(0,s-(5-j)*.029*(1+s)),f=1-Math.exp(-age*2.4)
+    const X=x+f*dx+age*age*U*5,Y=y+f*dy+age*age*U*36
+    g.globalAlpha=(1-ease(77.24,78.3,t))*(1-ease(.25,life,age))*(.68+.3*sin(30*age+90*d))
+    g.lineTo(X,Y)
+    if(j===5){g.stroke();dot(X,Y,U*(1+1.35*e),cream)}
+   }
+  }
+  g.globalAlpha=1
+ }
+ g.restore()
+}
+function cloud(x,y,w,opacity,flip=false){
+ if(opacity<=0)return
+ g.save();g.translate(x,y);g.scale(flip?-1:1,1);g.globalAlpha=opacity
+ const a=images.cloud,h=w*a.height/a.width
+ g.drawImage(a,-w/2,-h/2,w,h);g.restore()
+}
+function lamp(t,at,scale){
+ let p=(t-at)/2.4
+ if(abs(p)>.68)return
+ g.save();g.translate(W*(.5-p*1.23),H*(.54+.15*p));g.scale(U*scale,U*scale)
+ shape('M-13 450 L-5 61 H5 L13 450M-24 59H24L10 71H-10ZM-42 -29H42L27 -16H-27Z','#141f31','#715339',2)
+ shape('M-32 -22H32L21 58H-21Z','#ffdd8a','#192735',5)
+ shape('M-40 -29Q-8 -44 0 -66Q9 -46 40 -29Z','#243041','#10172b',3)
+ dot(0,-62,6,'#1d283c');shape('M-13 -19L-9 56M13 -19L9 56M4 75L7 395',null,'#654738',3)
+ glow(0,16,155,'#ffad4288');glow(0,16,61,'#fffcdadd');g.restore()
+}
+
+// One continuous flight. The audio element owns the clock, including seeks.
+const scenes=[
+ ['ny',0,.702,'纽约','NEW YORK',.85],['sydney',13,.676,'悉尼','SYDNEY',.71],
+ ['fuji',23,.683,'日本','JAPAN',.72],['beijing',31,.663,'北京','BEIJING',0],
+ ['dubai',44,.639,'迪拜','DUBAI',.87],['paris',51,.644,'巴黎','PARIS',.82],
+ ['london',64,.737,'伦敦','LONDON',.83],['village',77.75,.644,'雪村','THE SNOW VILLAGE',0]]
+function picture(name,x,y,w,h,flip=false,angle=0,opacity=1){
+ let im=images[name];g.save();g.translate(x,y);g.rotate(angle);if(flip)g.scale(-1,1)
+ w=w||h*im.width/im.height;h=h||w*im.height/im.width
+ g.globalAlpha*=opacity;g.drawImage(im,-w/2,-h/2,w,h);g.restore()
+}
+
+// Each entry is a separate scene node. Distances run from the far bank toward the viewer.
+const landmarks=[
+ [['帝国大厦','楼身一层层向上收拢，最后只剩一根针尖。','愿你稳稳地走，也敢向高处看。'],['克莱斯勒大厦','顺着银色塔冠看，弧线里藏着一圈圈三角窗。','愿平凡的日子也有闪光的棱角。'],['自由女神像','看铜绿的衣褶，还有高举在晨光里的那支火炬。','愿你始终有选择方向的自由。']],
+ [['悉尼塔','纤细的塔身托着一圈金色，像海港上空的一枚指环。','愿你看见比昨天更远的风景。'],['维多利亚女王大厦','青铜色圆顶下，拱窗沿着长街一扇扇排开。','愿你在熟悉的小路上遇见惊喜。'],['悉尼歌剧院','迎着海风，白色屋顶像一组正要出航的帆。','愿风恰好吹向你要去的地方。']],
+ [['东京塔','红白交替的钢架，在蓝天里画出细密的三角形。','愿你在陌生的城市也认得归途。'],['姬路城','白墙与层叠的深色屋脊，像一只收起翅膀的白鹭。','愿你忙碌之余，也有一方清静。'],['忠灵塔','数一数朱红色的塔檐，远处是富士山的雪顶。','愿花开的消息，年年如期而至。']],
+ [['祈年殿','三层蓝瓦圆檐由下而上逐渐收小，映着澄澈的天。','愿你所祈，终有所应。'],['天安门','留意城楼下的拱门，红墙上方是两重金色屋檐。','愿心里的门，向新的相遇敞开。'],['故宫太和殿','从汉白玉台阶一路望上去，飞檐在阳光里舒展开。','愿每一步都踏实，也都值得。']],
+ [['帆船酒店','外侧的白色弧线拉满海风，像一面立在岸边的帆。','愿你一路乘风，也有港湾可停。'],['迪拜相框','透过中间的留空，看看今天的天空是什么颜色。','愿你收好每个值得定格的瞬间。'],['哈利法塔','循着错落的楼身向上看，夕阳落在一线塔尖上。','愿你把远大的心愿，做成每天的小事。']],
+ [['圣心大教堂','一簇白色圆顶从屋顶上浮起，暮色里尤其明亮。','愿你心里，有一盏安静的灯。'],['凯旋门','穿过石拱望出去，天空也有了弧形的边。','愿你为自己的每一次坚持喝彩。'],['埃菲尔铁塔','四座弧形塔脚向上合拢，细密铁架间漏出晚霞。','愿你在寻常的黄昏里遇见浪漫。']],
+ [['圣保罗大教堂','从长长的柱列向上望，圆顶上还有一座小小的灯亭。','愿你有一处可以安心歇脚的地方。'],['伦敦塔桥','两座桥塔之间，上层步道和下层桥面遥遥相对。','愿想念的人，总能走到彼此身边。'],['大本钟','钟面亮起来了。留心听，零点的钟声就要越过泰晤士河。','愿你把好消息带进新的一年。']],
+ [['雪村小教堂','屋顶盖着厚雪，尖塔在林间露出了一角。','愿每个冬夜都有好梦。'],['林间木屋','一扇扇暖黄的窗子，是雪地里最小的太阳。','愿你回家时，灯亮着，饭还热。'],['山海邮局','跟着小鸟找到门前的灯，信就在这里等你拆开。','愿山海再远，心意也能抵达。']]
+]
+const region=['美国','澳大利亚','日本','中国','阿联酋','法国','英国','雪村']
+const atlas={
+ "beijing": [
+  [
+   10,
+   322,
+   490,
+   515
+  ],
+  [
+   503,
+   404,
+   498,
+   432
+  ],
+  [
+   1005,
+   377,
+   521,
+   459
+  ]
+ ],
+ "dubai": [
+  [
+   21,
+   8,
+   471,
+   1001
+  ],
+  [
+   506,
+   165,
+   527,
+   844
+  ],
+  [
+   1056,
+   7,
+   466,
+   1002
+  ]
+ ],
+ "fuji": [
+  [
+   7,
+   10,
+   379,
+   999
+  ],
+  [
+   403,
+   281,
+   683,
+   727
+  ],
+  [
+   1093,
+   9,
+   430,
+   1000
+  ]
+ ],
+ "london": [
+  [
+   6,
+   36,
+   538,
+   971
+  ],
+  [
+   548,
+   357,
+   733,
+   650
+  ],
+  [
+   1304,
+   5,
+   214,
+   1004
+  ]
+ ],
+ "ny": [
+  [
+   71,
+   3,
+   388,
+   1012
+  ],
+  [
+   593,
+   5,
+   332,
+   1010
+  ],
+  [
+   1048,
+   11,
+   425,
+   1004
+  ]
+ ],
+ "paris": [
+  [
+   5,
+   103,
+   504,
+   864
+  ],
+  [
+   513,
+   326,
+   560,
+   642
+  ],
+  [
+   1081,
+   31,
+   452,
+   937
+  ]
+ ],
+ "sydney": [
+  [
+   84,
+   12,
+   233,
+   994
+  ],
+  [
+   365,
+   124,
+   549,
+   883
+  ],
+  [
+   921,
+   603,
+   599,
+   403
+  ]
+ ],
+ "village": [
+  [
+   3,
+   9,
+   496,
+   956
+  ],
+  [
+   498,
+   332,
+   518,
+   633
+  ],
+  [
+   1024,
+   257,
+   511,
+   708
+  ]
+ ]
+}
+const rects=[]
+const point={x:0,y:0,dx:0,dy:0}
+const route=[7,16,25,35,46,54,68,81]
+const names=['纽约','悉尼','日本','北京','迪拜','巴黎','伦敦','雪村']
+function stampName(id){return landmarks[Math.floor(id/3)][id%3][0]}
+function sprite(c,i,j,x,y,w,h){
+ c.save();c.translate(x,y);c.scale(w,h)
+ if(i===5&&j===2){
+  c.beginPath();c.moveTo(.385,0);c.lineTo(.65,0);c.lineTo(.77,.58);c.lineTo(1,.90);c.lineTo(1,1);c.lineTo(0,1);c.lineTo(0,.83);c.lineTo(.27,.59);c.closePath();c.clip()
+ }
+ if(i===5&&j===0){
+  c.beginPath();c.moveTo(0,0);c.lineTo(.89,0);c.lineTo(.933,.51);c.lineTo(1,.66);c.lineTo(1,1);c.lineTo(0,1);c.closePath();c.clip()
+ }
+ c.drawImage(images['sheet'+scenes[i][0]],...atlas[scenes[i][0]][j],0,0,1,1);c.restore()
+}
+const lit=new Set()
+try{for(let v of JSON.parse(localStorage.getItem('paintedStamps27')||'[]'))if(Number.isInteger(v)&&v>=0&&v<24)lit.add(v)}catch{}
+const dock=document.createElement('div')
+dock.id='travel'
+dock.innerHTML='<button id="album" title="翻开沿途的建筑邮册"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18M11 8h6m-6 4h4"/></svg>邮册 <span></span></button><p>轻点建筑，收集一枚邮票</p>'
+layer.appendChild(dock)
+let modal=document.createElement('dialog')
+modal.id='stampBook';modal.setAttribute('aria-label','山海邮册');document.body.appendChild(modal)
+const album=dock.querySelector('button'),intro=dock.querySelector('p')
+const update=()=>{album.querySelector('span').textContent=lit.size+'/24'}
+update()
+let restart=false,focusID=-1,hover=-1,liveID=-1
+const pins=Array.from({length:3},(_,j)=>{
+ let el=document.createElement('button')
+ el.className='pin';dock.appendChild(el);el.hidden=true
+ el.onclick=()=>showStamp(+el.dataset.id)
+ el.onpointerenter=()=>{hover=+el.dataset.id}
+ el.onpointerleave=()=>{hover=-1}
+ return el
+})
+function hud(t){
+ let hidden=!watch.hidden||!active||!ready||t>=86.45
+ dock.hidden=hidden;if(hidden)return
+ const i=scenes.findLastIndex(s=>s[1]<=t)
+ liveID=i;dock.dataset.stop=String(i)
+ intro.hidden=lit.size>0||t<4.7||t>7.95
+ for(let j=0;j<3;j++){
+  const id=3*i+j,r=rects[id],el=pins[j]
+  el.hidden=!r||t<(i?scenes[i][1]+1:4.8)||t>(scenes[i+1]?.[1]||87)-1||r.x<16||r.x>W-16
+  if(el.hidden)continue
+  const name=stampName(id)
+  if(el.dataset.id!=id){el.dataset.id=id;el.dataset.name=name;el.setAttribute('aria-label','查看'+name)}el.classList.toggle('seen',lit.has(id))
+  el.style.transform='translate3d('+(r.x-21)+'px,'+(Math.max(82,r.y-r.h-14)-21)+'px,0)'
+ }
+}
+function inside(e){
+ if(dock.hidden||modal.open)return -1
+ for(const el of [...pins].reverse()){
+  const id=+el.dataset.id,r=rects[id]
+  if(!el.hidden&&r&&Math.abs(e.clientX-r.x)<r.w*.5+5&&e.clientY>=r.y-r.h&&e.clientY<=r.y+4)return id
+ }
+ return -1
+}
+const sparks=[]
+layer.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||e.target.closest('button,input,#meter'))return
+ point.dx=2*e.clientX/W-1;point.dy=2*e.clientY/H-1
+ hover=inside(e);layer.style.cursor=hover>=0?'pointer':'default'
+})
+layer.addEventListener('pointerleave',()=>{point.dx=point.dy=0;hover=-1;layer.style.cursor=''})
+layer.addEventListener('click',e=>{
+ if(dock.hidden||e.target.closest('button,#meter,input'))return
+ const id=inside(e)
+ if(id>=0){showStamp(id);return}
+ sparks.push([e.clientX,e.clientY,T]);if(sparks.length>6)sparks.shift()
+})
+function starTouch(t){
+ for(let n=sparks.length-1;n>=0;n--){
+  let [x,y,at]=sparks[n],s=t-at
+  if(s<0||s>1.7){sparks.splice(n,1);continue}
+  g.save();g.globalCompositeOperation='lighter';g.globalAlpha=(1-s/1.7)**2
+  for(let [a,b,c] of dust.slice(0,54)){
+   let r=(1-Math.exp(-s*3))*(40+90*a)*max(U,.58),u=x+cos(2*pi*b)*r,v=y+sin(2*pi*b)*r+52*s*s
+   glow(u,v,7,'#ffb94a99');dot(u,v,1+1.5*c,cream)
+  }g.restore()
+ }
+}
+function openBook(){
+ if(modal.open)return
+ restart=active&&!track.paused
+ if(active)track.pause()
+ modal.showModal()
+}
+modal.addEventListener('close',()=>{hover=-1;if(restart&&active)resumePost();restart=false})
+modal.addEventListener('click',e=>{
+ if(e.target===modal){let b=modal.getBoundingClientRect();if(e.clientX<b.x||e.clientX>b.right||e.clientY<b.y||e.clientY>b.bottom)modal.close()}
+})
+function paper(body){
+ modal.innerHTML='<div class="bookhead"><span>山 海 邮 册　·　2027</span><button aria-label="合上邮册" class="shut">×</button></div>'+body
+ modal.querySelector('.shut').onclick=()=>modal.close()
+ modal.scrollTop=0
+ modal.querySelector('.shut').focus({preventScroll:true})
+}
+function overview(){
+ openBook();paper('<div class="bookcount">沿途拾光 <small>已收集 '+lit.size+' / 24</small></div><div class="shelf"></div><button class="keep">合上邮册</button>')
+ const save=document.createElement('button')
+ save.id='saveAlbum';save.textContent='保存整册';save.onclick=saveAlbum
+ if(lit.size)modal.querySelector('.bookcount').append(save)
+ let holder=modal.querySelector('.shelf')
+ for(let i=0;i<8;i++){
+  let row=document.createElement('div')
+  row.innerHTML='<strong>'+names[i]+'</strong>'
+  for(let j=0;j<3;j++){
+   let id=i*3+j,b=document.createElement('button'),got=lit.has(id)
+   b.className=got?'taken':''
+   b.setAttribute('aria-label',stampName(id)+(got?'，已收集':'，前往收集'))
+   b.innerHTML='<canvas width="144" height="118"></canvas><span>'+stampName(id)+'</span>'
+   const [, ,w,h]=atlas[scenes[i][0]][j],scale=min(130/w,104/h)
+   sprite(b.querySelector('canvas').getContext('2d'),i,j,72-w*scale/2,111-h*scale,w*scale,h*scale)
+   b.onclick=()=>{if(got||!active||liveID===i)showStamp(id);else{restart=true;go(route[i]);modal.close()}}
+   row.appendChild(b)
+  }holder.appendChild(row)
+ }
+ modal.querySelector('.keep').onclick=()=>modal.close()
+}
+album.onclick=overview
+window.viewTravelBook=overview
+function showStamp(id){
+ const i=Math.floor(id/3),j=id%3
+ const [name,detail,line]=landmarks[i][j]
+ openBook();focusID=id;lit.add(id);update()
+ try{localStorage.setItem('paintedStamps27',JSON.stringify([...lit]))}catch{}
+ paper('<canvas class="postmark" width="960" height="700"></canvas><h2>'+name+'</h2><div class="inspect">'+detail+'</div><div class="greetingLine">'+line+'</div><nav><button class="allStamps">查看邮册</button><a class="saveStamp" download="'+name+'·2027.png">保存明信片</a></nav><button class="keep">'+(active?(restart?'继续飞行':'返回画面'):'合上邮册')+'</button>')
+ const c=modal.querySelector('canvas'),ctx=c.getContext('2d'),base=images['plate'+scenes[i][0]]
+ ctx.fillStyle='#ffefd0';ctx.fillRect(0,0,960,700)
+ ctx.save();ctx.beginPath();ctx.rect(21,21,918,560);ctx.clip()
+ ctx.drawImage(base,0,0,960,615)
+ const [, ,w,h]=atlas[scenes[i][0]][j],s=min(592/w,438/h)
+ sprite(ctx,i,j,593-w*s/2,496-h*s,w*s,h*s)
+ let sh=ctx.createLinearGradient(0,0,535,0);sh.addColorStop(0,'#051a3480');sh.addColorStop(1,'#07172d00')
+ ctx.fillStyle=sh;ctx.fillRect(0,0,960,600)
+ ctx.fillStyle='#fff5d6';ctx.font='50px Ink,serif';ctx.fillText(name,54,432,395)
+ ctx.font='26px Georgia';ctx.fillText('2027   /   '+scenes[i][4],56,487)
+ ctx.restore()
+ ctx.fillStyle='#6c4128';ctx.font='36px LongCang,serif';ctx.fillText(line,43,649,780)
+ ctx.translate(846,573);ctx.rotate(-.21);ctx.strokeStyle=ctx.fillStyle='#a73720';ctx.lineWidth=4
+ for(const r of [70,62]){ctx.beginPath();ctx.arc(0,0,r,0,pi*2);ctx.stroke()}
+ ctx.fillStyle='#ffe5b9';ctx.beginPath();ctx.arc(0,0,57,0,pi*2);ctx.fill();ctx.fillStyle='#973222';ctx.textAlign='center';ctx.font='26px Ink';ctx.fillText(region[i],0,-5,101);ctx.font='17px Georgia';ctx.fillText('01 · 01 · 27',0,24)
+ modal.querySelector('.saveStamp').href=c.toDataURL()
+ modal.querySelector('.allStamps').onclick=overview
+ modal.querySelector('.keep').onclick=()=>modal.close()
+}
+
+// Ground planes are in screen space. Only Sydney has a tide line.
+const ground=[
+ [.69,.757,.847], [.731,.746,.793], [.643,.725,.847],
+ [.735,.767,.844], [.745,.782,.816], [.817,.849,.889],
+ [.79,.82,.864], [.769,.802,.852]
+]
+function shade(x,y,rx,ry,col){
+ g.save();g.translate(x,y);g.scale(rx,ry)
+ const pen=g.createRadialGradient(0,0,0,0,0,1)
+ pen.addColorStop(0,col);pen.addColorStop(1,col.slice(0,7)+'00')
+ g.fillStyle=pen;g.fillRect(-1,-1,2,2);g.restore()
+}
+function cast(i,j,x,y,w,h){
+ if(i===1||i===7)return
+ const u=min(H/720,W/690)
+ const warm=i===4||i===3
+ g.save()
+ if(warm||i===0||i===2){
+  g.globalAlpha=i===4?.31:.22
+  g.translate(x,y);g.transform(1,0,i===3?.34:-.42,-.13,0,0)
+  g.fillStyle=i===4?'#763f36':'#39314b'
+  g.beginPath();g.moveTo(-w*.49,0);g.lineTo(-w*.15,-h*.85);g.lineTo(w*.13,-h*.91);g.lineTo(w*.49,0);g.fill()
+ }
+ g.restore()
+ shade(x,y,w*.77+15*u,14*u+w*.032,i===4?'#69371fa6':'#160e28a0')
+}
+function planted(i,j,x,y,w,h){
+ const u=min(H/725,W/720),id=i*3+j
+ if(i===0||i===2||i===5){
+  const colors=i===2?['#843e54','#ed92a3','#ffd6cf','#ffb6cc']:i===5?['#1d263a','#283641','#41494b','#624e44']:['#393b36','#67662f','#8f8636','#df9636']
+  g.save()
+  for(let side of [-1,1]){
+   let size=min(w*.26,H*(j===2?.09:.054),W*.079)
+   for(let k=0;k<10;k++){
+    const [a,b,c,d]=dust[id*7+k+(side<0?55:79)]
+    let dx=x+side*(.47*w+(a-.43)*size*1.76),ht=size*(.19+.72*d)
+    g.fillStyle=colors[0];g.fillRect(dx,y-ht,1.4*u,ht)
+    for(let n=0;n<19;n++){
+     const [e,f,k2]=dust[14*k+n]
+     g.globalAlpha=.69+.31*e
+     dot(dx+(e-.5)*ht*.94,y-ht+f*ht*.85,(.09+k2*.16)*ht,colors[f>.65?0:f>.4?1:f>.22?2:3])
+    }
+   }
+  }
+  g.restore()
+ }
+ if(i===3){
+  const r=H*.0097
+  g.fillStyle='#c2a587';g.fillRect(x-w*.508,y-r*.53,w*1.016,r*.9)
+  g.fillStyle='#f9dec3';g.fillRect(x-w*.514,y,w*1.028,r*.38)
+  g.fillStyle='#7954358c';g.fillRect(x-w*.515,y+r*.38,w*1.03,r*.29)
+ }
+ if(i===4){
+  for(let n=0;n<3;n++)picture('palm',x+(.54+n*.08)*w,y-h*(.043+.02*sin(n*2)),0,h*(.11+.048*sin(n*2)),!!(n%2),n*.06)
+ }
+ if(i===5||i===6){
+  g.save();g.globalCompositeOperation='lighter'
+  for(let k=0;k<5;k++){
+   let d=(k-2)*w*.242
+   shade(x+d,y,21*u,9*u,'#ffac574d')
+   glow(x+d,y-7*u,9*u,'#ffb14891')
+  }
+  g.restore()
+ }
+}
+function localLife(i,t,q){
+ if(i===0||i===6){
+  const ny=i===0,u=min(H/720,W/880)
+  const road=H*(ny?.933:.937)
+  if(ny){
+   g.save()
+   let floor=g.createLinearGradient(0,road-H*.06,0,H)
+   floor.addColorStop(0,'#b57d58');floor.addColorStop(.2,'#83584b');floor.addColorStop(1,'#282639')
+   g.fillStyle=floor;g.fillRect(0,road-H*.06,W,H)
+   g.fillStyle='#614645';g.fillRect(0,road-H*.072,W,H*.013)
+   g.fillStyle='#e9b076';g.fillRect(0,road-H*.077,W,H*.006)
+   for(let k=0;k<14;k++){
+    let x=((k/14-q*.35+1)%1)*W
+    g.fillStyle='#ffeab061';g.fillRect(x-W*.025,road+11*u,W*.048,u*2)
+   }
+   for(let [a,b,c] of dust){g.fillStyle='#efb27733';g.fillRect(W*a,road-H*.03+b*H*.14,7*c*u,1)}
+   g.restore()
+  }
+  const car=ny?'taxi':'bus',img=images[car],w=min(W*(ny?.27:.308),H*(ny?.42:.45))
+  const p=ny?(t-6.3)/5.6:(t-64.6)/7.5
+  const x=W+w*.57-p*(W+1.17*w),h=w*img.height/img.width
+  if(x<-w||x>W+w)return
+  shade(x,road,.64*w,.056*w,'#100819cd')
+  picture(car,x,road-h*.485+sin(t*14)*u*.62,w,0,false)
+  glow(x-w*.442,road-h*.23,.083*w,'#ffe8a873')
+ }
+ if(i===4){
+  for(let k of [0,1,2]){
+   let h=min(H,W*1.08)*[.35,.42,.56][k]
+   picture('palm',W*([.18,.05,1.435][k]-[.6,.78,.62][k]*q)-point.x*34*U,H*1.018-h*.5,0,h,!!(k%2),.07*sin(t*.9+k))
+  }
+  for(let k=0;k<29;k++){
+   const [a,b,c]=dust[k],x=(1-((a+t*.16)%1))*W
+   shade(x,H*(.793+.22*b),.115*W,(2+c*6)*U,'#ffd79326')
+  }
+ }
+}
+
+// Eight layered city scenes, each with its own ground plane.
+const sizes=[
+ [[.34,.165],[.435,.21],[.635,.32]],
+ [[.44,.14],[.32,.19],[.46,.46]],
+ [[.275,.14],[.255,.24],[.56,.265]],
+ [[.305,.20],[.33,.29],[.47,.416]],
+ [[.395,.235],[.30,.235],[.669,.34]],
+ [[.285,.20],[.28,.24],[.615,.37]],
+ [[.27,.17],[.372,.317],[.65,.28]],
+ [[.29,.19],[.262,.24],[.456,.389]]
+]
+const palette=[
+ ['#665743','#ddac79','#46543f','#9a914e'],['#605554','#e8c398','#305654','#839942'],
+ ['#535562','#dfb097','#79556a','#ffaeb8'],['#763e30','#e9b878','#233e36','#77863b'],
+ ['#9f5b36','#f7ca8e','#53442b','#b39235'],['#453751','#ce926d','#2a2846','#8e664a'],
+ ['#1c2742','#816044','#0b1725','#20455a'],['#122949','#cbe3ff','#112d43','#5095a2']
+]
+function quay(i,x,y,w,depth,id){
+ const [rock,hi,leaf,light]=palette[i]
+ const u=min(H/760,W/775)
+ g.save();g.translate(x,y);g.scale(u,u);w/=u
+ const half=w/2
+ if(i===7){
+  g.fillStyle='#25427c77';g.beginPath();g.ellipse(0,1,half*1.13,12,0,0,2*pi);g.fill()
+  g.restore();return
+ }
+ if(depth<2&&!(i===6&&depth===1)){
+  let field=half+26
+  for(let k=0;k<116;k++){
+   const [a,b,c,d,e]=dust[k+id*6]
+   let dx=(a*2-1)*field
+   if(abs(dx)<half*.84)continue
+   const rise=(9+14*d)*max(0,1-abs(dx)/(field+5))
+   g.globalAlpha=.6+b*.33;dot(dx,-2-rise*c,d*4+1.5,b<.23?light:leaf)
+  }
+  g.restore();return
+ }
+ const left=-half-19,right=half+19
+ g.fillStyle=rock
+ g.beginPath();g.moveTo(left,-4);g.lineTo(right,-4);g.lineTo(right-7,6+depth*4);g.lineTo(left+8,6+depth*4);g.fill()
+ g.fillStyle=hi;g.fillRect(left,-5,right-left,2.5)
+ for(let j=0;j<68;j++){
+  let [a,b,c,d]=dust[j+id*8]
+  g.globalAlpha=.18+c*.32;g.fillRect(left+6+a*(w+22),b*(4+depth*4),3+8*d,1.35)
+ }
+ for(let side of [-1,1]){
+  for(let l=0;l<9;l++){
+   const [a,b,c,d]=dust[id*8+l+(side<0?40:60)]
+   let bx=side*(half+3+(a-.6)*26),ht=(7+c*14)*(1+.19*depth)
+   g.globalAlpha=1;g.fillStyle=rock;g.fillRect(bx,-ht,1.2,ht-3)
+   for(let j=0;j<12;j++){
+    const f=dust[l*13+j+80];g.globalAlpha=.74+.24*f[1]
+    dot(bx+(f[0]-.5)*ht*.9,-ht+f[1]*ht*.53,ht*(.14+f[2]*.116),f[1]<.28?light:leaf)
+   }
+  }
+ }
+ g.restore()
+}
+function view(i,t){
+ const [name,start,cx]=scenes[i],a=images['plate'+name]
+ const p=limit((t-(i?start:3)+.3)/((scenes[i+1]?.[1]||89)-(i?start:3)+.6)),q=p*.58+sm(p)*.42
+ const narrow=ease(1.28,.5,W/H),z=1.09+.046*q
+ const w=max(W,H*a.width/a.height)*z,h=w*a.height/a.width
+ const horizon=[.76,.77,.696,.714,.72,.811,.766,.76][i],anchorY=H*([.74,.739,.69,.709,.706,.765,.74,.739][i])
+ const pan=i===2?.51+.1*q:i===4?.08+.32*q:.27+.39*p
+ const x=min(0,max(W-w,(W-w)*pan-point.x*3)),y=min(0,max(H-h,anchorY-horizon*h))
+ g.drawImage(a,x,y,w,h)
+ if(i===7){
+  g.save();g.globalCompositeOperation='lighter'
+  for(let j=0;j<27;j++){let u=j/26;g.globalAlpha=.115;glow(W*u,H*(.154+.058*sin(u*9+t*.5)),H*.104,'#36ebbebb')}
+  g.restore()
+ }
+ const waterline=y+h*horizon+H*.043
+ for(let j=0;j<3;j++){
+  const id=i*3+j, [, ,sw,sh]=atlas[name][j], [size,cap]=sizes[i][j]
+  const close=ease(81,87,t)*(i===7&&j===2?1:0)
+  const zoom=(.88+[.115,.19,.27][j]*q)*(1+close*.66)
+  let bh=min(size*H,cap*W*sh/sw*(1+narrow*.29))*zoom,bw=bh*sw/sh
+  
+  const anchor=[[.19,.424,.828],[.249,.497,.825],[.178,.399,.816],[.177,.441,.814],[.23,.469,.793],[.197,.453,.828],[.206,.447,.839],[.19,.438,.796]][i]
+  const center=anchor[j]-[.118,.19,.273][j]*(q-.16)
+  let X=(center+(j===0?.02:0))*W-point.x*[5,11,19][j]*U
+  X=mix(X,center*W+(j===2?.024:0)*W,narrow*.48)
+  let Y=H*(ground[i][j]+.011*(p-.5))+[.25,.5,2.3][j]*point.y*U
+  if(i===1)Y=y+h*horizon+H*([-.013,-.001,.035][j]+.01*p)
+  if(i===2)Y+=.015*H*sin(q*2+j)
+  if(i===4)Y-=.025*H*sin(X/W*4+.6)
+  if(j===2&&i!==7&&Y-bh<.127*H){bh=Y-.127*H;bw=bh*sw/sh}
+  if(narrow>0&&i!==7)X=mix(X,W*([.15,.386,.77][j]-[.071,.092,.15][j]*(q-.4)),narrow)
+  if(i===3&&narrow>0)X-=W*narrow*.036
+  if(i===7){Y=H*([.769,.802,.852][j]+.022*q);if(j===2){X=mix(X,W*.537,close);Y+=close*H*.094}}
+  if(i===2&&j===2){X+=.028*W;Y+=H*.013}
+  if(i===6&&j===2)X+=W*.017
+  if(i===5&&j===0)X+=W*.051*(1-narrow)
+  if(i===6&&j===0)X+=W*.025*(1-narrow)
+  if(i===3&&j===0)Y-=H*.032
+  if(i===3&&j===2)X-=W*.016
+  rects[id]={x:X,y:Y,w:bw,h:bh}
+  g.save()
+  cast(i,j,X,Y,bw,bh)
+  if(i===1){
+   g.save()
+   g.translate(X,Y);g.scale(1,-.68)
+   g.globalAlpha=.121
+   sprite(g,i,j,-bw/2,-bh,bw,bh)
+   g.restore()
+  }
+  if(hover===id){
+   glow(X,Y-bh*.46,max(bw,bh)*.77,'#ffda7d96')
+   g.shadowColor='#ffdc8b';g.shadowBlur=14
+  }
+  g.globalAlpha=[.968,.992,1][j]
+  sprite(g,i,j,X-bw/2,Y-bh,bw,bh)
+  g.restore()
+  if(i===1||i===7)quay(i,X,Y,bw,j,id)
+  else planted(i,j,X,Y,bw,bh)
+  if(i===1&&j<2){
+   g.save()
+   const stone=g.createLinearGradient(0,Y-3,0,Y+H*.007)
+   stone.addColorStop(0,palette[i][1]);stone.addColorStop(1,palette[i][0])
+   g.fillStyle=stone;g.fillRect(X-bw*.53,Y-2,bw*1.06,3+H*.006)
+   g.restore()
+  }
+  if(i===7){
+   glow(X,Y-.36*bh,bh*.32,'#ffac456a')
+   if(j===2)for(let k=0;k<23;k++){const v=(k/23+.123*t)%1;glow(X+bw*(.19+.16*v+.018*sin(t+7*v)),Y-bh*(.92+.4*v),bh*(.017+.064*v),'#fff1df16')}
+  }
+  if(j===2){
+   g.save();g.globalCompositeOperation='lighter'
+   if(!i)glow(X-bw*.27,Y-bh*.958,bh*.095,'#ffab35a9')
+   if(i===6){
+    glow(X,Y-bh*.765,bw*.77,'#ffbf4044')
+    if(t>=73.5){g.globalAlpha=Math.exp(-1.8*(t-73.5));glow(X,Y-bh*.765,bh*.32,'#ffc05aab')}
+   }
+   if(i===5||i===4){
+    for(let k=0;k<78;k++){
+     let [a,b,c,d]=dust[k],v=.13+.8*a,u=(b>.5?1:-1)*.53*pow(v,2.6)*(.5+d*.54)
+     if(i===4)u=(b-.5)*v*.43
+     g.globalAlpha=pow(.5+.5*sin(t*3+k*25.3),15)
+     glow(X+u*bw,Y-(1-v)*bh,12*U,'#ffaf47ac');dot(X+u*bw,Y-(1-v)*bh,1.6*U,'#ffedaf')
+    }
+   }
+   g.restore()
+  }
+ }
+ if(i===1){
+  g.save();g.globalCompositeOperation='lighter'
+  for(const [u,v,b,c,d] of dust){
+   const shimmer=.5+.5*sin((2.3+2*d)*t+u*150+v*16)
+   g.globalAlpha=shimmer**3*.46
+   g.fillStyle=b>.39?'#ffce77':'#fff5e5'
+   g.fillRect(u*W+sin(2*t+80*u)*5,waterline+v*(H-waterline)+sin(3*t+80*u)*1.25,1+24*d*v,1+.8*c)
+  }
+  g.restore()
+ }
+ if(i===1){
+  const s=(t-13)/8
+  picture('boat',W*(1.23-1.56*s)-point.x*24*U,H*.895+sin(t*2)*4*U,min(.335*W,.43*H),0,false,.024*sin(t*2.7))
+ }
+ localLife(i,t,q)
+ if(i===2)picture('sakura',.06*W-.33*W*q,.065*H,min(.85*W,.81*H),0,true,.02*sin(1.6*t))
+ if(i===7)for(let j=0;j<4;j++){
+   let depth=[.58,1.23,1.04,.83][j]
+   picture('pine',W*([.16,.04,1.3,1.44][j]-p*.4*depth)-point.x*25*U,H*(1.04-.5*depth),0,H*depth,!!(j%2))
+ }
+}
+
+// A keepsake of the stops that have actually been opened on this device.
+function saveAlbum(){
+ const paper=document.createElement('canvas'),c=paper.getContext('2d')
+ paper.width=1464;paper.height=2136
+ c.fillStyle='#f7edda';c.fillRect(0,0,1464,2136)
+ c.strokeStyle='#b48c53';c.lineWidth=2;c.strokeRect(27,27,1410,2082);c.strokeRect(37,37,1390,2062)
+ c.fillStyle='#784124';c.font='98px LongCang';c.fillText('山海邮册',88,148)
+ c.font='24px Georgia';c.fillText('A   J O U R N E Y   I N   S T A M P S     /     2 0 2 7',90,198)
+ c.textAlign='right';c.font='37px Ink';c.fillText('越过山海　·　沿途拾光',1362,122)
+ c.font='26px Ink';c.fillText('八站旅行　　已收集 '+lit.size+' / 24',1362,178)
+ for(let i=0;i<8;i++){
+  const y=250+i*221,key=scenes[i][0]
+  c.textAlign='left';c.font='51px LongCang';c.fillStyle='#6e412a'
+  c.fillText(names[i],93,y+98,205);c.font='18px Georgia';c.fillText(scenes[i][4],95,y+136,202)
+  for(let j=0;j<3;j++){
+   const x=331+350*j,id=i*3+j,got=lit.has(id)
+   c.save();c.translate(x,y)
+   c.strokeStyle='#b08a58';c.setLineDash([4,6]);c.lineWidth=2.8;c.strokeRect(0,0,328,201)
+   c.fillStyle='#fffae8';c.fillRect(4,4,320,193);c.setLineDash([])
+   c.save();c.beginPath();c.rect(10,10,308,143);c.clip()
+   if(got)c.drawImage(images['plate'+key],10,10,308,161)
+   else c.globalAlpha=.19
+   const [, ,w,h]=atlas[key][j],s=min(235/w,124/h)
+   sprite(c,i,j,164-w*s/2,141-h*s,w*s,h*s);c.restore()
+   c.textAlign='center';c.font='25px Ink';c.fillStyle=got?'#51331f':'#b7a182';c.fillText(stampName(id),164,184,297)
+   if(got){
+    c.translate(280,48);c.rotate(-.28);c.fillStyle='#fff6d6e8'
+    c.beginPath();c.arc(0,0,30,0,2*pi);c.fill()
+    c.strokeStyle=c.fillStyle='#a72e1e';c.stroke()
+    c.font='19px Georgia';c.fillText(String(id+1).padStart(2,'0'),0,6)
+   }
+   c.restore()
+  }
+ }
+ c.textAlign='center';c.fillStyle='#883f2a';c.font='41px LongCang';c.fillText('愿山海再远，心意也能抵达。',732,2063)
+ const a=document.createElement('a');a.download='山海邮册·2027.png';a.href=paper.toDataURL();a.click()
+}
+
+function lantern(t,start,size,y){
+ let k=(t-start)/5
+ if(abs(k)>.71)return
+ g.save();g.translate(W*(.5-k),H*y);g.scale(size*U,size*U);g.rotate(.067*sin(2*t))
+ shape('M0 -520V-58',null,'#782512',3)
+ glow(0,0,160,'#ffb44159')
+ const fill=g.createRadialGradient(0,-8,3,0,0,66);fill.addColorStop(0,'#ffb449');fill.addColorStop(.64,'#ed4220');fill.addColorStop(1,'#971127')
+ g.beginPath();g.ellipse(0,0,66,54,0,0,pi*2);g.fillStyle=fill;g.fill()
+ for(let i=-2;i<=2;i++)shape('M'+i*9+' -51 Q'+i*48+' 0 '+i*9+' 51',null,'#a71c18',2)
+ shape('M-23 -59H23V-48H-23ZM-23 48H23V58H-23Z','#f6b94e','#851e17',2)
+ for(let j=-5;j<=5;j++)shape('M0 58Q'+j+' 90 '+(j*2.25+7*sin(t*2.5))+' 130',null,j%3?'#c1321a':'#ffae31',2.4)
+ dot(0,71,8,'#ffb23a');g.restore()
+}
+function atmosphere(t){
+ if(t<5.6){
+  let a=1-ease(1.7,5.6,t)
+  cloud(W*(.54-t*.13),H*.24,max(W,H)*1.84,a,true)
+  cloud(W*(.63-t*.17),H*.74,max(W,H)*1.85,a)
+ }
+ for(const [i,scene] of scenes.entries()){
+  let k=(t-scene[1])/(i===7?1.66:1.65)
+  if(!i||abs(k)>1)continue
+  let a=1-sm(abs(k)),l=max(W,H*1.4)
+  if(i===7){
+   g.save();g.globalAlpha=a;let light=g.createRadialGradient(W*.37,H*.31,0,W*.37,H*.31,l*.88)
+   light.addColorStop(0,'#fff1cd');light.addColorStop(.4,'#b2c7de');light.addColorStop(1,'#4f709b')
+   g.fillStyle=light;g.fillRect(0,0,W,H);g.restore();continue
+  }
+  const rev=i%2===1
+  if(i===3||i===2){
+   g.save()
+   g.globalAlpha=a
+   let fog=g.createLinearGradient(0,0,0,H)
+   fog.addColorStop(0,'#d2ecff');fog.addColorStop(1,i===3?'#ffdbd4':'#fdfbf3')
+   g.fillStyle=fog;g.fillRect(0,0,W,H)
+   picture('sakura',W*.56-k*1.4*l,H*.05,l*.84,0,true,k*.22)
+   picture('sakura',W*.57-k*1.95*l,H*.82,l*1.04,0,false,pi+k*.14)
+   g.restore();continue
+  }
+  cloud(W*.52-k*l,H*((rev?.35:.65)+.26*k),l*1.96,a*.89,true)
+  cloud(W*.43-k*l*1.44,H*((rev?.82:.2)-.21*k),l*1.77,a*.96)
+  if(i===6){g.fillStyle='rgba(45,57,124,'+a*.66+')';g.fillRect(0,0,W,H)}
+ }
+}
+function flakes(t){
+ const snow=ease(75,79,t),pink=ease(21,23,t)*(1-ease(30,33,t))
+ g.save()
+ for(let i=0;i<(snow?390:pink?140:55);i++){
+  let [a,b,c,d,e]=dust[i],u=(a+t*(.024+c*c*.086))%1
+  const x=(1-u)*W+sin(1.4*t+b*13)*12,y=H*((b+t*(snow?.066: pink?.091:.013)*(.5+1.4*d))%1)
+  const size=(.7+d*d*3.3)*max(U,.6)
+  g.globalAlpha=(i>=55?max(snow,pink):.74)*(.66+.25*sin(3*t+12*a))
+  if(pink&&i>24){
+   g.save();g.translate(x,y);g.rotate(t*2+b*33);g.scale(size*1.18,size*sin(t*2.2+23*d))
+   shape('M0 0Q-5 -2 -1 -3 Q4 -2 0 0',c>.5?'#fff0eb':'#ffb5ca');g.restore()
+  }else dot(x,y,size*(snow?1:.65),snow?'#f9fbff':'#fff2bb')
+ }
+ g.restore()
+}
+function motion(t){
+ const drop=ease(82.15,87.12,t),fly=ease(87.16,89.25,t),enter=ease(0,3.34,t)
+ const s=min(W/592,H/510)*(1+.105*sin(1.57*t)+.16*cos(.73*t))
+ const fill=max(W/1280,H/720)
+ let scale=mix(s, min(1.87*fill,W/345),drop)
+ let x=W*(.35+.094*sin(.707*t-1)+.057*sin(.426*t)-.61*(1-enter))
+ let y=H*(.412+.067*sin(1.13*t)+.07*sin(t*.55+1)+.11*ease(66,69,t))
+ x+=W*ease(1.08,.48,W/H)*(.093-.036*sin(.707*t-1))
+ x=mix(x,W*.5+19*fill-41*scale,drop)+W*.96*fly
+ y=mix(y,H*.5+91.81*fill-15*scale,drop)-H*.55*fly
+ return [x,y,scale]
+}
+function messenger(t){
+ const [x,y,s]=motion(t),[xx,yy]=motion(t+.05)
+ g.save();g.globalCompositeOperation='lighter'
+ for(let j=0;j<72;j++){
+  let [a,b,c,d]=dust[j],p=(a+t*.69)%1,[mx,my]=motion(t-p*.94)
+  let u=mx-58*s-p*W*.32,v=my+s*(6+58*(b-.5)*p+sin(t*4+p*8)*6)
+  g.globalAlpha=(1-p)*(.54+.29*sin(t*6+10*a))*(1-ease(84,87,t))
+  dot(u,v,(.8+c*2)*U,'#ffd288')
+  if(c>.67)glow(u,v,9*U,'#ffb9489c')
+ }
+ g.restore()
+ bird(x,y,t,s,max(-.32,min(.23,(yy-y)/H*13-.025)))
+}
+function caption(t){
+ const i=scenes.findLastIndex(s=>s[1]<=t)
+ let [,begin,,cn,en]=scenes[i]
+ if(t<4.6){begin=0;cn='越过山海';en='2 0 2 7'}else if(!i)begin=5
+ const a=ease(begin,begin+1.18,t)*(1-ease(begin+3.25,begin+4.6,t))
+ if(!a)return
+ g.save()
+ let h=min(H*.113,W/(cn.length+1)*.73,112),left=max(23,W*.053)
+ g.globalAlpha=a
+ const labelY=W/H<.93&&t>4.6?max(135,H*.219):H*.81
+ if(W/H<.93&&t>4.6)h=min(h,W*.133)
+ const v=g.createRadialGradient(0,labelY,2,0,labelY,max(h*5,W*.32))
+ v.addColorStop(0,'#061830ab');v.addColorStop(1,'#06183000')
+ g.fillStyle=v;g.fillRect(0,0,W,H)
+ g.translate(left,labelY+(1-a)*16)
+ g.shadowColor='#17162bbb';g.shadowBlur=8;g.fillStyle='#fff3d5'
+ g.font=h+'px LongCang,serif';g.fillText(cn,0,0)
+ g.fillStyle='#ffdfa7';g.fillRect(4,h*.41,h*.65,1.4)
+ g.font=max(11,h*.196)+'px Georgia,serif';g.fillText(en.split('').join(' '),h*.92,h*.47)
+ g.restore()
+}
+const buffer=document.createElement('canvas')
+let old=-1
+function title(){
+ if(!ready||old===-2)return
+ view(0,7)
+ messenger(6.8);flakes(6.8)
+ g.save()
+ const fade=g.createLinearGradient(0,0,0,H);fade.addColorStop(0,'#091d3a44');fade.addColorStop(.42,'#10233b00');fade.addColorStop(1,'#101631bb')
+ g.fillStyle=fade;g.fillRect(0,0,W,H)
+ g.textAlign='center';g.fillStyle='#fffae1';g.shadowColor='#27253bcc';g.shadowBlur=12
+ let sz=min(.165*H,.184*W)
+ g.font=sz+'px LongCang,serif';g.fillText('越过山海',W*.5,H*.61)
+ g.restore()
+ old=-2
+}
+function render(t){
+ T=t;if(!ready)return
+ const moving=abs(point.dx-point.x)+abs(point.dy-point.y)>.001
+ if(old===t&&!moving)return
+ point.x+=.073*(point.dx-point.x);point.y+=.073*(point.dy-point.y);old=t
+ let i=0
+ while(i<7&&t>scenes[i+1][1]+1)i++
+ const at=scenes[i+1]?.[1]||100,blend=ease(at-.76,at+.76,t)
+ if(blend<=0)view(i,t)
+ else if(blend>=1)view(i+1,t)
+ else{
+  if(buffer.width!==cv.width||buffer.height!==cv.height){buffer.width=cv.width;buffer.height=cv.height}
+  view(i,t);buffer.getContext('2d').drawImage(cv,0,0)
+  view(i+1,t)
+  g.save();g.globalAlpha=1-blend;g.drawImage(buffer,0,0,W,H);g.restore()
+ }
+ atmosphere(t)
+ if(t>=72.8&&t<78.3)stars(t)
+ if(t>32&&t<44){lantern(t,35.5,.86,.19);lantern(t,40.75,1.33,.23)}
+ messenger(t)
+ lamp(t,59.9,1.08);lamp(t,72.05,1.05)
+ flakes(t)
+ let grad=g.createLinearGradient(0,0,0,H)
+ grad.addColorStop(0,'#0d23333d');grad.addColorStop(.19,'#00000000');grad.addColorStop(.75,'#00000000');grad.addColorStop(1,'#07182b77')
+ g.fillStyle=grad;g.fillRect(0,0,W,H)
+ caption(t);starTouch(t)
+ if(t<1){g.globalAlpha=.44*(1-ease(0,1,t));g.fillStyle='#182641';g.fillRect(0,0,W,H);g.globalAlpha=1}
+}
+const init=Promise.all([document.fonts.load('48px LongCang','越过山海'),...Object.entries(sources).map(async([key,src])=>{
+ const im=new Image()
+  im.decoding='async'
+  im.src=src
+  try{await im.decode()}catch{im.src=src+'?retry=1';await im.decode()}
+  images[key]=im
+})]).then(()=>{ready=true;render(T);cv.classList.add("ready")})
+return {init,render,title,hud,get loaded(){return ready}}
+}
+
+const painter=window.createFlight({"palm": "./scenery-2027/palm-2a5c93cd5.webp", "sheetvillage": "./scenery-2027/sheetvillage-b70d9dcf1.webp", "boat": "./scenery-2027/boat-bd97889e9.webp", "plateparis": "./scenery-2027/plateparis-b98c0c1dd.webp", "sheetfuji": "./scenery-2027/sheetfuji-508ddb8b6.webp", "sheetlondon": "./scenery-2027/sheetlondon-a7d7fe0f4.webp", "platelondon": "./scenery-2027/platelondon-0f744aba3.webp", "sheetbeijing": "./scenery-2027/sheetbeijing-b1e649fec.webp", "sheetny": "./scenery-2027/sheetny-77a09a8e0.webp", "platedubai": "./scenery-2027/platedubai-a443ff4d9.webp", "platesydney": "./scenery-2027/platesydney-4c78d0ed0.webp", "platevillage": "./scenery-2027/platevillage-3026c7b67.webp", "sheetparis": "./scenery-2027/sheetparis-1244765ef.webp", "platefuji": "./scenery-2027/platefuji-4b425f166.webp", "sheetsydney": "./scenery-2027/sheetsydney-8a278eabd.webp", "cloud": "./scenery-2027/cloud-5a6e08e6d.webp", "platebeijing": "./scenery-2027/platebeijing-40fa6cd5a.webp", "plateny": "./scenery-2027/plateny-ad84dbf73.webp", "bus": "./scenery-2027/bus-f3fff3a7e.webp", "sakura": "./scenery-2027/sakura-887285746.webp", "taxi": "./scenery-2027/taxi-dd63a721e.webp", "pine": "./scenery-2027/pine-bfde4ea74.webp", "sheetdubai": "./scenery-2027/sheetdubai-b974949f3.webp"})
+watch.disabled=true
+ const startLabel=watch.textContent
+ watch.textContent='正在展开画卷…'
+ painter.init.then(()=>{watch.disabled=false;watch.textContent=startLabel},()=>{watch.disabled=false;watch.textContent='直接拆信';watch.onclick=skipPost})
 function focusFrame(){
  if(!active)return
  const t=track.currentTime
- const frame=t*24
- const k=Math.min(focusKeys.length-2,Math.max(0,Math.floor(frame)))
- let x=focusKeys[k]+(focusKeys[k+1]-focusKeys[k])*(frame-k)
- const y=focusY[k]+(focusY[k+1]-focusY[k])*(frame-k)
- const screen=track.getBoundingClientRect()
- const zoom=Math.max(screen.width/1280,screen.height/720)
- const dx=1280-screen.width/zoom,dy=720-screen.height/zoom
- const align=(shift,span)=>span<.5?50:Math.max(0,Math.min(100,50+100*shift/span))
- const wx=Math.min(1,Math.max(0,dx/715))
- const wy=Math.min(1,Math.max(0,dy/455))
- track.style.objectPosition=align((x-640)*wx,dx)+'% '+align((y-360)*wy,dy)+'%'
- if(t>=87.15){
+ if(!watch.hidden&&t===0)painter.title();else painter.render(t)
+ painter.hud(t)
+ if(t>=87.00){
   if(!rest)measure()
   settle()
  }
@@ -1485,9 +2444,11 @@ window.soundPost=()=>{
  }else toggleMusic()
 }
 window.skipPost=()=>closeFilm(true)
+window.beginDream=()=>{muted=false;track.muted=false;audioUI();resumePost()}
 window.resumePost=async()=>{
  if(!active)return
  const k=visit
+ if(!painter.loaded){try{await painter.init}catch{return}if(!active||k!==visit)return}
  watch.hidden=true
  try{await track.play()}catch{
   if(k!==visit||!active)return
@@ -1511,7 +2472,9 @@ window.startPost=manual=>{
  syncHud()
  tools.innerHTML=openingTools;audioUI()
  if(!manual&&reduced){done();return}
- resumePost()
+ if(!manual&&!Object.hasOwn(reel,chapter)){watch.hidden=false;painter.init.then(()=>{if(active&&track.paused&&!watch.hidden)painter.title()}).catch(()=>{done();toast('插画未能载入，可直接拆信')});return}
+ if(painter.loaded)resumePost()
+ else painter.init.then(()=>{if(active)resumePost()}).catch(()=>{done();toast('插画未能载入，可直接拆信')})
 }
 track.addEventListener('timeupdate',()=>{
  if(!active)return
@@ -1519,14 +2482,14 @@ track.addEventListener('timeupdate',()=>{
  if(track.currentTime>=89.89)closeFilm(true)
 })
 track.addEventListener('ended',()=>closeFilm(true))
-track.addEventListener('error',()=>{if(active){done();toast('视频未能载入，可直接拆信')}})
+track.addEventListener('error',()=>{if(active){done();toast('音轨未能载入，可直接拆信')}})
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){hiddenPause=active&&!track.paused;if(hiddenPause)track.pause()}
  else if(hiddenPause){hiddenPause=false;resumePost()}
 })
-addEventListener('keydown',e=>{if(active&&!notes.open&&e.key==='Escape')skipPost()})
+addEventListener('keydown',e=>{if(active&&!notes.open&&!document.querySelector('#stampBook[open]')&&e.key==='Escape')skipPost()})
 const scrub=$('#scrub'),clockLabel=$('#timer'),control=$('#shuttle'),meter=$('#meter'),place=meter.querySelector('output')
-const scenes=[[0,'启程'],[5,'纽约'],[13,'悉尼'],[23,'富士山'],[31,'北京'],[44,'迪拜'],[51,'巴黎'],[58,'穿越铁塔'],[64,'伦敦'],[69.4,'等待零点'],[73.5,'新年钟声'],[77,'雪村'],[82.6,'投信']]
+const scenes=[[0,'启程'],[5,'纽约'],[13,'悉尼'],[23,'日本'],[31,'北京'],[44,'迪拜'],[51,'巴黎'],[58,'铁塔灯火'],[64,'伦敦'],[69.4,'等待零点'],[73.5,'新年钟声'],[77,'雪村'],[82.6,'投信']]
 let drag=false,wasPlaying=false
 function stamp(v){return Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0')}
 function where(v){
@@ -1544,21 +2507,22 @@ function syncHud(){
 }
 function toggleFlight(){
  if(!active)return
- if(track.paused)resumePost()
+ if(track.paused){if(!watch.hidden)beginDream();else resumePost()}
  else track.pause()
 }
 function go(v){
+ watch.hidden=true
  if(!active)return
  track.currentTime=Math.max(0,Math.min(v,89.88))
  place.textContent=where(track.currentTime)
- if(rest&&track.currentTime<87.15){
+ if(rest&&track.currentTime<87.00){
   rest=null;layer.style.removeProperty('opacity')
   for(const el of main.querySelectorAll('.home>*'))for(const prop of ['opacity','transform','--catch'])el.style.removeProperty(prop)
  }
  syncHud()
 }
 control.addEventListener('click',toggleFlight)
-track.addEventListener('play',()=>control.setAttribute('aria-label','暂停'))
+track.addEventListener('play',()=>{watch.hidden=true;control.setAttribute('aria-label','暂停')})
 track.addEventListener('pause',()=>control.setAttribute('aria-label','继续播放'))
 track.addEventListener('timeupdate',syncHud)
 track.addEventListener('seeked',syncHud)
@@ -1578,7 +2542,7 @@ function endDrag(){
 }
 for(let a of ['pointerup','pointercancel','blur'])addEventListener(a,endDrag)
 addEventListener('keydown',e=>{
- if(!active||notes.open||e.target.closest?.('input,button')||e.ctrlKey||e.altKey||e.metaKey)return
+ if(!active||notes.open||document.querySelector('#stampBook[open]')||e.target.closest?.('input,button')||e.ctrlKey||e.altKey||e.metaKey)return
  if(e.key===' '){e.preventDefault();toggleFlight()}
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(track.currentTime+(e.key==='ArrowLeft'?-5:5))}
 })
