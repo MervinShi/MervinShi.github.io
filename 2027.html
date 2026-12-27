@@ -1042,6 +1042,7 @@ function drawLetterPage(canvas,paper,copy,pages,index){
   top+=row.height
  }
  if(pages.length>1){
+  if(!page.rows.some(row=>row.autograph))signPrint(g,w-printInset-292,h-161,292)
   g.textAlign='center';g.fillStyle='#866334';g.font='italic 30px Georgia, serif'
   g.fillText((index+1)+'  /  '+pages.length,w/2,h-94)
  }
@@ -1937,9 +1938,9 @@ function showStamp(id){
  const [name,detail,line]=landmarks[i][j]
  openBook();focusID=id;lit.add(id);update()
  try{localStorage.setItem('paintedStamps27',JSON.stringify([...lit]))}catch{}
- paper('<canvas class="postmark" width="960" height="700"></canvas><h2>'+name+'</h2><div class="inspect">'+detail+'</div><div class="greetingLine">'+line+'</div><nav><button class="allStamps">查看邮册</button><a class="saveStamp" download="'+name+'·2027.png">保存明信片</a></nav><button class="keep">'+(active?(restart?'继续飞行':'返回画面'):'合上邮册')+'</button>')
+ paper('<canvas class="postmark" width="960" height="784"></canvas><h2>'+name+'</h2><div class="inspect">'+detail+'</div><div class="greetingLine">'+line+'</div><nav><button class="allStamps">查看邮册</button><a class="saveStamp" download="'+name+'·2027.png">保存明信片</a></nav><button class="keep">'+(active?(restart?'继续飞行':'返回画面'):'合上邮册')+'</button>')
  const c=modal.querySelector('canvas'),ctx=c.getContext('2d'),base=images['plate'+scenes[i][0]]
- ctx.fillStyle='#ffefd0';ctx.fillRect(0,0,960,700)
+ ctx.fillStyle='#ffefd0';ctx.fillRect(0,0,960,784)
  ctx.save();ctx.beginPath();ctx.rect(21,21,918,560);ctx.clip()
  ctx.drawImage(base,0,0,960,615)
  const [, ,w,h]=atlas[scenes[i][0]][j],s=min(592/w,438/h)
@@ -1949,7 +1950,8 @@ function showStamp(id){
  ctx.fillStyle='#fff5d6';ctx.font='50px Ink,serif';ctx.fillText(name,54,432,395)
  ctx.font='26px Georgia';ctx.fillText('2027   /   '+scenes[i][4],56,487)
  ctx.restore()
- ctx.fillStyle='#6c4128';ctx.font='36px LongCang,serif';ctx.fillText(line,43,649,780)
+ ctx.fillStyle='#6c4128';ctx.font='36px LongCang,serif';ctx.fillText(line,43,649,700)
+ signPrint(ctx,644,669,266)
  ctx.translate(846,573);ctx.rotate(-.21);ctx.strokeStyle=ctx.fillStyle='#a73720';ctx.lineWidth=4
  for(const r of [70,62]){ctx.beginPath();ctx.arc(0,0,r,0,pi*2);ctx.stroke()}
  ctx.fillStyle='#ffe5b9';ctx.beginPath();ctx.arc(0,0,57,0,pi*2);ctx.fill();ctx.fillStyle='#973222';ctx.textAlign='center';ctx.font='26px Ink';ctx.fillText(region[i],0,-5,101);ctx.font='17px Georgia';ctx.fillText('01 · 01 · 27',0,24)
@@ -2270,7 +2272,8 @@ function saveAlbum(){
    c.restore()
   }
  }
- c.textAlign='center';c.fillStyle='#883f2a';c.font='41px LongCang';c.fillText('愿山海再远，心意也能抵达。',732,2063)
+ c.textAlign='center';c.fillStyle='#883f2a';c.font='41px LongCang';c.fillText('愿山海再远，心意也能抵达。',583,2063)
+ signPrint(c,1084,1997,276)
  const a=document.createElement('a');a.download='山海邮册·2027.png';a.href=paper.toDataURL();a.click()
 }
 
@@ -2697,13 +2700,13 @@ function folkCard(i){
  const [lang,words,name,detail,wish]=folk[i],key=scenes[i][0]
  openBook();found.add(i)
  try{localStorage.folkCards27=JSON.stringify([...found])}catch{}
- paper('<canvas class="postmark" width="1200" height="840"></canvas><h2>'+names[i]+' · '+name+'</h2><div class="inspect">'+detail+'</div><div class="greetingLine"><bdi lang="'+lang+'">'+words+'</bdi> <button class="hear">▶ 再听一次</button></div><nav><button class="allStamps">查看邮册</button><a class="saveStamp" download="'+names[i]+'·'+name+'.png">保存明信片</a></nav><button class="keep">'+(active?(restart?'继续飞行':'返回画面'):'合上邮册')+'</button>')
+ paper('<canvas class="postmark" width="1200" height="930"></canvas><h2>'+names[i]+' · '+name+'</h2><div class="inspect">'+detail+'</div><div class="greetingLine"><bdi lang="'+lang+'">'+words+'</bdi> <button class="hear">▶ 再听一次</button></div><nav><button class="allStamps">查看邮册</button><a class="saveStamp" download="'+names[i]+'·'+name+'.png">保存明信片</a></nav><button class="keep">'+(active?(restart?'继续飞行':'返回画面'):'合上邮册')+'</button>')
  modal.querySelector('.hear').onclick=()=>speakWish(i)
  modal.querySelector('.allStamps').onclick=overview
  modal.querySelector('.keep').onclick=()=>modal.close()
  speakWish(i)
  const cv=modal.querySelector('canvas'),c=cv.getContext('2d'),im=images['folk'+key]
- c.fillStyle='#fff0d3';c.fillRect(0,0,1200,840)
+ c.fillStyle='#fff0d3';c.fillRect(0,0,1200,930)
  c.save();c.beginPath();c.rect(24,24,1152,656);c.clip()
  c.drawImage(images['plate'+key],24,24,1152,656)
  const [, ,sw,sh]=atlas[key][2],r=min(400/sw,445/sh)
@@ -2716,7 +2719,8 @@ function folkCard(i){
  c.fillStyle='#fff3d7';c.font='31px Georgia';c.fillText('2027    /    '+scenes[i][4],66,498,423)
  c.font='64px Ink';c.fillText(name,61,574,420)
  c.font='32px Georgia, sans-serif';c.direction=lang==='ar-AE'?'rtl':'ltr';c.textAlign='left';c.fillText(words,66,634,435);c.restore()
- c.fillStyle='#633620';c.font='45px LongCang,serif';c.fillText(wish,54,779,905)
+ c.fillStyle='#633620';c.font='45px LongCang,serif';c.fillText(wish,54,779,885)
+ signPrint(c,831,805,300)
  c.translate(1060,718);c.rotate(-.2);c.fillStyle='#ffe6bd';c.strokeStyle='#a43825';c.lineWidth=4
  for(const r of [87,77]){c.beginPath();c.arc(0,0,r,0,pi*2);c.fill();c.stroke()}
  c.fillStyle='#983922';c.textAlign='center';c.font='35px Ink';c.fillText(names[i],0,-4,126);c.font='21px Georgia';c.fillText('01 · 01 · 27',0,34)
@@ -3021,6 +3025,13 @@ startPost(false)
 <div class="result" hidden><img alt="新年签"><nav><button class="ghost" id="redraw">再抽一签</button><a class="cta downloadPoster" download>保存签卡</a></nav><p class="caption" aria-live="polite"></p></div>
 </dialog>
 <script>
+function signPrint(ctx,x,y,width,ink='#162e51'){
+ ctx.save()
+ ctx.translate(x,y)
+ ctx.scale(width/signW,width/signW)
+ traceAutograph(ctx,signatureTime,ink)
+ ctx.restore()
+}
 ;(()=>{
  const box=document.querySelector('#fortune'),q=s=>box.querySelector(s)
  const ritual=q('.ritual'),result=q('.result'),picture=q('img'),caption=q('.caption'),save=q('a')
@@ -3070,7 +3081,8 @@ startPost(false)
   rows.forEach((s,j)=>text(s,947+(3-rows.length)*31+j*65,45))
   text('宜　'+good+'　　　忌　'+avoid,1190,46,'Ink','#8a2e1e')
   text('赠 '+d.to,1320,53,'LongCang','#724022',750)
-  text('越 过 山 海　 ·　 Mervin',1532,43,'Ink','#fff1cb')
+  g.shadowBlur=0
+  signPrint(g,354,1434,372,'#ffe6ae')
   return c.toDataURL('image/png')
  }
  async function reveal(fresh){
