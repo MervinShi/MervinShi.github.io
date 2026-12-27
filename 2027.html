@@ -664,7 +664,7 @@ body::before,body.rose::before,body.film::before,body[data-mood]::before{backgro
 #travel[data-stop="0"] #album,#travel[data-stop="6"] #album{bottom:22%}
 }
 @media(max-height:450px){#travel[data-stop="0"] p{display:none}}
-</style><body><div id="arrival"><canvas id="postCanvas" aria-label="越过山海 · 绘梦"></canvas><audio id="arrivalScore" hidden muted playsinline webkit-playsinline preload="auto" aria-label="幸会 2027，越过山海" src="./scenery-2027/flight-0f62145e8.m4a"></audio><button class="watch" hidden onclick="beginDream()">开启旅程　♫</button><div id="meter"><button id="shuttle" type="button" aria-label="暂停"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"></path><path class="play" d="M3 1 15 8 3 15z"></path></svg></button><div class="strip"><i></i><input type="range" id="scrub" min="0" max="89.88" step=".04" value="0" aria-label="飞行进度"><output for="scrub" aria-live="off"></output></div><span id="timer">0:00</span><button type="button" id="lmInfo" aria-label="地标说明与选段" aria-haspopup="dialog" aria-controls="landmarkNotes" title="地标说明与选段"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M9 9h1v5h1m-1-8v.3"/></svg></button></div>
+</style><body><script src="./postoffice/mail.js?v=108a"></script><div id="arrival"><canvas id="postCanvas" aria-label="越过山海 · 绘梦"></canvas><audio id="arrivalScore" hidden muted playsinline webkit-playsinline preload="auto" aria-label="幸会 2027，越过山海" src="./scenery-2027/flight-0f62145e8.m4a"></audio><button class="watch" hidden onclick="beginDream()">开启旅程　♫</button><div id="meter"><button id="shuttle" type="button" aria-label="暂停"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"></path><path class="play" d="M3 1 15 8 3 15z"></path></svg></button><div class="strip"><i></i><input type="range" id="scrub" min="0" max="89.88" step=".04" value="0" aria-label="飞行进度"><output for="scrub" aria-live="off"></output></div><span id="timer">0:00</span><button type="button" id="lmInfo" aria-label="地标说明与选段" aria-haspopup="dialog" aria-controls="landmarkNotes" title="地标说明与选段"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M9 9h1v5h1m-1-8v.3"/></svg></button></div>
 </div><div id="glaze"></div><canvas id="sky" aria-hidden="true"></canvas>
 <header><button class="brand" onclick="startPost(true)" aria-label="幸会 2027，重播投信"><svg viewBox="0 0 32 32" aria-hidden="true"><g id="ice"><path d="M16 1v30m-4-26 4 4 4-4m-8 22 4-4 4 4M14 4l2-3 2 3M14 28l2 3 2-3"/></g><use href="#ice" transform="rotate(60 16 16)"/><use href="#ice" transform="rotate(120 16 16)"/><circle cx="16" cy="16" r="5"/></svg>幸会 <i>2027</i></button><nav id="tools"></nav></header>
 <main></main><audio id="music" loop></audio><dialog onclick="this.close()"></dialog><dialog id="letterExport" aria-label="保存新年贺信">
@@ -2577,4 +2577,130 @@ notes.addEventListener('close',()=>{
 startPost(false)
 
 })();
-</script></body></html>
+</script><style>
+.end .postlinks{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;margin:14px auto 6px;gap:14px}
+.postlinks button,.postlinks a{font-size:16px;color:#ffe3a3;padding:5px;margin:0}
+.end .postlinks .drawLot{border:1px solid #eec17a99;background:#711e1de6;color:#ffe6aa;border-radius:30px;padding:9px 21px}
+.end .wish{text-wrap:balance}.end .source{font-size:13px;opacity:.9}
+#fortune{width:min(96vw,460px);max-width:100%;max-height:96dvh;background:none;color:#fff2d9;overflow:auto;padding:0 8px 8px;text-align:center;border:0}
+#fortune::backdrop{background:#021327c9;backdrop-filter:blur(7px)}
+#fortune .dismiss{position:absolute;top:7px;right:14px;z-index:5;width:42px;height:42px;font:26px Georgia;background:#061b2eb3;border:1px solid #ffe4a55c;border-radius:50%}
+#fortune .result{perspective:1100px}
+#fortune img{display:block;margin:0 auto;width:auto;max-width:100%;max-height:min(73svh,635px);border-radius:6px;box-shadow:0 12px 38px #0005}
+#fortune nav{margin:13px auto 3px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+#fortune nav>*{font-size:16px;min-height:42px;padding:7px 18px}
+#fortune .caption{font:14px/1.6 var(--ink);color:#ffe4ae;margin-top:8px}
+#fortune .ritual{padding:130px 0 42px;min-height:385px}
+#fortune .ritual p{font:28px var(--letter);letter-spacing:.12em;margin-top:36px;color:#ffdea2}
+#fortune .tube{position:relative;margin:auto;width:126px;height:175px;transform-origin:50% 90%;filter:drop-shadow(0 20px 16px #0007)}
+.tube .mouth{position:absolute;inset:-10px 0 auto;height:36px;border-radius:100%;background:#380b0b;border:4px solid #dda655}
+.tube .stick{position:absolute;bottom:30px;width:13px;height:218px;border-radius:4px;background:linear-gradient(#9f2319 0 12%,#e5ac51 12% 14%,transparent 14%),linear-gradient(90deg,#ac602a,#ffdfa2 24%,#dfaa62 85%,#905623);box-shadow:0 0 1px #421308;transform-origin:bottom;transform:rotate(var(--slant)) translateY(var(--depth))}
+.tube .cup{position:absolute;inset:5px 0 0;background:linear-gradient(90deg,#400d11,#922830 21%,#ba4035 34%,#791b1f 65%,#420d13 94%,#7c291c);border-radius:0 0 50% 50%/0 0 10% 10%;border-bottom:6px solid #c18a42;clip-path:polygon(0 0,100% 0,94% 100%,6% 100%)}
+.tube .cup:before,.tube .cup:after{content:'';position:absolute;left:0;width:100%;height:26px;top:-17px;border-radius:50%;border-bottom:6px double #ffda88}
+.tube .cup:after{top:auto;bottom:8px}
+.tube b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:32px/1.1 var(--letter);border:1px solid #f9d18c;padding:10px 5px;color:#ffd997;border-radius:50px;text-shadow:0 1px 4px #330605}
+.tube .chosen{left:56px}
+#fortune [hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){
+ .ritual .tube{animation:rattle 1.2s ease-in-out both}
+ .tube .chosen{animation:escapeStick 1.85s ease-in-out both}
+ .result:not([hidden]) img{animation:turnSlip .6s var(--ease) both;backface-visibility:hidden}
+}
+@keyframes rattle{0%,100%{transform:none}13%,43%,73%{transform:rotate(-13deg) translateY(-8px)}28%,58%,88%{transform:rotate(13deg) translateY(-3px)}}
+@keyframes escapeStick{0%,22%,41%,60%{transform:none}12%,32%,50%{transform:translateY(-17px)}73%{transform:translateY(-102px) rotate(14deg)}82%{transform:translate(64px,-68px) rotate(37deg)}100%{transform:translate(110px,190px) rotate(118deg);opacity:0}}
+@keyframes turnSlip{from{opacity:0;transform:translateY(35px) rotateY(-88deg) scale(.74)}to{opacity:1;transform:none}}
+</style>
+<dialog id="fortune" aria-label="新年幸运签">
+<button class="dismiss" aria-label="关闭新年签">×</button>
+<div class="ritual" hidden><div class="tube" aria-hidden="true"><div class="mouth"></div><i class="stick chosen"></i><div class="cup"><b>幸<br>会</b></div></div><p role="status">一百零八签，取一签。</p></div>
+<div class="result" hidden><img alt="新年签"><nav><button class="ghost" id="redraw">再抽一签</button><a class="cta downloadPoster" download>保存签卡</a></nav><p class="caption" aria-live="polite"></p></div>
+</dialog>
+<script>
+;(()=>{
+ const box=document.querySelector('#fortune'),q=s=>box.querySelector(s)
+ const ritual=q('.ritual'),result=q('.result'),picture=q('img'),caption=q('.caption'),save=q('a')
+ let run=0
+ for(let i=0;i<11;i++){
+  const stick=document.createElement('i')
+  stick.className='stick';stick.style.left=(18+8*i)+'px'
+  stick.style.setProperty('--slant',(i-5)*2.2+'deg')
+  stick.style.setProperty('--depth',((i*19)%32-12)+'px')
+  q('.chosen').before(stick)
+ }
+ q('.dismiss').onclick=()=>box.close()
+ box.onclose=()=>{run++;ritual.hidden=result.hidden=true}
+ box.onclick=e=>{if(e.target===box)box.close()}
+ const number=i=>String(i+1).padStart(3,'0')
+ async function card(i){
+  const {topic,name,a,b,meaning,good,avoid}=Post.lots[i]
+  const c=document.createElement('canvas'),g=c.getContext('2d')
+  c.width=1080;c.height=1620
+  const im=new Image();im.src=assets.mobile
+  await Promise.all([im.decode().catch(()=>{}),document.fonts.load('48px Ink','新年'),document.fonts.load('80px LongCang','幸会')])
+  g.fillStyle='#0a223d';g.fillRect(0,0,1080,1620)
+  if(im.naturalWidth)paintTown(g,im,1080,1620)
+  g.fillStyle='#05163144';g.fillRect(0,0,1080,1620)
+  g.strokeStyle='#ffd992';g.lineWidth=2;g.strokeRect(35,35,1010,1550)
+  g.textAlign='center'
+  function text(t,y,size,font='Ink',color='#502d20',w=824){
+   g.fillStyle=color;g.font=size+'px '+font+',Ink,serif';g.fillText(t,540,y,w)
+  }
+  text('幸 会　·　2 0 2 7',127,47,'Ink','#ffdf9c')
+  const paper=g.createLinearGradient(0,180,0,1440)
+  paper.addColorStop(0,'#f7dfb5');paper.addColorStop(.38,'#fff6dd');paper.addColorStop(1,'#f6e0b9')
+  g.fillStyle=paper;g.fillRect(79,182,922,1234)
+  g.strokeStyle='#b38750';g.strokeRect(98,201,884,1196);g.strokeRect(105,208,870,1182)
+  text(topic+'　·　第 '+number(i)+' 签',300,41,'Ink','#8e5b2e')
+  text(name,518,178,'LongCang','#922a21')
+  text(a+'，',644,73,'LongCang');text(b+'。',735,73,'LongCang')
+  text('——　签 解　——',846,38,'Ink','#98562f')
+  const rows=[meaning]
+  if(meaning.length>16){
+   const cuts=Array.from({length:meaning.length-1},(_,j)=>j+1)
+    .filter(j=>j<=17&&meaning.length-j<=17&&!/[，。、！？”]/.test(meaning[j]))
+   const cost=j=>Math.abs(j-meaning.length/2)+(/[，。]/.test(meaning[j-1])?0:4)
+   const at=cuts.sort((a,b)=>cost(a)-cost(b))[0]
+   rows.splice(0,1,meaning.slice(0,at),meaning.slice(at))
+  }
+  rows.forEach((s,j)=>text(s,947+(3-rows.length)*31+j*65,45))
+  text('宜　'+good+'　　　忌　'+avoid,1190,46,'Ink','#8a2e1e')
+  text('赠 '+d.to,1320,53,'LongCang','#724022',750)
+  text('越 过 山 海　 ·　 Mervin',1532,43,'Ink','#fff1cb')
+  return c.toDataURL('image/png')
+ }
+ async function reveal(fresh){
+  const id=++run
+  if(!box.open)box.showModal()
+  result.hidden=true;ritual.hidden=!fresh
+  const i=fresh?Post.draw(d):d.draw
+  const lot=Post.lots[i]
+  document.querySelector('.drawLot').textContent='重看新年签'
+  try{
+   const [src]=await Promise.all([card(i),Promise.allSettled(q('.chosen').getAnimations().map(a=>a.finished))])
+   if(id!==run||!box.open)return
+   picture.src=save.href=src
+   picture.alt=[lot.topic,lot.name,lot.a,lot.b,lot.meaning,'宜'+lot.good,'忌'+lot.avoid].join('，')
+   save.download='幸会2027-'+number(i)+'-'+lot.name+'.png'
+   caption.textContent='第 '+number(i)+' 签 · '+lot.name+'　长按图片也可保存'
+   ritual.hidden=true;result.hidden=false
+  }catch{if(id===run){box.close();toast('签卡生成失败，请重新打开')}}
+ }
+ q('#redraw').onclick=()=>reveal(true)
+ const originalFinish=finish
+ finish=function(){
+  originalFinish()
+  const end=document.querySelector('.end')
+  if(!end||end.querySelector('.postlinks'))return
+  end.insertAdjacentHTML('beforeend','<div class="postlinks"><button class="drawLot">抽新年签</button><button>分享祝福</button><a href="./postoffice/">回邮局</a></div><p class="source"></p>')
+  const [lot,share]=end.querySelectorAll('.postlinks button')
+  if(Post.lots[d.draw])lot.textContent='重看新年签'
+  lot.onclick=()=>reveal(!Post.lots[d.draw])
+  end.querySelector('.source').textContent=(d.source||'邮局来信')+' · 分享含昵称与已抽的签，不含私人故事'
+  share.onclick=async()=>{
+   const url=new URL('./postoffice/'+Post.share(d).split('/').pop(),location.href).href
+   try{await navigator.clipboard.writeText(url);toast('祝福链接已复制')}catch{prompt('复制祝福链接',url)}
+  }
+ }
+})()
+</script>
+<style>.delivering #toOffice{display:block}#toOffice{display:none;position:fixed;left:50%;top:calc(73% + 46px);transform:translateX(-50%);z-index:25;font:16px Ink;color:#ffebbd;background:#06192ac9;border:1px solid #ffdc8d77;padding:8px 18px;border-radius:30px;white-space:nowrap}body:has(.watch[hidden]) #toOffice{display:none}</style><a id="toOffice" href="./postoffice/">去新年邮局写信 ↗</a></body></html>
