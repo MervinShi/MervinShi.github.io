@@ -1594,7 +1594,7 @@ let track=score
 window.selectJourney=movie=>{
  d.movie=movie
  assets.mobile=movie?'./asset6.webp':'../scenery-2027/village-b49014a07.webp'
- root.dataset.village=movie?'cloud':'dream'
+ const preview=new Image();preview.src=assets.mobile
  if(location.hash.startsWith('#mine-'))try{sessionStorage.setItem(location.hash,JSON.stringify(d))}catch{}
  track=movie?video:score
  layer.classList.toggle('scenic',movie)
@@ -2635,7 +2635,7 @@ function lift(){
 }
 window.addEventListener('resize',()=>{if(active&&rest){if(track===video){measureMovie();settleMovie()}else{measure();settle()}}})
 function done(){
- clearTimeout(tid);lift()
+ clearTimeout(tid);lift();root.dataset.village=track===video?'cloud':'dream'
  track.pause();track.muted=true
  root.classList.remove('delivering')
  layer.hidden=true;layer.classList.remove('hidefilm')
