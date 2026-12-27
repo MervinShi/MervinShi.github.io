@@ -62,13 +62,14 @@ const Post=(()=>{
   const wish=pick(replies[sensitive||!goal||['成就','失利','离别','失去','低落','疲惫'].includes(goal)?topic:goal])[1]
   return {to,i,theme:moods[i][3],lot:moods[i][0],wish,letter,source:'邮局选文'}
  }
- const share=c=>new URL('letter.html#gift='+(c.i??0)+'-'+encodeURIComponent(c.to)+(lots[c.draw]?'&lot='+c.draw:''),location.href).href
+ const share=c=>new URL('letter.html#gift='+(c.i??0)+'-'+encodeURIComponent(c.to)+(lots[c.draw]?'&lot='+c.draw:'')+(c.movie?'&scene=cloud':''),location.href).href
  function read(){
   try{
-   const gift=location.hash.match(/^#gift=([0-7])-([^&]+)(?:&lot=(\d{1,3}))?$/)
+   const gift=location.hash.match(/^#gift=([0-7])-([^&]+)(?:&lot=(\d{1,3}))?(&scene=cloud)?$/)
    if(gift){
     const card=legacy({name:decodeURIComponent(gift[2])},Number(gift[1]))
     if(lots[Number(gift[3])]){card.draw=Number(gift[3]);card.pool=lots.map((_,i)=>i).filter(i=>i!==card.draw)}
+    card.movie=Boolean(gift[4])
     return card
    }
    if(/^#mine-[a-f0-9]{24}$/.test(location.hash)){
