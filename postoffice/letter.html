@@ -774,6 +774,9 @@ html[data-village="cloud"] body[data-mood]::before,html[data-village="cloud"] bo
  #travel #folk span{top:10px;font-size:12px}
 }
 
+body[data-mood=finale]::before,body[data-mood=cover]::before{background-image:url('../scenery-2027/winterRef-b789c36cb.webp')!important;background-size:100% 100%!important;background-position:50% 50%!important;transform:none!important}
+@media(max-aspect-ratio:6/5){body[data-mood=finale]::before,body[data-mood=cover]::before{background-image:url('../scenery-2027/bigger-33cd3f075.webp')!important;background-size:cover!important}}
+#stampBook canvas.postmark[height="1230"]{max-height:40dvh}
 </style><body><script src="./mail.js?v=scene1"></script><div id="arrival" hidden><video id="scenic" playsinline webkit-playsinline preload="none" aria-label="云程实景飞行" src="../flight-2027-atlas.mp4?v=46922d4"></video><canvas id="postCanvas" aria-label="越过山海 · 绘梦"></canvas><audio id="arrivalScore" hidden playsinline webkit-playsinline preload="none" aria-label="幸会 2027，越过山海" src="../scenery-2027/flight-0f62145e8.m4a"></audio><button class="watch" hidden onclick="beginDream()">开启旅程　♫</button><div id="meter"><button id="shuttle" type="button" aria-label="暂停"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"></path><path class="play" d="M3 1 15 8 3 15z"></path></svg></button><div class="strip"><i></i><input type="range" id="scrub" min="0" max="89.88" step=".04" value="0" aria-label="飞行进度"><output for="scrub" aria-live="off"></output></div><span id="timer">0:00</span><button type="button" id="lmInfo" aria-label="地标说明与选段" aria-haspopup="dialog" aria-controls="landmarkNotes" title="地标说明与选段"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M9 9h1v5h1m-1-8v.3"/></svg></button></div>
 </div><div id="glaze"></div><canvas id="sky" aria-hidden="true"></canvas>
 <header><button class="brand" onclick="location.href='./'" aria-label="幸会 2027"><svg viewBox="0 0 32 32" aria-hidden="true"><g id="ice"><path d="M16 1v30m-4-26 4 4 4-4m-8 22 4-4 4 4M14 4l2-3 2 3M14 28l2 3 2-3"/></g><use href="#ice" transform="rotate(60 16 16)"/><use href="#ice" transform="rotate(120 16 16)"/><circle cx="16" cy="16" r="5"/></svg>幸会 <i>2027</i></button><nav id="tools"><a href="../2027.html">查收原版来信 ↗</a></nav></header>
@@ -1467,22 +1470,22 @@ function paintNewYear(g,im,card){
  const gold=['#ffba5b','#ffe3a5','#fff6d2'],pink=['#ff5987','#ffada2','#fff1db']
  const ice=['#68baff','#b5efff','#f3ffff'],lilac=['#65dfbe','#a6f6d8','#fffaf1']
  g.save();paintTown(g,im,W,H)
+ g.save();g.beginPath();g.rect(0,0,W,1096);g.clip()
  
  g.globalCompositeOperation='lighter';g.lineCap='round'
  bloom(213,222,273,gold,131,true)
  bloom(694,193,150,ice,85,false)
  bloom(899,364,214,card.theme==='film'?gold:pink,119,true)
  bloom(443,367,104,lilac,62,false)
- const crowded=card.to.length>9||card.wish?.length>21
- bloom(92,crowded?1178:1002,crowded?120:158,ice,85,false)
- bloom(953,crowded?1136:954,crowded?132:189,gold,103,true)
- bloom(803,crowded?1216:1120,crowded?68:90,pink,61,false)
+ bloom(58,832,116,ice,80,false)
+ bloom(1023,850,115,gold,78,true)
  for(let i=0;i<120;i++){
   const x=28+rnd()*1024,y=92+rnd()*1080
   if(x>70&&x<1010&&y>475&&y<1100)continue
   if(i%6===1)star(x,y,2+rnd()*5,'#ffd895')
   else halo(x,y,1+rnd()*4,'#ffefae',.78)
  }
+ g.restore()
  g.restore()
  g.save()
  g.translate(540,749);g.scale(1,.81);halo(0,0,591,'#03102d',.87);g.restore()
@@ -1526,7 +1529,7 @@ function paintNewYear(g,im,card){
 }
 async function poster(){
  const card=d,im=new Image(),c=document.createElement('canvas')
- c.width=1080;c.height=1512;im.src=assets.mobile
+ c.width=1080;c.height=1512;im.src="../scenery-2027/bigger-33cd3f075.webp"
  try{
   await Promise.all([im.decode(),document.fonts.load('48px '+(card.hand==='pen'?'NoteHand':'LongCang'),'新年'),document.fonts.ready])
   if(!fire||d!==card)return
@@ -1558,6 +1561,7 @@ function resize(){
 addEventListener('resize',resize);resize()
 function launch(x,y,delay=0){rockets.push({x,y,start:performance.now()+delay,ox:x+(random()-.5)*W*.32,time:660+random()*290,n:pattern++})}
 function burst(x,y,n=pattern++){
+ y=Math.min(y,.43*H)
  const palette=palettes[n%5],type=n%4,R=Math.min(365,Math.min(W,H)*(.33+random()*.19)),count=W<700?115:178
  flares.push({x,y,size:R*1.6,age:0,color:palette[0]})
  for(let i=0;i<count;i++){
@@ -1584,11 +1588,11 @@ function render(ms){
  if(!fire)for(let i=0;i<(W<600?62:122);i++){let p=snow[i];if(!reduced)p.y=(p.y+dt*.019*p.r)%1;ctx.globalAlpha=.32+.26*Math.sin((reduced?0:ms*.001)+p.j);ctx.beginPath();ctx.arc(p.x*W+18*Math.sin(p.y*6+p.j),p.y*H,p.r,0,tau);ctx.fill()}
  if(!fire)return
  if(ms>=nextLaunch&&!reduced){let x=random()>.5?.1+random()*.22:.67+random()*.24;launch(x*W,H*(.11+random()*.32));if(random()>.48)launch((1-x)*W,H*(.11+random()*.4),260);nextLaunch=ms+780+random()*890}
- ctx.globalCompositeOperation='lighter'
+ ctx.save();ctx.beginPath();ctx.rect(0,0,W,.625*H);ctx.clip();ctx.globalCompositeOperation='lighter'
  for(let i=rockets.length-1;i>=0;i--){
  let b=rockets[i],f=(ms-b.start)/b.time;if(f<0)continue
  if(f>=1){burst(b.x,b.y,b.n);rockets.splice(i,1);continue}
- for(let k=0;k<21;k++){let t=Math.max(0,f-k*.009),x=b.ox+(b.x-b.ox)*t,y=b.y+(H-b.y)*Math.pow(1-t,1.8)
+ for(let k=0;k<21;k++){let t=Math.max(0,f-k*.009),x=b.ox+(b.x-b.ox)*t,y=b.y+(.61*H-b.y)*Math.pow(1-t,1.8)
  light(x+Math.sin(k)*k*.08,y,k===0?17:5,'#ffe797',1-k/21)}
  }
  for(let i=flares.length-1;i>=0;i--){let f=flares[i];f.age+=dt;if(f.age>.6){flares.splice(i,1);continue}light(f.x,f.y,f.size,f.color,.33*(1-f.age/.6));light(f.x,f.y,56,f.color,1-f.age*3)}
@@ -1599,12 +1603,13 @@ function render(ms){
  let drag=Math.exp(-dt*1.78),scale=dt*2.1
  p.vx*=drag;p.vy=p.vy*drag+dt*(p.type===1?84:54)
  p.x+=p.vx*scale;p.y+=p.vy*scale
- let alpha=(1-u*u)*(u>.58?.67+.33*Math.sin(29*p.age+p.j):1),trail=Math.min(p.age*2,.13+.11*p.size)
+ let alpha=Math.min(1,Math.max(0,(.622-p.y/H)*12))*(1-u*u)*(u>.58?.67+.33*Math.sin(29*p.age+p.j):1),trail=Math.min(p.age*2,.13+.11*p.size)
  ctx.globalAlpha=alpha*.64;ctx.lineWidth=p.size*(1-u*.6);ctx.strokeStyle=p.hue
  ctx.beginPath();ctx.moveTo(p.x-p.vx*trail,p.y-p.vy*trail);ctx.quadraticCurveTo(p.x-p.vx*trail*.5,p.y-p.vy*trail*.5-1,p.x,p.y);ctx.stroke()
  light(p.x,p.y,(6+p.size*4)*(1-.4*u),p.hue,alpha)
  if(i%3===0&&u<.79)light(p.x-p.vx*trail*1.8,p.y-p.vy*trail*1.8,4,'#fff8c2',alpha*.85)
  }
+ ctx.restore()
 }
 requestAnimationFrame(render)
 
@@ -1675,7 +1680,7 @@ function resize(){
  W=innerWidth;H=innerHeight;U=Math.min(H/800,W/940)
  const d=min(2,devicePixelRatio,2200/max(W,H))
  cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)
- if(ready){old=-1;render(T)}
+ if(ready){old=-1;render(T);warmPortrait()}
 }
 addEventListener('resize',resize);resize()
 function shape(d,c,line,w=1.2){
@@ -2002,7 +2007,7 @@ const pins=Array.from({length:3},(_,j)=>{
  let el=document.createElement('button')
  el.className='pin';dock.appendChild(el);el.hidden=true
  el.onclick=()=>showStamp(+el.dataset.id)
- el.onpointerenter=()=>{hover=+el.dataset.id}
+ el.onpointerenter=()=>{hover=+el.dataset.id;loadCard(hover).catch(()=>{})}
  el.onpointerleave=()=>{hover=-1}
  return el
 })
@@ -2100,309 +2105,173 @@ function overview(){
 }
 album.onclick=overview
 window.viewTravelBook=overview
-function showStamp(id){
+const illustrations=["../scenery-2027/land0-5c00301e0.webp", "../scenery-2027/land1-2325e5775.webp", "../scenery-2027/land2-7c48922d3.webp", "../scenery-2027/land3-3b50cf05a.webp", "../scenery-2027/land4-ee1c68426.webp", "../scenery-2027/land5-89c8034ae.webp", "../scenery-2027/land6-0ba29bf69.webp", "../scenery-2027/land7-35bec7d61.webp", "../scenery-2027/land8-a89de532a.webp", "../scenery-2027/land9-f4ac2d84e.webp", "../scenery-2027/land10-69a5456af.webp", "../scenery-2027/land11-54bfeeb25.webp", "../scenery-2027/land12-699b6847c.webp", "../scenery-2027/land13-d75fa8cda.webp", "../scenery-2027/land14-34950921c.webp", "../scenery-2027/land15-ca9551eb2.webp", "../scenery-2027/land16-4e0a81078.webp", "../scenery-2027/land17-8d951cc5a.webp", "../scenery-2027/land18-8d71119a2.webp", "../scenery-2027/land19-8225d4607.webp", "../scenery-2027/land20-c5a34e159.webp", "../scenery-2027/land21-5dea3ca97.webp", "../scenery-2027/land22-7b9d500a9.webp", "../scenery-2027/land23-fcbe0198c.webp"]
+const memoryCards=new Map()
+function loadCard(id){
+ if(!memoryCards.has(id)){
+  const pic=new Image();pic.src=illustrations[id]
+  memoryCards.set(id,pic.decode().then(()=>pic).catch(err=>{memoryCards.delete(id);throw err}))
+  if(memoryCards.size>5)memoryCards.delete(memoryCards.keys().next().value)
+ }
+ return memoryCards.get(id)
+}
+async function showStamp(id){
  const i=Math.floor(id/3),j=id%3
  const [name,detail,line]=landmarks[i][j]
  openBook();focusID=id;lit.add(id);update()
  try{localStorage.setItem('paintedStamps27',JSON.stringify([...lit]))}catch{}
- paper('<canvas class="postmark" width="960" height="784"></canvas><h2>'+name+'</h2><div class="inspect">'+detail+'</div><div class="greetingLine">'+line+'</div><nav><button class="allStamps">查看邮册</button><a class="saveStamp" download="'+name+'·2027.png">保存明信片</a></nav><button class="keep">'+(active?(restart?'继续飞行':'返回画面'):'合上邮册')+'</button>')
- const c=modal.querySelector('canvas'),ctx=c.getContext('2d'),base=images['plate'+scenes[i][0]]
- ctx.fillStyle='#ffefd0';ctx.fillRect(0,0,960,784)
- ctx.save();ctx.beginPath();ctx.rect(21,21,918,560);ctx.clip()
- ctx.drawImage(base,0,0,960,615)
- const [, ,w,h]=atlas[scenes[i][0]][j],s=min(592/w,438/h)
- sprite(ctx,i,j,593-w*s/2,496-h*s,w*s,h*s)
- let sh=ctx.createLinearGradient(0,0,535,0);sh.addColorStop(0,'#051a3480');sh.addColorStop(1,'#07172d00')
- ctx.fillStyle=sh;ctx.fillRect(0,0,960,600)
- ctx.fillStyle='#fff5d6';ctx.font='50px Ink,serif';ctx.fillText(name,54,432,395)
- ctx.font='26px Georgia';ctx.fillText('2027   /   '+scenes[i][4],56,487)
- ctx.restore()
- ctx.fillStyle='#6c4128';ctx.font='36px LongCang,serif';ctx.fillText(line,43,649,700)
- signPrint(ctx,644,669,266)
- ctx.translate(846,573);ctx.rotate(-.21);ctx.strokeStyle=ctx.fillStyle='#a73720';ctx.lineWidth=4
- for(const r of [70,62]){ctx.beginPath();ctx.arc(0,0,r,0,pi*2);ctx.stroke()}
- ctx.fillStyle='#ffe5b9';ctx.beginPath();ctx.arc(0,0,57,0,pi*2);ctx.fill();ctx.fillStyle='#973222';ctx.textAlign='center';ctx.font='26px Ink';ctx.fillText(region[i],0,-5,101);ctx.font='17px Georgia';ctx.fillText('01 · 01 · 27',0,24)
- modal.querySelector('.saveStamp').href=c.toDataURL()
+ paper('<canvas class="postmark" width="1500" height="1230"></canvas><h2>'+name+'</h2><div class="inspect">'+detail+'</div><div class="greetingLine">'+line+'</div><nav><button class="allStamps">查看邮册</button><a class="saveStamp" download="'+name+'·2027.png">画片载入中…</a></nav><button class="keep">'+(active?(restart?'继续飞行':'返回画面'):'合上邮册')+'</button>')
+ const c=modal.querySelector('canvas'),ctx=c.getContext('2d'),save=modal.querySelector('.saveStamp')
  modal.querySelector('.allStamps').onclick=overview
  modal.querySelector('.keep').onclick=()=>modal.close()
+ ctx.fillStyle='#fff2d9';ctx.fillRect(0,0,c.width,c.height)
+ ctx.font='44px Ink';ctx.fillStyle='#925738';ctx.fillText('正在展开画片…',580,540)
+ let im
+ try{im=await loadCard(id)}catch{save.textContent='重新载入画片';save.onclick=()=>showStamp(id);return}
+ if(!c.isConnected)return
+ ctx.fillStyle='#fff2d9';ctx.fillRect(0,0,c.width,c.height)
+ ctx.drawImage(im,36,36,1428,952)
+ ctx.fillStyle='#6a361e';ctx.font='64px Ink,serif';ctx.fillText(name,58,1080,650)
+ ctx.font='26px Georgia,serif';ctx.fillStyle='#955433';ctx.fillText('2027    /    '+scenes[i][4]+'    ·    '+String(id+1).padStart(2,'0')+'   OF   24',755,1074,420)
+ ctx.strokeStyle='#c29569';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(60,1112);ctx.lineTo(1188,1112);ctx.stroke()
+ ctx.fillStyle='#744124';ctx.font='51px LongCang,serif';ctx.fillText(line,58,1182,821);signPrint(ctx,919,1122,261)
+ ctx.translate(1330,1064);ctx.rotate(-.21);ctx.strokeStyle=ctx.fillStyle='#a73720';ctx.lineWidth=5
+ for(const r of [118,105]){ctx.beginPath();ctx.arc(0,0,r,0,pi*2);ctx.stroke()}
+ ctx.fillStyle='#fff0d6';ctx.beginPath();ctx.arc(0,0,100,0,pi*2);ctx.fill();ctx.fillStyle='#973222';ctx.textAlign='center';ctx.font='40px Ink';ctx.fillText(region[i],0,-6,166);ctx.font='28px Georgia';ctx.fillText('01 · 01 · 27',0,39)
+ save.href=c.toDataURL();save.textContent='保存明信片'
 }
 
-// Ground planes are in screen space. Only Sydney has a tide line.
-const ground=[
- [.69,.757,.847], [.731,.746,.793], [.643,.725,.847],
- [.735,.767,.844], [.745,.782,.816], [.817,.849,.889],
- [.79,.82,.864], [.769,.802,.852]
-]
 function shade(x,y,rx,ry,col){
  g.save();g.translate(x,y);g.scale(rx,ry)
  const pen=g.createRadialGradient(0,0,0,0,0,1)
  pen.addColorStop(0,col);pen.addColorStop(1,col.slice(0,7)+'00')
  g.fillStyle=pen;g.fillRect(-1,-1,2,2);g.restore()
 }
-function cast(i,j,x,y,w,h){
- if(i===1||i===7)return
- const u=min(H/720,W/690)
- const warm=i===4||i===3
- g.save()
- if(warm||i===0||i===2){
-  g.globalAlpha=i===4?.31:.22
-  g.translate(x,y);g.transform(1,0,i===3?.34:-.42,-.13,0,0)
-  g.fillStyle=i===4?'#763f36':'#39314b'
-  g.beginPath();g.moveTo(-w*.49,0);g.lineTo(-w*.15,-h*.85);g.lineTo(w*.13,-h*.91);g.lineTo(w*.49,0);g.fill()
- }
- g.restore()
- shade(x,y,w*.77+15*u,14*u+w*.032,i===4?'#69371fa6':'#160e28a0')
-}
-function planted(i,j,x,y,w,h){
- const u=min(H/725,W/720),id=i*3+j
- if(i===0||i===2||i===5){
-  const colors=i===2?['#843e54','#ed92a3','#ffd6cf','#ffb6cc']:i===5?['#1d263a','#283641','#41494b','#624e44']:['#393b36','#67662f','#8f8636','#df9636']
-  g.save()
-  for(let side of [-1,1]){
-   let size=min(w*.26,H*(j===2?.09:.054),W*.079)
-   for(let k=0;k<10;k++){
-    const [a,b,c,d]=dust[id*7+k+(side<0?55:79)]
-    let dx=x+side*(.47*w+(a-.43)*size*1.76),ht=size*(.19+.72*d)
-    g.fillStyle=colors[0];g.fillRect(dx,y-ht,1.4*u,ht)
-    for(let n=0;n<19;n++){
-     const [e,f,k2]=dust[14*k+n]
-     g.globalAlpha=.69+.31*e
-     dot(dx+(e-.5)*ht*.94,y-ht+f*ht*.85,(.09+k2*.16)*ht,colors[f>.65?0:f>.4?1:f>.22?2:3])
-    }
-   }
-  }
-  g.restore()
- }
- if(i===3){
-  const r=H*.0097
-  g.fillStyle='#c2a587';g.fillRect(x-w*.508,y-r*.53,w*1.016,r*.9)
-  g.fillStyle='#f9dec3';g.fillRect(x-w*.514,y,w*1.028,r*.38)
-  g.fillStyle='#7954358c';g.fillRect(x-w*.515,y+r*.38,w*1.03,r*.29)
- }
- if(i===4){
-  for(let n=0;n<3;n++)picture('palm',x+(.54+n*.08)*w,y-h*(.043+.02*sin(n*2)),0,h*(.11+.048*sin(n*2)),!!(n%2),n*.06)
- }
- if(i===5||i===6){
-  g.save();g.globalCompositeOperation='lighter'
-  for(let k=0;k<5;k++){
-   let d=(k-2)*w*.242
-   shade(x+d,y,21*u,9*u,'#ffac574d')
-   glow(x+d,y-7*u,9*u,'#ffb14891')
-  }
-  g.restore()
- }
-}
-function localLife(i,t,q){
- if(i===0||i===6){
-  const ny=i===0,u=min(H/720,W/880)
-  const road=H*(ny?.933:.937)
-  if(ny){
-   g.save()
-   let floor=g.createLinearGradient(0,road-H*.06,0,H)
-   floor.addColorStop(0,'#b57d58');floor.addColorStop(.2,'#83584b');floor.addColorStop(1,'#282639')
-   g.fillStyle=floor;g.fillRect(0,road-H*.06,W,H)
-   g.fillStyle='#614645';g.fillRect(0,road-H*.072,W,H*.013)
-   g.fillStyle='#e9b076';g.fillRect(0,road-H*.077,W,H*.006)
-   for(let k=0;k<14;k++){
-    let x=((k/14-q*.35+1)%1)*W
-    g.fillStyle='#ffeab061';g.fillRect(x-W*.025,road+11*u,W*.048,u*2)
-   }
-   for(let [a,b,c] of dust){g.fillStyle='#efb27733';g.fillRect(W*a,road-H*.03+b*H*.14,7*c*u,1)}
-   g.restore()
-  }
-  const car=ny?'taxi':'bus',img=images[car],w=min(W*(ny?.27:.308),H*(ny?.42:.45))
-  const p=ny?(t-6.3)/5.6:(t-64.6)/7.5
-  const x=W+w*.57-p*(W+1.17*w),h=w*img.height/img.width
-  if(x<-w||x>W+w)return
-  shade(x,road,.64*w,.056*w,'#100819cd')
-  picture(car,x,road-h*.485+sin(t*14)*u*.62,w,0,false)
-  glow(x-w*.442,road-h*.23,.083*w,'#ffe8a873')
- }
- if(i===4){
-  for(let k of [0,1,2]){
-   let h=min(H,W*1.08)*[.35,.42,.56][k]
-   picture('palm',W*([.18,.05,1.435][k]-[.6,.78,.62][k]*q)-point.x*34*U,H*1.018-h*.5,0,h,!!(k%2),.07*sin(t*.9+k))
-  }
-  for(let k=0;k<29;k++){
-   const [a,b,c]=dust[k],x=(1-((a+t*.16)%1))*W
-   shade(x,H*(.793+.22*b),.115*W,(2+c*6)*U,'#ffd79326')
-  }
- }
-}
-
-// Eight layered city scenes, each with its own ground plane.
-const sizes=[
- [[.34,.165],[.435,.21],[.635,.32]],
- [[.44,.14],[.32,.19],[.46,.46]],
- [[.275,.14],[.255,.24],[.56,.265]],
- [[.305,.20],[.33,.29],[.47,.416]],
- [[.395,.235],[.30,.235],[.669,.34]],
- [[.285,.20],[.28,.24],[.615,.37]],
- [[.27,.17],[.372,.317],[.65,.28]],
- [[.29,.19],[.262,.24],[.456,.389]]
+// Normalized center, roof, ground, width in the full painted plate.
+const sites=[
+ [[.208,.224,.51,.083],[.47,.277,.49,.083],[.773,.35,.562,.093]],
+ [[.205,.223,.54,.085],[.459,.376,.617,.18],[.821,.427,.627,.22]],
+ [[.21,.19,.56,.071],[.482,.305,.56,.209],[.781,.308,.59,.115]],
+ [[.19,.339,.62,.145],[.454,.415,.61,.23],[.789,.34,.62,.303]],
+ [[.191,.34,.61,.089],[.478,.35,.63,.102],[.759,.22,.62,.082]],
+ [[.211,.299,.5,.13],[.493,.43,.69,.144],[.762,.22,.58,.115]],
+ [[.197,.28,.57,.124],[.489,.386,.595,.21],[.772,.27,.593,.08]],
+ [[.204,.235,.625,.157],[.491,.377,.625,.206],[.791,.4,.627,.172]]
 ]
-const palette=[
- ['#665743','#ddac79','#46543f','#9a914e'],['#605554','#e8c398','#305654','#839942'],
- ['#535562','#dfb097','#79556a','#ffaeb8'],['#763e30','#e9b878','#233e36','#77863b'],
- ['#9f5b36','#f7ca8e','#53442b','#b39235'],['#453751','#ce926d','#2a2846','#8e664a'],
- ['#1c2742','#816044','#0b1725','#20455a'],['#122949','#cbe3ff','#112d43','#5095a2']
-]
-function quay(i,x,y,w,depth,id){
- const [rock,hi,leaf,light]=palette[i]
- const u=min(H/760,W/775)
- g.save();g.translate(x,y);g.scale(u,u);w/=u
- const half=w/2
- if(i===7){
-  g.fillStyle='#25427c77';g.beginPath();g.ellipse(0,1,half*1.13,12,0,0,2*pi);g.fill()
-  g.restore();return
- }
- if(depth<2&&!(i===6&&depth===1)){
-  let field=half+26
-  for(let k=0;k<116;k++){
-   const [a,b,c,d,e]=dust[k+id*6]
-   let dx=(a*2-1)*field
-   if(abs(dx)<half*.84)continue
-   const rise=(9+14*d)*max(0,1-abs(dx)/(field+5))
-   g.globalAlpha=.6+b*.33;dot(dx,-2-rise*c,d*4+1.5,b<.23?light:leaf)
+function traffic(i,t,q,line){
+ if(![0,1,6].includes(i))return
+ const boat=i===1,key=boat?'boat':i===0?'taxi':'bus'
+ const stage=stageBox(i,t)
+ const safe=max(stage.left+stage.w*(boat?1.23:1)+W*.04,W*.34)
+ const v=limit((q-.05)/.88),depth=1-v
+ const w=min(W*.24,H*.29,(W-safe)*.5)*(.45+.55*depth)
+ const x=safe+w*.5+(W-safe)*depth
+ const h=w*images[key].height/images[key].width
+ const y=boat?line+(H-line)*(.26+.28*depth)+sin(3*t)*1.6:H*(.85+.064*depth)
+ g.save();g.globalAlpha=1-ease(.73,1,v)
+ if(boat){
+  for(let k=0;k<16;k++){
+   const l=(k/16+t*.46)%1
+   g.fillStyle='#fff2d697';g.fillRect(x+w*(.23+l*.7),y+sin(k*13)*h*l*.17,w*.15,1)
   }
-  g.restore();return
- }
- const left=-half-19,right=half+19
- g.fillStyle=rock
- g.beginPath();g.moveTo(left,-4);g.lineTo(right,-4);g.lineTo(right-7,6+depth*4);g.lineTo(left+8,6+depth*4);g.fill()
- g.fillStyle=hi;g.fillRect(left,-5,right-left,2.5)
- for(let j=0;j<68;j++){
-  let [a,b,c,d]=dust[j+id*8]
-  g.globalAlpha=.18+c*.32;g.fillRect(left+6+a*(w+22),b*(4+depth*4),3+8*d,1.35)
- }
- for(let side of [-1,1]){
-  for(let l=0;l<9;l++){
-   const [a,b,c,d]=dust[id*8+l+(side<0?40:60)]
-   let bx=side*(half+3+(a-.6)*26),ht=(7+c*14)*(1+.19*depth)
-   g.globalAlpha=1;g.fillStyle=rock;g.fillRect(bx,-ht,1.2,ht-3)
-   for(let j=0;j<12;j++){
-    const f=dust[l*13+j+80];g.globalAlpha=.74+.24*f[1]
-    dot(bx+(f[0]-.5)*ht*.9,-ht+f[1]*ht*.53,ht*(.14+f[2]*.116),f[1]<.28?light:leaf)
-   }
-  }
- }
+ }else shade(x,y,w*.62,h*.135,'#170e21b3')
+ picture(key,x,y-h*.48,w,h,false,boat?.035*sin(2.2*t):0)
+ if(!boat)glow(x-w*.436,y-h*.23,.067*w,'#ffe9a78f')
  g.restore()
 }
 function view(i,t){
- const [name,start,cx]=scenes[i],a=images['plate'+name]
- const p=limit((t-(i?start:3)+.3)/((scenes[i+1]?.[1]||89)-(i?start:3)+.6)),q=p*.58+sm(p)*.42
- const narrow=ease(1.28,.5,W/H),z=1.09+.046*q
- const w=max(W,H*a.width/a.height)*z,h=w*a.height/a.width
- const horizon=[.76,.77,.696,.714,.72,.811,.766,.76][i],anchorY=H*([.74,.739,.69,.709,.706,.765,.74,.739][i])
- const pan=i===2?.51+.1*q:i===4?.08+.32*q:.27+.39*p
- const x=min(0,max(W-w,(W-w)*pan-point.x*3)),y=min(0,max(H-h,anchorY-horizon*h))
- g.drawImage(a,x,y,w,h)
+ const a=images['pan'+i],start=i?scenes[i][1]:3
+ const p=limit((t-start)/((scenes[i+1]?.[1]||89)-start)),q=p*.44+sm(p)*.56
+ const focus=i===7?ease(84.9,88.7,t):0
+ if(W/H<=1.05&&vertical[i])return narrowView(i,t,q,focus,vertical[i])
+ const w=W*(1.095+.081*q+.51*focus),h=min(H*1.29,w*a.height/a.width)
+ const x=(W-w)*(.29+.41*q+.23*focus)-point.x*W*.012
+ const y=H*.585-h*.59-H*.012*q-point.y*H*.006
+ // Extend sky and ground outside the painted skyline on narrow screens.
+ const top=.14,low=.82,A=y+h*top,B=y+h*low
+ g.save()
+ if(A>0){
+  g.drawImage(a,0,0,a.width,a.height*top,x,0,w,A+1)
+  const tone=g.createLinearGradient(0,0,0,A)
+  tone.addColorStop(0,['#645285af','#2779dabb','#2668afbc','#3064a7bd','#723c77a1','#39358fce','#0d2855eb','#072449cc'][i])
+  tone.addColorStop(1,'#14234800');g.fillStyle=tone;g.fillRect(0,0,W,A)
+ }
+ g.drawImage(a,0,a.height*top,a.width,a.height*(low-top),x,A,w,B-A+1)
+ if(B<H)g.drawImage(a,0,a.height*low,a.width,a.height*(1-low),x,B,w,H-B+1)
+ if(A>H*.28&&i!==7){
+  cloud(W*(.13-.23*q),A*.55,W*1.55,.25)
+  cloud(W*(1-.3*q),A*.22,W,.18,true)
+ }
  if(i===7){
-  g.save();g.globalCompositeOperation='lighter'
-  for(let j=0;j<27;j++){let u=j/26;g.globalAlpha=.115;glow(W*u,H*(.154+.058*sin(u*9+t*.5)),H*.104,'#36ebbebb')}
-  g.restore()
+  for(let [u,v,b] of dust.slice(0,80))dot(W*u,max(0,A)*v,1.1*b,'#fff9c588')
+  for(let u of [.2,.506,.79])glow(x+w*u,y+.56*h,h*.095,'#ffba4544')
  }
- const waterline=y+h*horizon+H*.043
+ if(i===1||i===0){
+  const water=i===1?.635:.567
+  for(let [u,v,b,c] of dust){
+   const yy=water+v*(i===1?.34:.071)
+   g.globalAlpha=pow(.5+.5*sin(t*(2+c)+34*u+20*v),4)*.57
+   g.fillStyle='#fff7ce';g.fillRect(W*u+cos(t+u*14)*5,yy>low?B+(yy-low)*(H-B)/(1-low):y+h*yy,2+W*.016*b,1)
+  }
+  g.globalAlpha=1
+ }
  for(let j=0;j<3;j++){
-  const id=i*3+j, [, ,sw,sh]=atlas[name][j], [size,cap]=sizes[i][j]
-  const close=ease(81,87,t)*(i===7&&j===2?1:0)
-  const zoom=(.88+[.115,.19,.27][j]*q)*(1+close*.66)
-  let bh=min(size*H,cap*W*sh/sw*(1+narrow*.29))*zoom,bw=bh*sw/sh
-  
-  const anchor=[[.19,.424,.828],[.249,.497,.825],[.178,.399,.816],[.177,.441,.814],[.23,.469,.793],[.197,.453,.828],[.206,.447,.839],[.19,.438,.796]][i]
-  const center=anchor[j]-[.118,.19,.273][j]*(q-.16)
-  let X=(center+(j===0?.02:0))*W-point.x*[5,11,19][j]*U
-  X=mix(X,center*W+(j===2?.024:0)*W,narrow*.48)
-  let Y=H*(ground[i][j]+.011*(p-.5))+[.25,.5,2.3][j]*point.y*U
-  if(i===1)Y=y+h*horizon+H*([-.013,-.001,.035][j]+.01*p)
-  if(i===2)Y+=.015*H*sin(q*2+j)
-  if(i===4)Y-=.025*H*sin(X/W*4+.6)
-  if(j===2&&i!==7&&Y-bh<.127*H){bh=Y-.127*H;bw=bh*sw/sh}
-  if(narrow>0&&i!==7)X=mix(X,W*([.15,.386,.77][j]-[.071,.092,.15][j]*(q-.4)),narrow)
-  if(i===3&&narrow>0)X-=W*narrow*.036
-  if(i===7){Y=H*([.769,.802,.852][j]+.022*q);if(j===2){X=mix(X,W*.537,close);Y+=close*H*.094}}
-  if(i===2&&j===2){X+=.028*W;Y+=H*.013}
-  if(i===6&&j===2)X+=W*.017
-  if(i===5&&j===0)X+=W*.051*(1-narrow)
-  if(i===6&&j===0)X+=W*.025*(1-narrow)
-  if(i===3&&j===0)Y-=H*.032
-  if(i===3&&j===2)X-=W*.016
-  if(j<2){
-   const stage=stageBox(i,t)
-   const overlap=stage.left+stage.w+9-(X-bw/2)
-   const ceiling=stage.y-stage.w*190/220-6
-   const drop=max(0,Y-ceiling)*ease(-W*.07,0,overlap)
-   Y-=drop
-   ridge(i,X,Y,bw,drop)
-  }
+  const [u,v,b,f]=sites[i][j],id=i*3+j
+  const X=x+w*u,Y=y+h*b,bh=h*(b-v),bw=w*f
   rects[id]={x:X,y:Y,w:bw,h:bh}
-  g.save()
-  cast(i,j,X,Y,bw,bh)
-  if(i===1){
-   g.save()
-   g.translate(X,Y);g.scale(1,-.68)
-   g.globalAlpha=.121
-   sprite(g,i,j,-bw/2,-bh,bw,bh)
-   g.restore()
-  }
-  if(hover===id){
-   glow(X,Y-bh*.46,max(bw,bh)*.77,'#ffda7d96')
-   g.shadowColor='#ffdc8b';g.shadowBlur=14
-  }
-  g.globalAlpha=[.968,.992,1][j]
-  sprite(g,i,j,X-bw/2,Y-bh,bw,bh)
-  g.restore()
-  if(i===1||i===7)quay(i,X,Y,bw,j,id)
-  else planted(i,j,X,Y,bw,bh)
-  if(i===1&&j<2){
-   g.save()
-   const stone=g.createLinearGradient(0,Y-3,0,Y+H*.007)
-   stone.addColorStop(0,palette[i][1]);stone.addColorStop(1,palette[i][0])
-   g.fillStyle=stone;g.fillRect(X-bw*.53,Y-2,bw*1.06,3+H*.006)
-   g.restore()
-  }
-  if(i===7){
-   glow(X,Y-.36*bh,bh*.32,'#ffac456a')
-   if(j===2)for(let k=0;k<23;k++){const v=(k/23+.123*t)%1;glow(X+bw*(.19+.16*v+.018*sin(t+7*v)),Y-bh*(.92+.4*v),bh*(.017+.064*v),'#fff1df16')}
-  }
-  if(j===2){
-   g.save();g.globalCompositeOperation='lighter'
-   if(!i)glow(X-bw*.27,Y-bh*.958,bh*.095,'#ffab35a9')
-   if(i===6){
-    glow(X,Y-bh*.765,bw*.77,'#ffbf4044')
-    if(t>=73.5){g.globalAlpha=Math.exp(-1.8*(t-73.5));glow(X,Y-bh*.765,bh*.32,'#ffc05aab')}
-   }
-   if(i===5||i===4){
-    for(let k=0;k<78;k++){
-     let [a,b,c,d]=dust[k],v=.13+.8*a,u=(b>.5?1:-1)*.53*pow(v,2.6)*(.5+d*.54)
-     if(i===4)u=(b-.5)*v*.43
-     g.globalAlpha=pow(.5+.5*sin(t*3+k*25.3),15)
-     glow(X+u*bw,Y-(1-v)*bh,12*U,'#ffaf47ac');dot(X+u*bw,Y-(1-v)*bh,1.6*U,'#ffedaf')
-    }
-   }
-   g.restore()
-  }
+  if(hover===id)glow(X,Y-.5*bh,max(bw,bh)*.7,'#ffe99570')
+  if(i===6&&j===2)glow(X,y+h*.35,bw*.47,t>73?'#ffe19eaa':'#ffd77055')
  }
- if(i===1){
-  g.save();g.globalCompositeOperation='lighter'
-  for(const [u,v,b,c,d] of dust){
-   const shimmer=.5+.5*sin((2.3+2*d)*t+u*150+v*16)
-   g.globalAlpha=shimmer**3*.46
-   g.fillStyle=b>.39?'#ffce77':'#fff5e5'
-   g.fillRect(u*W+sin(2*t+80*u)*5,waterline+v*(H-waterline)+sin(3*t+80*u)*1.25,1+24*d*v,1+.8*c)
-  }
-  g.restore()
+ traffic(i,t,q,y+h*.63)
+ if(i===2)picture('sakura',W*(.01-.21*q),H*.03,min(.63*W,.7*H),0,true,.017*sin(t))
+ if(i===4)picture('palm',W*(1.22-.18*q),H*.83,0,H*.45,true,.025*sin(t))
+ if(i===7)for(const side of [-1,1])picture('pine',W*(side>0?1.1-.05*q:-.05-.07*q),H*.8,0,min(.62*H,W*.65),side>0)
+ g.restore()
+}
+const portraitSites=[
+ [[.2,.445,.55,.086],[.46,.466,.55,.085],[.765,.484,.558,.105]],
+ [[.201,.40,.53,.087],[.46,.45,.53,.18],[.824,.47,.54,.22]],
+ [[.194,.414,.54,.077],[.477,.45,.54,.2],[.78,.45,.54,.112]],
+ [[.19,.452,.55,.15],[.455,.48,.55,.235],[.789,.456,.55,.30]],
+ [[.18,.487,.586,.087],[.478,.49,.59,.11],[.762,.44,.58,.083]],
+ [[.21,.423,.5,.134],[.495,.46,.55,.15],[.768,.392,.515,.115]],
+ [[.184,.44,.56,.14],[.49,.48,.562,.199],[.773,.44,.56,.09]],
+ [[.196,.418,.553,.156],[.496,.47,.554,.22],[.785,.47,.556,.19]]
+]
+const mobilePaths=["../scenery-2027/tall0-ed362c669.webp", "../scenery-2027/tall1-636ac0646.webp", "../scenery-2027/tall2-c5466fed7.webp", "../scenery-2027/tall3-38c8eee68.webp", "../scenery-2027/tall4-5bd4cd214.webp", "../scenery-2027/tall5-ede8cf83a.webp", "../scenery-2027/tall6-e0946e77c.webp", "../scenery-2027/tall7-8ec426efe.webp"],vertical=[],loading=new Set()
+function warmPortrait(){
+ if(W/H>1.05)return
+ mobilePaths.forEach((src,i)=>{
+  if(vertical[i]||loading.has(i))return
+  loading.add(i)
+  const im=new Image();im.decoding='async';im.src=src
+  im.decode().then(()=>{vertical[i]=im;if(ready){const titleShowing=old===-2;old=-1;if(titleShowing)title();else render(T)}}).catch(()=>{}).finally(()=>loading.delete(i))
+ })
+}
+function narrowView(i,t,q,focus,a){
+ const w=W*(1.026+.055*q+.46*focus),h=max(1.025*H,min(1.85*H,w*a.height/a.width))
+ const x=(W-w)*(.29+.39*q+.27*focus)-point.x*.004*W
+ const y=(H-h)*.5-point.y*H*.006
+ g.save()
+ g.drawImage(a,x,y,w,h)
+ for(let j=0;j<3;j++){
+  const [u,v,b,f]=portraitSites[i][j],id=i*3+j
+  const X=x+w*u,Y=y+h*b,bh=h*(b-v),bw=w*f
+  rects[id]={x:X,y:Y,w:bw,h:bh}
+  if(hover===id)glow(X,Y-.5*bh,max(bw,bh)*.7,'#ffe99570')
+  if(i===7)glow(X,Y-bh*.34,bw*.56,'#ffbc502e')
+  if(i===6&&j===2)glow(X,Y-.68*bh,bw*.57,t>73?'#ffe19eaa':'#ffd77055')
  }
- if(i===1){
-  const s=(t-13)/8
-  picture('boat',W*(1.23-1.56*s)-point.x*24*U,H*.895+sin(t*2)*4*U,min(.335*W,.43*H),0,false,.024*sin(t*2.7))
+ const water=y+h*portraitSites[i][2][2]
+ if(i===1)for(const [u,v,b,c] of dust){
+  g.globalAlpha=pow(.5+.5*sin(t*(2+c)+34*u+20*v),4)*.6
+  g.fillStyle='#fff7ce';g.fillRect(W*u+cos(t+u*14)*5,water+(H-water)*v,2+W*.024*b,1)
  }
- localLife(i,t,q)
- if(i===2)picture('sakura',.06*W-.33*W*q,.065*H,min(.85*W,.81*H),0,true,.02*sin(1.6*t))
- if(i===7)for(let j=0;j<4;j++){
-   let depth=[.58,1.23,1.04,.83][j]
-   picture('pine',W*([.16,.04,1.3,1.44][j]-p*.4*depth)-point.x*25*U,H*(1.04-.5*depth),0,H*depth,!!(j%2))
- }
+ g.globalAlpha=1
+ traffic(i,t,q,water)
+ if(i===2)picture('sakura',W*(.04-.28*q),H*.07,.77*W,0,true,.025*sin(t))
+ if(i===7)for(const side of [-1,1])picture('pine',W*(side>0?1.1-.05*q:-.05-.07*q),H*.85,0,min(.5*H,W*.7),side>0)
+ g.restore()
 }
 
 // A keepsake of the stops that have actually been opened on this device.
@@ -2505,11 +2374,11 @@ function flakes(t){
 }
 function motion(t){
  const drop=ease(82.15,87.12,t),fly=ease(87.16,89.25,t),enter=ease(0,3.34,t)
- const s=min(W/592,H/510)*(1+.105*sin(1.57*t)+.16*cos(.73*t))
+ const s=min(W/670,H/630)*(1+.105*sin(1.57*t)+.16*cos(.73*t))
  const fill=max(W/1280,H/720)
  let scale=mix(s, min(1.87*fill,W/345),drop)
  let x=W*(.35+.094*sin(.707*t-1)+.057*sin(.426*t)-.61*(1-enter))
- let y=H*(.412+.067*sin(1.13*t)+.07*sin(t*.55+1)+.11*ease(66,69,t))
+ let y=H*((W/H<.98?.335:.26)+.049*sin(1.13*t)+.055*sin(t*.55+1))
  x+=W*ease(1.08,.48,W/H)*(.093-.036*sin(.707*t-1))
  x=mix(x,W*.5+19*fill-41*scale,drop)+W*.96*fly
  y=mix(y,H*.5+91.81*fill-15*scale,drop)-H*.55*fly
@@ -2603,30 +2472,7 @@ function footing(i,w,a){
  g.restore()
  function lineBoard(x,y,u,v,col,size){g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.strokeStyle=col;g.lineWidth=size;g.stroke()}
 }
-// Continue the terrain behind the two more distant landmarks.
-function ridge(i,x,y,w,drop){
- if(drop<1||i===2||i===0)return
- g.save();g.translate(x,y)
- const bw=w*.58+drop*.56
- g.scale(bw,drop+4)
- const colors=[null,['#688165','#395365'],null,['#c48a61','#994939'],['#ffbd73','#d46d40'],['#8a6d54','#4a4942'],['#65514c','#282538'],['#e5eeff','#657fa7']][i]
- const fill=g.createLinearGradient(0,0,0,1.12)
- fill.addColorStop(0,colors[0]);fill.addColorStop(.55,colors[1]);fill.addColorStop(1,colors[1]+'00')
- shape('M-1.68 1.16 Q-1.09 .75 -.88 .09 Q-.63 -.08 .08 -.046 Q.85 -.1 1 .31 Q1.22 .84 1.75 1.12Z',fill)
- if(i===4||i===7)shape('M-1.5 1 Q-.93 -.06 -.61 -.01 Q-.1 -.12 .68 .035 Q-.38 .1 -1.5 1',i===4?'#ffe396a0':'#fff8eab0')
- g.restore()
- if([1,5,6].includes(i)){
-  g.save()
-  for(let k=0;k<60;k++){
-   let [u,v,r]=dust[k]
-   const dx=(u-.5)*1.95
-   dot(x+dx*bw,y+drop*(.48*v+.24*dx*dx),min(drop*.25,bw*.14)*(.5+r),r<.25?colors[0]:colors[1])
-  }
-  g.restore()
- }
-}
-// Stage dimensions in CSS pixels. Reserve space before positioning the two
-// smaller landmarks. The hero and the post-office camera retain their paths.
+
 function stageBox(i,t){
  const portrait=W/H<.98
  const y=H*(portrait?.922:H<490?.89:.919)
@@ -2637,9 +2483,10 @@ function stageBox(i,t){
 }
 function layoutFolk(i,t){
  const {left,y,w:width,a}=stageBox(i,t)
- const hero=rects[3*i+2]
  let w=width
- if(hero&&hero.y>y-w*190/220-4)w=min(w,max(0,hero.x-hero.w/2-left-5))
+ for(const r of rects.slice(3*i,3*i+3)){
+  if(r)w=min(w,max(0,r.x-r.w/2-left-5,(y-r.y-4)*220/190))
+ }
  return {x:left+w/2,y,w,h:w*190/220,a:a*ease(10,38,w)}
 }
 function drawFolk(t){
@@ -2903,7 +2750,7 @@ function caption(t){
  g.save()
  let h=min(H*.113,W/(cn.length+1)*.73,112),left=max(23,W*.053)
  g.globalAlpha=a
- const labelY=t>4.6?max(min(135,H*.24),H*.219):H*.81
+ const labelY=t>4.6?max(min(135,H*.24),H*.204):H*.81
  if(W/H<.93&&t>4.6)h=min(h,W*.133)
  const v=g.createRadialGradient(0,labelY,2,0,labelY,max(h*5,W*.32))
  v.addColorStop(0,'#061830ab');v.addColorStop(1,'#06183000')
@@ -2964,11 +2811,11 @@ const init=Promise.all([document.fonts.load('48px LongCang','越过山海'),...O
   im.src=src
   try{await im.decode()}catch{im.src=src+'?retry=1';await im.decode()}
   images[key]=im
-})]).then(()=>{ready=true;render(T);cv.classList.add("ready")})
+})]).then(()=>{ready=true;render(T);cv.classList.add("ready");warmPortrait()})
 return {init,render,title,hud,get loaded(){return ready}}
 }
 
-const painter=window.createFlight({"folklondon": "../scenery-2027/folklondon-cccc583f8.webp", "folkdubai": "../scenery-2027/folkdubai-1e8d597da.webp", "folkny": "../scenery-2027/folkny-9c0b1e67e.webp", "folksydney": "../scenery-2027/folksydney-f119f8453.webp", "folkbeijing": "../scenery-2027/folkbeijing-e90ec4726.webp", "folkfuji": "../scenery-2027/folkfuji-9bf61629f.webp", "folkvillage": "../scenery-2027/folkvillage-25716ef47.webp", "folkparis": "../scenery-2027/folkparis-ec3d298be.webp", "palm": "../scenery-2027/palm-2a5c93cd5.webp", "sheetvillage": "../scenery-2027/sheetvillage-b70d9dcf1.webp", "boat": "../scenery-2027/boat-bd97889e9.webp", "plateparis": "../scenery-2027/plateparis-b98c0c1dd.webp", "sheetfuji": "../scenery-2027/sheetfuji-508ddb8b6.webp", "sheetlondon": "../scenery-2027/sheetlondon-a7d7fe0f4.webp", "platelondon": "../scenery-2027/platelondon-0f744aba3.webp", "sheetbeijing": "../scenery-2027/sheetbeijing-b1e649fec.webp", "sheetny": "../scenery-2027/sheetny-77a09a8e0.webp", "platedubai": "../scenery-2027/platedubai-a443ff4d9.webp", "platesydney": "../scenery-2027/platesydney-4c78d0ed0.webp", "platevillage": "../scenery-2027/platevillage-3026c7b67.webp", "sheetparis": "../scenery-2027/sheetparis-1244765ef.webp", "platefuji": "../scenery-2027/platefuji-4b425f166.webp", "sheetsydney": "../scenery-2027/sheetsydney-8a278eabd.webp", "cloud": "../scenery-2027/cloud-5a6e08e6d.webp", "platebeijing": "../scenery-2027/platebeijing-40fa6cd5a.webp", "plateny": "../scenery-2027/plateny-ad84dbf73.webp", "bus": "../scenery-2027/bus-f3fff3a7e.webp", "sakura": "../scenery-2027/sakura-887285746.webp", "taxi": "../scenery-2027/taxi-dd63a721e.webp", "pine": "../scenery-2027/pine-bfde4ea74.webp", "sheetdubai": "../scenery-2027/sheetdubai-b974949f3.webp"})
+const painter=window.createFlight({"pan0": "../scenery-2027/sceneArt0-d902e96b9.webp", "pan1": "../scenery-2027/sceneArt1-2fb485e13.webp", "pan2": "../scenery-2027/sceneArt2-a6ae16dd3.webp", "pan3": "../scenery-2027/sceneArt3-c80a19be5.webp", "pan4": "../scenery-2027/sceneArt4-3060f49b8.webp", "pan5": "../scenery-2027/sceneArt5-3616825c6.webp", "pan6": "../scenery-2027/sceneArt6-1814d4742.webp", "pan7": "../scenery-2027/sceneArt7-2413a6eb9.webp", "folklondon": "../scenery-2027/folklondon-cccc583f8.webp", "folkdubai": "../scenery-2027/folkdubai-1e8d597da.webp", "folkny": "../scenery-2027/folkny-9c0b1e67e.webp", "folksydney": "../scenery-2027/folksydney-f119f8453.webp", "folkbeijing": "../scenery-2027/folkbeijing-e90ec4726.webp", "folkfuji": "../scenery-2027/folkfuji-9bf61629f.webp", "folkvillage": "../scenery-2027/folkvillage-25716ef47.webp", "folkparis": "../scenery-2027/folkparis-ec3d298be.webp", "palm": "../scenery-2027/palm-2a5c93cd5.webp", "sheetvillage": "../scenery-2027/sheetvillage-b70d9dcf1.webp", "boat": "../scenery-2027/boat-bd97889e9.webp", "plateparis": "../scenery-2027/plateparis-b98c0c1dd.webp", "sheetfuji": "../scenery-2027/sheetfuji-508ddb8b6.webp", "sheetlondon": "../scenery-2027/sheetlondon-a7d7fe0f4.webp", "platelondon": "../scenery-2027/platelondon-0f744aba3.webp", "sheetbeijing": "../scenery-2027/sheetbeijing-b1e649fec.webp", "sheetny": "../scenery-2027/sheetny-77a09a8e0.webp", "platedubai": "../scenery-2027/platedubai-a443ff4d9.webp", "platesydney": "../scenery-2027/platesydney-4c78d0ed0.webp", "platevillage": "../scenery-2027/platevillage-3026c7b67.webp", "sheetparis": "../scenery-2027/sheetparis-1244765ef.webp", "platefuji": "../scenery-2027/platefuji-4b425f166.webp", "sheetsydney": "../scenery-2027/sheetsydney-8a278eabd.webp", "cloud": "../scenery-2027/cloud-5a6e08e6d.webp", "platebeijing": "../scenery-2027/platebeijing-40fa6cd5a.webp", "plateny": "../scenery-2027/plateny-ad84dbf73.webp", "bus": "../scenery-2027/bus-f3fff3a7e.webp", "sakura": "../scenery-2027/sakura-887285746.webp", "taxi": "../scenery-2027/taxi-dd63a721e.webp", "pine": "../scenery-2027/pine-bfde4ea74.webp", "sheetdubai": "../scenery-2027/sheetdubai-b974949f3.webp"})
 watch.disabled=true
  const startLabel=watch.textContent
  watch.textContent='正在展开画卷…'
