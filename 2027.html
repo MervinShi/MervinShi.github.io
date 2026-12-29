@@ -2101,13 +2101,39 @@ const portraitSites=[
  [[.196,.418,.553,.156],[.496,.47,.554,.22],[.785,.47,.556,.19]]
 ]
 const mobilePaths=["./scenery-2027/tall0-ed362c669.webp", "./scenery-2027/tall1-636ac0646.webp", "./scenery-2027/tall2-c5466fed7.webp", "./scenery-2027/tall3-38c8eee68.webp", "./scenery-2027/tall4-5bd4cd214.webp", "./scenery-2027/tall5-ede8cf83a.webp", "./scenery-2027/tall6-e0946e77c.webp", "./scenery-2027/tall7-8ec426efe.webp"],vertical=[]
-// Primary plates must be ready at first paint. Only decode the other format on rotation.
-const artPending=new Map()
+// A small local preview of the existing illustrations keeps seeks and rotation instant on slow links.
+// Always fetch the original art for the current stop and for the postcard/album bitmap.
+const upgrades=new Map(),sketches=new WeakSet()
+let orientedFor=null,orientRequest=0,flightQueue=[],workers=0,previewReady=false,lastStop=-1
+function getSlot(key){
+ const tall=key.startsWith('tall')
+ return tall?[vertical,Number(key.slice(4))]:[images,key]
+}
+async function preloadInk(){
+ const limit=new AbortController(),expiry=setTimeout(()=>limit.abort(),8500)
+ try{
+  const reply=await fetch('./scenery-2027/first-flight-d420539fc.json',{signal:limit.signal,priority:'high'})
+  if(!reply.ok)throw Error('artwork')
+  const res=await reply.json()
+  const required=[...Object.keys(sources).filter(k=>!(/^(plate|sheet)/.test(k))),...mobilePaths.map((_,i)=>'tall'+i)]
+  const buffer=await Promise.all(required.map(async key=>{
+   const low=new Image();low.decoding='async'
+   if(typeof res[key]!=='string'||!res[key].startsWith('data:image/webp;base64,'))throw Error('preview')
+   low.src=res[key];await low.decode()
+   return [key,low]
+  }))
+  for(const [key,low] of buffer){
+   const [box,id]=getSlot(key)
+   if(!box[id]){box[id]=low;sketches.add(low)}
+  }
+  previewReady=true
+ }finally{clearTimeout(expiry)}
+}
 function requestArt(key){
- const tall=key.startsWith('tall'),slot=tall?vertical:images,id=tall?Number(key.slice(4)):key
- if(slot[id])return Promise.resolve(slot[id])
- if(artPending.has(key))return artPending.get(key)
- const src=tall?mobilePaths[id]:sources[key]
+ const [slot,id]=getSlot(key),existing=slot[id]
+ if(existing&&!sketches.has(existing))return Promise.resolve(existing)
+ if(upgrades.has(key))return upgrades.get(key)
+ const src=slot===vertical?mobilePaths[id]:sources[key]
  const task=(async()=>{
   const im=new Image();im.decoding='async'
   im.src=src
@@ -2115,18 +2141,43 @@ function requestArt(key){
    if(src.startsWith('data:'))throw err
    im.src=src+'?retry=1';await im.decode()
   }
-  slot[id]=im
+  const replacing=sketches.has(slot[id]);slot[id]=im
+  if(ready&&replacing){
+   if(/^(tall|pan)/.test(key))airspace=null
+   if(old===-2&&/^(tall0|pan0|cloud|taxi)$/.test(key)){old=-1;title()}
+   else if(old>=0&&(!active||track.paused)){old=-1;render(T)}
+  }
   return im
- })().finally(()=>artPending.delete(key))
- artPending.set(key,task)
+ })().finally(()=>upgrades.delete(key))
+ upgrades.set(key,task)
  return task
 }
 function bookArt(i){
  const k=scenes[i][0]
- return Promise.all(['plate'+k,'sheet'+k].map(requestArt))
+ return Promise.all(['plate'+k,'sheet'+k,'folk'+k].map(requestArt))
 }
-let orientedFor=null,orientRequest=0
+function inkWorker(){
+ while(flightQueue.length&&workers<2){
+  const key=flightQueue.shift(),[slot,id]=getSlot(key)
+  if(!sketches.has(slot[id])||upgrades.has(key))continue
+  ++workers
+  requestArt(key).catch(()=>{}).finally(()=>{--workers;inkWorker()})
+ }
+}
+function planJourney(t,force=false){
+ if(!previewReady)return
+ const i=max(0,scenes.findLastIndex(a=>a[1]<=t+1.3)),narrow=W/H<=1.05
+ if(!force&&lastStop===i&&orientedFor===narrow)return
+ orientedFor=narrow;lastStop=i
+ const groups=[['cloud','taxi'],['boat'],['sakura'],[],['palm'],['quai'],['bus'],['pine']]
+ const batch=j=>[(narrow?'tall':'pan')+j,'folk'+scenes[j][0],...groups[j]]
+ const prev=i>0&&t<scenes[i][1]+1.2?batch(i-1):[]
+ flightQueue=[...batch(i),...prev]
+ for(let k=1;k<8;k++)flightQueue.push(...batch((i+k)%8))
+ inkWorker()
+}
 function warmPortrait(){
+ if(previewReady){planJourney(T,true);return Promise.resolve()}
  const narrow=W/H<=1.05
  if(orientedFor===narrow){++orientRequest;return Promise.resolve()}
  const token=++orientRequest
@@ -2863,10 +2914,11 @@ async function folkCard(i){
  modal.querySelector('.allStamps').onclick=overview
  modal.querySelector('.keep').onclick=()=>modal.close()
  speakWish(i)
- const cv=modal.querySelector('canvas'),c=cv.getContext('2d'),im=images['folk'+key],download=modal.querySelector('.saveStamp')
+ const cv=modal.querySelector('canvas'),c=cv.getContext('2d'),download=modal.querySelector('.saveStamp')
  c.fillStyle='#fff0d3';c.fillRect(0,0,1200,930)
  c.font='38px Ink';c.fillStyle='#72412b';c.fillText('正在展开画片…',464,469)
  try{await bookArt(i)}catch{libraryFailed(download,()=>folkCard(i));return}
+ const im=images['folk'+key]
  if(!cv.isConnected||!modal.open)return
  c.fillStyle='#fff0d3';c.fillRect(0,0,1200,930)
  c.save();c.beginPath();c.rect(24,24,1152,656);c.clip()
@@ -2927,6 +2979,7 @@ function title(){
 }
 function render(t){
  T=t;if(!ready)return
+ planJourney(t)
  const moving=abs(point.dx-point.x)+abs(point.dy-point.y)>.001
  if(old===t&&!moving)return
  point.x+=.073*(point.dx-point.x);point.y+=.073*(point.dy-point.y);old=t
@@ -2949,11 +3002,16 @@ function render(t){
 }
 const init=Promise.all([
  document.fonts.load('48px LongCang','越过山海').catch(()=>{}),
- warmPortrait(),
- ...Object.keys(sources).filter(k=>!(/^(pan|plate|sheet)/.test(k))).map(requestArt)
-]).then(async()=>{
- if(orientedFor!==(W/H<=1.05))await warmPortrait()
- ready=true;render(T);cv.classList.add("ready")
+ (async()=>{
+   // Fetch the first full-size background concurrently. Any preview failure uses the original preload.
+   requestArt((W/H<=1.05?'tall':'pan')+'0').catch(()=>{})
+   try{await preloadInk()}catch{
+    await Promise.all([warmPortrait(),...Object.keys(sources).filter(k=>!(/^(pan|plate|sheet)/.test(k))).map(requestArt)])
+    if(orientedFor!==(W/H<=1.05))await warmPortrait()
+   }
+ })()
+]).then(()=>{
+ ready=true;render(T);cv.classList.add('ready')
 })
 return {init,render,title,hud,get loaded(){return ready}}
 }
