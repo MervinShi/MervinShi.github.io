@@ -3543,7 +3543,9 @@ function signPrint(ctx,x,y,width,ink='#162e51'){
   lot.onclick=()=>reveal(!Post.lots[d.draw])
   end.querySelector('.source').textContent=(d.source||'邮局来信')+' · 分享含昵称与已抽的签，不含私人故事'
   share.onclick=async()=>{
-   const url=Post.share(d)
+   const shared=new URL(Post.share(d),location.href)
+   shared.searchParams.set('via','share')
+   const url=shared.href
    try{await navigator.clipboard.writeText(url);toast('祝福链接已复制')}catch{prompt('复制祝福链接',url)}
   }
  }
