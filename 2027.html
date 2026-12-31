@@ -696,7 +696,7 @@ body[data-mood=finale]::before,body[data-mood=cover]::before{background-image:ur
 </style><body><script src="./postoffice/mail.js?v=108a"></script><div id="arrival"><canvas id="postCanvas" aria-label="越过山海 · 绘梦"></canvas><audio id="arrivalScore" hidden muted playsinline webkit-playsinline preload="auto" aria-label="幸会 2027，越过山海" src="./scenery-2027/flight-0f62145e8.m4a"></audio><button class="watch" hidden onclick="beginDream()">开启旅程　♫</button><div id="meter"><button id="shuttle" type="button" aria-label="暂停"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"></path><path class="play" d="M3 1 15 8 3 15z"></path></svg></button><div class="strip"><i></i><input type="range" id="scrub" min="0" max="89.88" step=".04" value="0" aria-label="飞行进度"><output for="scrub" aria-live="off"></output></div><span id="timer">0:00</span><button type="button" id="lmInfo" aria-label="地标说明与选段" aria-haspopup="dialog" aria-controls="landmarkNotes" title="地标说明与选段"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M9 9h1v5h1m-1-8v.3"/></svg></button></div>
 </div><div id="glaze"></div><canvas id="sky" aria-hidden="true"></canvas>
 <header><button class="brand" onclick="startPost(true)" aria-label="幸会 2027，重播投信"><svg viewBox="0 0 32 32" aria-hidden="true"><g id="ice"><path d="M16 1v30m-4-26 4 4 4-4m-8 22 4-4 4 4M14 4l2-3 2 3M14 28l2 3 2-3"/></g><use href="#ice" transform="rotate(60 16 16)"/><use href="#ice" transform="rotate(120 16 16)"/><circle cx="16" cy="16" r="5"/></svg>幸会 <i>2027</i></button><nav id="tools"></nav></header>
-<main></main><audio id="music" loop></audio><dialog onclick="this.close()"></dialog><dialog id="letterExport" aria-label="保存新年贺信">
+<main></main><audio id="music" loop></audio><dialog onclick="this.close()"></dialog><dialog id="reply" aria-label="给 Mervin 回信"></dialog><dialog id="letterExport" aria-label="保存新年贺信">
  <div class="printTitle">保存新年贺信<button autofocus aria-label="关闭图片预览" onclick="this.closest('dialog').close()">×</button></div>
  <div class="printView"></div>
  <div role="status"></div>
@@ -892,7 +892,144 @@ function drawSignature(canvas,time){
  g.restore();return point
 }
 
-function replyButton(){return ''}
+// Replies go only to the site owner. No card payload, passphrase, URL fragment, or draft is submitted.
+const replyEndpoint='https://formsubmit.co/ajax/mervinshi66@gmail.com'
+function replyButton(){
+ return '<button class="ghost replyBtn" onclick="openReply()">'+icon+'给 Mervin 回信</button>'
+}
+let replyData={name:'',text:'',photos:[],status:'idle',note:''}
+function resetReply(){
+ if(replyData.status==='sending')return
+ for(const photo of replyData.photos)URL.revokeObjectURL(photo.url)
+ replyData={name:'',text:'',photos:[],status:'idle',note:''}
+}
+function openReply(){
+ const modal=$('#reply'),r=replyData
+ if(playingVoice)$('.extras audio')?.pause()
+ if(modal.open)return
+ if(r.status==='sent'){showReceipt(modal);modal.showModal();return}
+ if(!/^https?:$/.test(location.protocol)){
+  modal.innerHTML='<div class="sentCard"><h2>给 Mervin 回信</h2><p>这封信保存在本机。请在新页面写回信，原信和照片不会随链接上传。</p><a class="cta" href="https://mervinshi.cn/2027.html#reply" target="_blank" rel="noopener noreferrer">去新年邮局回信</a><button class="later" type="button">返回</button></div>'
+  modal.querySelector('button').onclick=()=>modal.close()
+  modal.showModal();return
+ }
+ modal.innerHTML=`<form id="returnLetter" autocomplete="off">
+  <div class="returnTop"><small>RETURN POST &nbsp; · &nbsp; 2027</small><button type="button" class="closeReply" aria-label="关闭回信">×</button></div>
+  <h2 id="replyHead">给 Mervin 回信</h2>
+  <label class="senderLine">落款<input name="nickname" aria-label="你的名字或昵称" required maxlength="40" placeholder="你的名字或昵称"></label>
+  <label class="messageField"><span>想说的话</span><textarea name="words" aria-label="想说的话" maxlength="3000" placeholder="见字如面，想和你说……"></textarea></label>
+  <div class="photoStrip"></div>
+  <div class="addLine"><button type="button" class="addPhoto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9.5" r="1.65"/><path d="m4 18 5-5 3 3 4-5 5 6"/></svg>附上照片</button><span id="photoCount"></span></div>
+  <input type="file" name="pictures" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple hidden>
+  <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+  <p class="postPrivacy">点「寄出回信」后，FormSubmit 会将你的署名、留言和所选照片转发至 Mervin 的邮箱。文字保留 30 天，照片不归档。</p>
+  <div role="status" aria-live="polite" class="replyStatus"></div>
+  <div class="returnBottom"><button type="button" class="later">稍后再写</button><button class="cta" type="submit">寄出回信 ${icon}</button></div>
+ </form>`
+ const form=$('#returnLetter'),els=form.elements,send=form.querySelector('[type=submit]'),input=els.pictures,strip=form.querySelector('.photoStrip')
+ els.nickname.value=r.name||(location.hash.startsWith('#gift=')||location.hash.startsWith('#mine-')?String(d.to||'').slice(0,40):'')
+ els.words.value=r.text
+ function remember(){r.name=els.nickname.value;r.text=els.words.value}
+ function dismiss(){if(!busy()){remember();modal.close()}}
+ function busy(){return ['sending','processing'].includes(r.status)}
+ function refresh(){
+  const waiting=busy()
+  for(const el of els)el.disabled=waiting
+  send.disabled=waiting
+  send.innerHTML=r.status==='sending'?'正在寄出…':r.status==='processing'?'处理照片中…':'寄出回信 '+icon
+  form.setAttribute('aria-busy',String(waiting))
+  form.querySelector('.replyStatus').textContent=r.note
+  form.querySelector('.addPhoto').disabled=waiting||r.photos.length>=4
+  $('#photoCount').textContent=r.photos.length+' / 4 张 · 自动压缩'
+  strip.replaceChildren()
+  r.photos.forEach((pic,i)=>{
+   const node=document.createElement('div'),im=new Image(),remove=document.createElement('button')
+   im.alt='照片 '+(i+1);im.src=pic.url;node.append(im)
+   remove.type='button';remove.disabled=waiting;remove.textContent='×';remove.setAttribute('aria-label','移除照片 '+(i+1))
+   remove.onclick=()=>{URL.revokeObjectURL(pic.url);r.photos.splice(i,1);r.note='';refresh()}
+   node.append(remove);strip.append(node)
+  })
+ }
+ form.oninput=()=>{remember()}
+ modal.oncancel=e=>{e.preventDefault();dismiss()}
+ modal.onclose=()=>{modal.oncancel=null}
+ form.querySelector('.closeReply').onclick=form.querySelector('.later').onclick=dismiss
+ form.querySelector('.addPhoto').onclick=()=>input.click()
+ input.onchange=async()=>{
+  const batch=Array.from(input.files);input.value=''
+  if(!batch.length||busy())return
+  if(batch.length+r.photos.length>4){r.note='最多可以附 4 张照片，请重新选择。';refresh();return}
+  r.status='processing';r.note='';refresh()
+  const pending=[]
+  try{
+   for(const image of batch){
+    if(!/^image\/(jpeg|png|webp|hei[cf])$/i.test(image.type)||image.size>25*1024*1024)throw Error('请选择 25 MB 以内的 JPG、PNG 或手机照片。')
+    const blob=await shrinkPhoto(image)
+    if(!blob||blob.size>2100000)throw Error('这张照片压缩后仍偏大，请换一张。')
+    pending.push(blob)
+   }
+   for(const blob of pending)r.photos.push({blob,url:URL.createObjectURL(blob)})
+  }catch(e){r.note=e.message.startsWith('请选择')||e.message.startsWith('这张')?e.message:'这组照片未添加。浏览器无法读取，请换成 JPG 或 PNG。'}
+  finally{r.status='idle';refresh()}
+ }
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  if(busy()||r.status==='sent'||els.website.value)return
+  remember()
+  if(!r.name.trim()){r.note='留个名字，好让我知道你是谁。';refresh();els.nickname.focus();return}
+  if(!r.text.trim()&&!r.photos.length){r.note='写几句话，或附上一张照片。';refresh();els.words.focus();return}
+  const letter=new FormData()
+  letter.append('_subject','幸会 2027 · 收到一封新年回信')
+  letter.append('_template','table')
+  letter.append('_url',location.origin+location.pathname)
+  letter.append('name',r.name.trim())
+  letter.append('message',r.text.trim()||'送给你一张照片。')
+  r.photos.forEach((pic,i)=>letter.append(i?'attachment'+(i+1):'attachment',pic.blob,'snow-'+(i+1)+'.jpg'))
+  r.status='sending';r.note='';refresh()
+  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),45000)
+  try{
+   const res=await fetch(replyEndpoint,{method:'POST',body:letter,headers:{Accept:'application/json'},credentials:'omit',referrerPolicy:'origin',signal:ctrl.signal})
+   const receipt=await res.json()
+   if(!res.ok||!(receipt.success===true||receipt.success==='true')||/activat/i.test(receipt.message||'')){
+    r.note=/web server/i.test(receipt.message||'')?'浏览器拦截了网站来源，请在系统浏览器中打开贺卡再试。':/activat/i.test(receipt.message||'')?'邮箱还未启用，回信没有寄出。请先联系 Mervin。':'邮局暂时没有接收，请稍后再试。内容已保留在本页。'
+    r.status='idle';refresh();return
+   }
+   r.status='sent'
+   for(const pic of r.photos)URL.revokeObjectURL(pic.url)
+   r.photos=[];r.text='';r.name=''
+   showReceipt(modal)
+   modal.querySelector('button').focus()
+  }catch{
+   r.note='没能确认寄出。内容还在本页，请检查网络或先联系 Mervin，避免重复发送。';r.status='idle';refresh()
+  }finally{clearTimeout(timeout)}
+ }
+ modal.setAttribute('aria-labelledby','replyHead');modal.removeAttribute('aria-label')
+ refresh();modal.showModal()
+}
+async function shrinkPhoto(file){
+ let bitmap
+ try{bitmap=await createImageBitmap(file,{imageOrientation:'from-image'})}
+ catch{
+  const url=URL.createObjectURL(file)
+  try{bitmap=new Image();bitmap.src=url;await bitmap.decode()}finally{URL.revokeObjectURL(url)}
+ }
+ try{
+  const c=document.createElement('canvas'),g=c.getContext('2d',{alpha:false})
+  const ratio=Math.min(1,1650/Math.max(bitmap.width,bitmap.height))
+  c.width=Math.max(1,Math.round(bitmap.width*ratio));c.height=Math.max(1,Math.round(bitmap.height*ratio))
+  g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bitmap,0,0,c.width,c.height)
+  const toJpg=q=>new Promise(resolve=>c.toBlob(resolve,'image/jpeg',q))
+  let blob=await toJpg(.86)
+  if(blob&&blob.size>2100000)blob=await toJpg(.64)
+  return blob
+ }finally{bitmap.close?.()}
+}
+
+function showReceipt(modal){
+ modal.oncancel=null;modal.removeAttribute('aria-labelledby');modal.setAttribute('aria-label','回信已交给邮局')
+ modal.innerHTML='<div class="sentCard"><div class="stamp">✧</div><h2>回信已交给邮局</h2><p>转发服务已接收，正在寄往 Mervin 的邮箱。</p><button class="cta" type="button">回到贺卡</button></div>'
+ modal.querySelector('button').onclick=()=>modal.close()
+}
 let writing=0,stopWriting=null,sequence=0
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
 const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 17 7M7 17c-3-7 8-14 14-14-1 5-2 8-5 11l-5 1 2 1q-3 2-6 1Z"/></svg>'
@@ -3199,6 +3336,7 @@ notes.addEventListener('close',()=>{
 })
 
 startPost(false)
+if(location.hash==='#reply'){skipPost();openReply()}
 
 })();
 </script><style>
