@@ -64,6 +64,19 @@ const Post=(()=>{
  }
  const share=c=>new URL('letter.html#gift='+(c.i??0)+'-'+encodeURIComponent(c.to)+(lots[c.draw]?'&lot='+c.draw:'')+(c.movie?'&scene=cloud':''),location.href).href
  function read(){
+  // An older HTML shell can outlive its JS in a webview cache. Re-open the
+  // same fragment on the current document at most once, never a public share.
+  if(typeof document!=='undefined'&&location.pathname.endsWith('/letter.html')&&
+     !document.documentElement.hasAttribute('data-mail-reader')&&/^#gift=[0-7]-/.test(location.hash)){
+   const fresh=new URL(location.href)
+   if(fresh.searchParams.get('via')!=='share'&&!fresh.searchParams.has('original')&&
+      !/[&?](lot=|scene=cloud)/.test(location.hash)&&fresh.searchParams.get('v')!=='letter27r2'){
+    fresh.searchParams.set('v','letter27r2')
+    location.replace(fresh.href)
+    return {to:'正在重新取信…'}
+   }
+  }
+
   try{
    const gift=location.hash.match(/^#gift=([0-7])-([^&]+)(?:&lot=(\d{1,3}))?(&scene=cloud)?$/)
    if(gift){
