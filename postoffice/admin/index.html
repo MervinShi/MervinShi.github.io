@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<title>幸会 · 邮局管理</title>
+<style>
+@font-face{font-family:Ink;src:url(../asset0.woff2)}
+@font-face{font-family:Hand;src:url(../asset1.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#061936;color:#fff1d3;font:17px/1.6 Ink,serif}
+body:before{content:'';position:fixed;inset:0;background:linear-gradient(#02142c44,#02142c94),url(../asset11.webp) center/cover;z-index:-1}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:22px 5vw}a{color:inherit;text-decoration:none}header i{color:#f8cd88;font:italic 18px Georgia}
+main{width:min(92vw,870px);margin:5vh auto 50px}h1{text-align:center;font:normal 54px Hand,Ink;margin:0 0 26px;text-shadow:0 2px 20px #000}
+section,form{padding:clamp(28px,4vw,38px);background:#fff0d2 url(../asset4.webp) center/100% 100%;border-radius:6px;color:#492f20;box-shadow:0 20px 48px #02152c66;outline:1px solid #b58854;outline-offset:-10px}
+form{max-width:430px;margin:7vh auto}h2{font:normal 30px Hand,Ink;color:#852d23;margin:0 0 12px}small,p{font-size:15px}button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:40px;background:#852d23;color:#fff3d0;padding:9px 22px}button:disabled{opacity:.55}input:not([type=checkbox]){max-width:100%;padding:6px;background:#fff9ee;border:1px solid #d7b680;border-radius:4px;color:#402117}
+input[type=checkbox]{accent-color:#912e1c;width:18px;height:18px;vertical-align:middle}form input,form button{display:block;width:100%;margin:14px 0}
+[hidden]{display:none!important}.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-block:1px solid #bf8b575e;padding:20px 0;margin:18px 0}.numbers b{display:block;font:34px Georgia;color:#852d23}
+#state{text-align:center;min-height:24px;margin-top:16px;color:#fff3cb;background:#061936bb;border-radius:12px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px;white-space:nowrap}td,th{padding:7px;border-bottom:1px solid #b1835450}td:first-child,th:first-child{text-align:left}
+.scroll{overflow:auto}#exit,#refresh{background:transparent;color:inherit;border:1px solid currentColor;padding:5px 14px}
+@media(max-width:600px){.numbers{grid-template-columns:1fr 1fr}h1{font-size:40px}body:before{background-image:linear-gradient(#02142c44,#02142c94),url(../asset12.webp)}}
+</style>
+<header><a href="../">✧ 幸会 <i>2027</i>　新年邮局</a><button id="exit" hidden>退出管理</button></header>
+<main><h1>邮局管理</h1>
+<form id="login"><h2>站长亲启</h2><p id="hint"></p><label>管理密钥<input id="key" type="password" autocomplete="current-password" required></label><button>进入后台</button><small>这里使用独立的管理密钥，请勿输入 DeepSeek API Key。</small></form>
+<section id="panel" hidden>
+<nav><h2 id="today">今日投递</h2><button id="refresh">刷新</button></nav>
+<div class="numbers"><div>页面打开<b></b></div><div>贺信生成<b></b></div><div>AI 成功<b></b></div><div>AI 失败<b></b></div></div>
+<h2>写信设置</h2><p id="model"></p>
+<div class="row"><label><input type="checkbox" id="enable"> 开放 AI 辅助</label><label>每日调用上限 <input id="quota" type="number" min="0" max="500" required style="width:86px"> 次</label><button id="save">保存设置</button></div>
+<p id="usage"></p><p>北京时间零点重置。失败的调用也会占用额度。关闭或额度用尽时，访客仍可使用本地文案。</p>
+<h2>近期记录 · 最多 14 天</h2>
+<div class="scroll"><table><thead><tr><th>日期</th><th>打开</th><th>生成</th><th>调用</th><th>成功</th><th>失败</th><th>输入 / 输出 Token</th></tr></thead><tbody></tbody></table></div>
+<p>统计按次数计算，未去重。这里不展示访客姓名、故事或信件正文。</p>
+</section><div role="status" id="state"></div></main>
+<script src="../service.js"></script>
+<script>
+const $=q=>document.querySelector(q),api=window.postService
+let token='',timeout
+const note=s=>$('#state').textContent=s
+$('#hint').textContent=location.hostname==='127.0.0.1'?'本机预览 · 数据与线上分开':api?'仅限邮局管理员':'云端服务尚未连接，请使用本机管理页。'
+$('#login button').disabled=!api
+function logout(){
+ token='';clearTimeout(timeout);$('#panel').hidden=$('#exit').hidden=true;$('#login').hidden=false;$('#key').value='';$('tbody').replaceChildren();note('')
+}
+async function call(settings){
+ const res=await fetch(api+'/admin',{headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},method:settings?'POST':'GET',body:settings?JSON.stringify(settings):undefined,credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(10000)})
+ if(!res.ok)throw Error(res.status===401?'管理密钥无效':'无法读取或保存，请检查服务状态和额度。')
+ return res.json()
+}
+async function sync(settings){
+ try{
+ if(settings)await call(settings)
+ const d=await call()
+ if(!token)return
+ const t=d.days.find(r=>r.day===d.day)||{}
+ $('#panel').hidden=$('#exit').hidden=false;$('#login').hidden=true
+ $('#today').textContent='今日投递 · '+d.day
+ document.querySelectorAll('.numbers b').forEach((el,i)=>el.textContent=[t.views,t.letters,t.success,t.failed][i]||0)
+ $('#enable').checked=d.ready&&!!d.settings.enabled;$('#enable').disabled=!d.ready
+ $('#quota').value=d.settings.quota
+ $('#model').textContent=d.ready?'DeepSeek · '+d.model+' · 已配置':'尚未配置 DeepSeek 密钥，使用本地文案。'
+ $('#usage').textContent='今日已用 '+(t.calls||0)+' 次，剩余 '+Math.max(0,d.settings.quota-(t.calls||0))+' 次。'
+ $('tbody').replaceChildren()
+ for(const r of d.days){
+ const row=$('tbody').insertRow()
+ for(const value of [r.day,r.views,r.letters,r.calls,r.success,r.failed,r.input+' / '+r.output])row.insertCell().textContent=value
+ }
+ note(settings?'已保存':'');clearTimeout(timeout);timeout=setTimeout(logout,900000)
+ }catch(e){note(e.message)}
+}
+$('#login').onsubmit=e=>{e.preventDefault();token=$('#key').value.trim();$('#key').value='';sync()}
+$('#exit').onclick=logout;$('#refresh').onclick=()=>sync()
+$('#save').onclick=()=>{if($('#quota').reportValidity())sync({enabled:$('#enable').checked,quota:Number($('#quota').value)})}
+addEventListener('pagehide',logout)
+</script></html>

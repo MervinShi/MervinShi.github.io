@@ -778,7 +778,7 @@ html[data-village="cloud"] body[data-mood]::before,html[data-village="cloud"] bo
 body[data-mood=finale]::before,body[data-mood=cover]::before{background-image:url('../scenery-2027/winterRef-b789c36cb.webp')!important;background-size:100% 100%!important;background-position:50% 50%!important;transform:none!important}
 @media(max-aspect-ratio:6/5){body[data-mood=finale]::before,body[data-mood=cover]::before{background-image:url('../scenery-2027/bigger-33cd3f075.webp')!important;background-size:cover!important}}
 #stampBook canvas.postmark[height="1230"]{max-height:40dvh}
-</style><body><script src="./mail.js?v=scene1"></script><div id="arrival" hidden><video id="scenic" playsinline webkit-playsinline preload="none" aria-label="云程实景飞行" src="../flight-2027-atlas.mp4?v=0ac78bd222"></video><canvas id="postCanvas" aria-label="越过山海 · 绘梦"></canvas><audio id="arrivalScore" hidden playsinline webkit-playsinline preload="none" aria-label="幸会 2027，越过山海" src="../scenery-2027/flight-0f62145e8.m4a"></audio><button class="watch" hidden onclick="beginDream()">开启旅程　♫</button><div id="meter"><button id="shuttle" type="button" aria-label="暂停"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"></path><path class="play" d="M3 1 15 8 3 15z"></path></svg></button><div class="strip"><i></i><input type="range" id="scrub" min="0" max="89.88" step=".04" value="0" aria-label="飞行进度"><output for="scrub" aria-live="off"></output></div><span id="timer">0:00</span><button type="button" id="lmInfo" aria-label="地标说明与选段" aria-haspopup="dialog" aria-controls="landmarkNotes" title="地标说明与选段"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M9 9h1v5h1m-1-8v.3"/></svg></button></div>
+</style><body><script src="./service.js"></script><script src="./mail.js?v=scene1"></script><div id="arrival" hidden><video id="scenic" playsinline webkit-playsinline preload="none" aria-label="云程实景飞行" src="../flight-2027-atlas.mp4?v=0ac78bd222"></video><canvas id="postCanvas" aria-label="越过山海 · 绘梦"></canvas><audio id="arrivalScore" hidden playsinline webkit-playsinline preload="none" aria-label="幸会 2027，越过山海" src="../scenery-2027/flight-0f62145e8.m4a"></audio><button class="watch" hidden onclick="beginDream()">开启旅程　♫</button><div id="meter"><button id="shuttle" type="button" aria-label="暂停"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"></path><path class="play" d="M3 1 15 8 3 15z"></path></svg></button><div class="strip"><i></i><input type="range" id="scrub" min="0" max="89.88" step=".04" value="0" aria-label="飞行进度"><output for="scrub" aria-live="off"></output></div><span id="timer">0:00</span><button type="button" id="lmInfo" aria-label="地标说明与选段" aria-haspopup="dialog" aria-controls="landmarkNotes" title="地标说明与选段"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M9 9h1v5h1m-1-8v.3"/></svg></button></div>
 </div><div id="glaze"></div><canvas id="sky" aria-hidden="true"></canvas>
 <header><button class="brand" onclick="location.href='./'" aria-label="幸会 2027"><svg viewBox="0 0 32 32" aria-hidden="true"><g id="ice"><path d="M16 1v30m-4-26 4 4 4-4m-8 22 4-4 4 4M14 4l2-3 2 3M14 28l2 3 2-3"/></g><use href="#ice" transform="rotate(60 16 16)"/><use href="#ice" transform="rotate(120 16 16)"/><circle cx="16" cy="16" r="5"/></svg>幸会 <i>2027</i></button><nav id="tools"><a href="../2027.html">查收原版来信 ↗</a></nav></header>
 <main>
@@ -806,10 +806,10 @@ body[data-mood=finale]::before,body[data-mood=cover]::before{background-image:ur
 <div class="step" hidden>
 <h2>给明天的你</h2><p>想在信里，读到怎样的祝福？</p>
 <div class="choices"></div>
-<label id="consent" hidden><input type="checkbox" name="ai"> 将故事、关键词、心愿和心境发送给模型辅助写信</label>
+<label id="consent" hidden><input type="checkbox" name="ai"> 同意将故事、关键词、心愿和心境发送给 DeepSeek 辅助写信。请勿填写敏感信息。</label>
 </div>
 <div class="actions"><button type="button" id="back">上一步</button><button id="next">下一步</button></div>
-<p id="notice" role="status">在此设备生成，个人回答不会随分享链接发出。</p>
+<p id="notice" role="status">默认在本机生成。分享链接不含你的私人回答。</p>
 </form></section>
 <section id="wait" class="home" hidden>
 <div class="eyebrow">✧　幸 会　✧</div>
@@ -3711,8 +3711,12 @@ function show(i){
 }
 for(const b of document.querySelectorAll('#welcome button'))b.onclick=()=>show(0)
 el('#back').onclick=()=>show(step-1)
-const local=['127.0.0.1','localhost'].includes(location.hostname)
-if(local)fetch('./config').then(r=>r.json()).then(c=>el('#consent').hidden=!c.ai).catch(()=>{})
+const service=window.postService
+const eventCount=type=>{if(service)fetch(service+'/event',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({type})}).catch(()=>{})}
+if(service){
+ eventCount('views')
+ fetch(service+'/config',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(5000)}).then(r=>r.json()).then(c=>el('#consent').hidden=!c.ai).catch(()=>{})
+}
 form.onsubmit=async e=>{
  e.preventDefault()
  if(busy)return
@@ -3730,10 +3734,14 @@ form.onsubmit=async e=>{
  el('#write').hidden=true;el('#wait').hidden=false;el('#status').textContent='正在封信…'
  const wait=Promise.allSettled(el('#wait .sealTool').getAnimations().map(a=>a.finished))
  const timer=setTimeout(()=>el('#status').textContent='正在整理来信…',2850)
- if(local&&data.ai)try{
-  const res=await fetch('./compose',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({word:data.word,story:data.story,hope:data.hope,lot:card.lot}),signal:AbortSignal.timeout(15000)})
-  if(res.ok){const {letter,wish}=await res.json();Object.assign(card,{letter,wish,source:'AI 辅助'})}
- }catch{}
+ if(service&&data.ai&&!el('#consent').hidden)try{
+  const res=await fetch(service+'/compose',{method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true,word:data.word,story:data.story,hope:data.hope,mood:card.lot}),signal:AbortSignal.timeout(15000)})
+  if(!res.ok)throw Error()
+  const {letter,wish}=await res.json()
+  if(typeof letter!=='string'||!letter||typeof wish!=='string'||!wish)throw Error()
+  Object.assign(card,{letter,wish,source:'AI 辅助'})
+ }catch{card.source='AI 暂不可用，已使用邮局选文'}
+ eventCount('letters')
  await wait;clearTimeout(timer)
  try{
  const id='#mine-'+Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('')
