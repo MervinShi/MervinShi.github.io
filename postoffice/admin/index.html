@@ -36,6 +36,9 @@ table{width:100%;border-collapse:collapse;text-align:right;font-size:15px;white-
 #received summary small{grid-column:1 / -1}
 #received .message{white-space:pre-wrap;overflow-wrap:anywhere;font:19px/1.85 Ink,serif;border-top:1px solid #bd9a6652;padding-top:12px}
 #received .letterBody{padding:0 17px 18px}
+#received .saveMail{display:block;margin:12px 0;background:transparent;border:1px solid #954739;color:#823322}
+#received .saveMail+small{display:block;margin:6px 0}
+#received .saveMail+small:empty{display:none}
 #received .replyPics{display:flex;align-items:start;flex-wrap:wrap;gap:12px;margin:12px 0}
 #received .replyPics a{flex:1 1 42%;max-width:320px;color:#743f2b;font-size:14px}
 #received img{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:4px;margin:0 0 5px}
@@ -50,7 +53,7 @@ table{width:100%;border-collapse:collapse;text-align:right;font-size:15px;white-
 <div class="numbers"><div>页面打开<b></b></div><div>贺信生成<b></b></div><div>AI 成功<b></b></div><div>AI 失败<b></b></div></div>
 <div id="inbox">
  <nav><h2>私人收件箱</h2><button id="showInbox" aria-expanded="false" aria-controls="letters">查看回信</button></nav>
- <p>回信和照片加密保存 30 天，只有管理员能看。邮件转发状态单独显示，邮箱里的副本不会随这里到期。</p>
+ <p>回信和照片加密保存 30 天，仅管理员可查看。即使邮件转发未确认，也能在这里读信。邮箱和本机保存的副本不会随这里到期。</p>
  <div id="letters" hidden>
   <div id="inboxState" role="status" aria-live="polite"></div>
   <div id="received"></div>
@@ -133,6 +136,67 @@ function make(tag,txt,cls){
  if(cls)el.className=cls
  return el
 }
+async function getPhoto(r,i){
+ const file=await (await getInbox('/'+r.id+'/'+i)).blob()
+ if(file.type!=='image/jpeg'||!file.size||file.size>2100000)throw Error()
+ return file
+}
+function base64Lines(blob){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader()
+  reader.onerror=reader.onabort=()=>reject(Error())
+  reader.onload=()=>resolve(reader.result.split(',')[1].match(/.{1,76}/g).join('\r\n'))
+  reader.readAsDataURL(blob)
+ })
+}
+// Local mail archive only. Untrusted text belongs in the encoded plain-text body, never a header.
+function mailDownload(r,card,body,seq){
+ const label=r.photos?'下载邮件（含照片）':'下载邮件'
+ const save=make('button',label,'saveMail'),note=make('small','')
+ note.setAttribute('role','status')
+ body.append(save,note)
+ let version=0
+ card.addEventListener('toggle',()=>{
+  if(!card.open){version++;save.disabled=false;save.textContent=label;note.textContent=''}
+ })
+ save.onclick=async()=>{
+  const mine=++version
+  const active=()=>token&&inboxSeq===seq&&mine===version&&card.open
+  if(!active())return
+  save.disabled=true;save.textContent='正在准备邮件…';note.textContent=''
+  try{
+   const boundary='=_newyear_2027_archive'
+   const message=['落款　'+r.name,'收信时间　'+displayTime(r.created,true)+'（北京时间）','',r.message||'随信附上了照片。'].join('\n').replace(/\r\n?|\n/g,'\r\n')
+   const lines=[
+    'From: New Year Post Office <archive@postoffice.invalid>',
+    'Date: '+new Date(r.created).toUTCString().replace('GMT','+0000'),
+    'Subject: =?UTF-8?B?'+await base64Lines(new Blob(['幸会 2027 · 新年回信']))+'?=',
+    'MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="'+boundary+'"','',
+    '--'+boundary,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',
+    await base64Lines(new Blob([message]))
+   ]
+   for(let i=1;i<=r.photos;i++){
+    if(!active())return
+    const photo=await getPhoto(r,i)
+    lines.push('--'+boundary,'Content-Type: image/jpeg','Content-Disposition: attachment; filename="photo-'+i+'.jpg"',
+     'Content-Transfer-Encoding: base64','',await base64Lines(photo))
+   }
+   if(!active())return
+   lines.push('--'+boundary+'--','')
+   const href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'message/rfc822'}))
+   mediaURLs.add(href)
+   const link=make('a')
+   link.href=href;link.download='幸会2027-回信-'+r.id.slice(0,8)+'.eml'
+   link.hidden=true;body.append(link);link.click();link.remove()
+   setTimeout(()=>{URL.revokeObjectURL(href);mediaURLs.delete(href)},30000)
+   note.textContent='请在下载列表中查看 .eml 文件，用邮件应用打开。请妥善保管副本。'
+  }catch{
+   if(active())note.textContent='未能备齐邮件内容，请检查网络后重试。'
+  }finally{
+   if(active()){save.disabled=false;save.textContent=label}
+  }
+ }
+}
 function appendReply(r,seq){
  const card=make('details'),head=make('summary'),body=make('div',null,'letterBody')
  head.append(make('b',r.loading?'回信正在同步':r.name),make('time',displayTime(r.created)),make('small',[r.photos?r.photos+' 张照片':'文字回信',mailState[r.forward]||'回信已保存'].join('　·　')))
@@ -154,9 +218,8 @@ function appendReply(r,seq){
    load.disabled=true;load.textContent='正在取照片…'
    try{
     for(let i=1;i<=r.photos;i++){
-     const blob=await (await getInbox('/'+r.id+'/'+i)).blob()
+     const blob=await getPhoto(r,i)
      if(!token||seq!==inboxSeq||!card.open||turn!==instance)return
-     if(blob.type!=='image/jpeg')throw Error()
      const href=URL.createObjectURL(blob)
      mediaURLs.add(href)
      const a=make('a'),img=make('img')
@@ -172,6 +235,7 @@ function appendReply(r,seq){
    }
   }
  }
+ if(!r.loading)mailDownload(r,card,body,seq)
  body.append(make('small','北京时间 '+displayTime(r.expires,true)+' 到期'))
  card.append(head,body)
  $('#received').append(card)
