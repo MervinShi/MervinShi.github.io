@@ -17,6 +17,30 @@ input[type=checkbox]{accent-color:#912e1c;width:18px;height:18px;vertical-align:
 table{width:100%;border-collapse:collapse;text-align:right;font-size:15px;white-space:nowrap}td,th{padding:7px;border-bottom:1px solid #b1835450}td:first-child,th:first-child{text-align:left}
 .scroll{overflow:auto}#exit,#refresh{background:transparent;color:inherit;border:1px solid currentColor;padding:5px 14px}
 @media(max-width:600px){.numbers{grid-template-columns:1fr 1fr}h1{font-size:40px}body:before{background-image:linear-gradient(#02142c44,#02142c94),url(../asset12.webp)}}
+#inbox{padding:4px 0 22px;margin:20px 0 26px;border-bottom:1px solid #bf8b575e}
+#inbox h2{margin:0}
+#inbox p{margin:8px 0;line-height:1.65}
+#inbox nav{gap:10px}
+#inbox button{font-size:15px;padding:7px 15px}
+#showInbox[aria-expanded=true],#inboxPages button{background:transparent;color:#823322;border:1px solid #954739}
+#inboxState{margin:15px 0;color:#7d4934}
+#inboxPages{margin-top:16px}
+#received details{border-bottom:1px dashed #ad80596e}
+#received details[open]{background:#fffae497;box-shadow:0 2px 8px #67311e16;margin:10px 0;border:1px solid #c9a97982;border-radius:6px}
+#received summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;cursor:pointer;padding:14px 12px}
+#received summary::-webkit-details-marker{display:none}
+#received summary b{font-size:19px;overflow-wrap:anywhere;color:#5f2c1b}
+#received summary b:before{content:'＋';font-size:15px;margin-right:7px;color:#95532d}
+#received details[open] summary b:before{content:'－'}
+#received summary time,#received small{font:13px/1.6 system-ui,sans-serif;color:#7d5640}
+#received summary small{grid-column:1 / -1}
+#received .message{white-space:pre-wrap;overflow-wrap:anywhere;font:19px/1.85 Ink,serif;border-top:1px solid #bd9a6652;padding-top:12px}
+#received .letterBody{padding:0 17px 18px}
+#received .replyPics{display:flex;align-items:start;flex-wrap:wrap;gap:12px;margin:12px 0}
+#received .replyPics a{flex:1 1 42%;max-width:320px;color:#743f2b;font-size:14px}
+#received img{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:4px;margin:0 0 5px}
+@media(max-width:475px){#inbox h2{font-size:25px}#inbox button{font-size:14px;padding:7px 11px}#received summary{grid-template-columns:1fr}#received summary time{padding-left:22px}#received small{font-size:12px}#received .replyPics a{flex-basis:100%}#received .message{font-size:17px}}
+
 </style>
 <header><a href="../">✧ 幸会 <i>2027</i>　新年邮局</a><button id="exit" hidden>退出管理</button></header>
 <main><h1>邮局管理</h1>
@@ -24,12 +48,22 @@ table{width:100%;border-collapse:collapse;text-align:right;font-size:15px;white-
 <section id="panel" hidden>
 <nav><h2 id="today">今日投递</h2><button id="refresh">刷新</button></nav>
 <div class="numbers"><div>页面打开<b></b></div><div>贺信生成<b></b></div><div>AI 成功<b></b></div><div>AI 失败<b></b></div></div>
+<div id="inbox">
+ <nav><h2>私人收件箱</h2><button id="showInbox" aria-expanded="false" aria-controls="letters">查看回信</button></nav>
+ <p>回信和照片加密保存 30 天，只有管理员能看。邮件转发状态单独显示，邮箱里的副本不会随这里到期。</p>
+ <div id="letters" hidden>
+  <div id="inboxState" role="status" aria-live="polite"></div>
+  <div id="received"></div>
+  <nav id="inboxPages"><button id="newer" hidden>上一页</button><button id="refreshLetters">刷新收件箱</button><button id="older" hidden>下一页</button></nav>
+ </div>
+</div>
+
 <h2>写信设置</h2><p id="model"></p>
 <div class="row"><label><input type="checkbox" id="enable"> 开放 AI 辅助</label><label>每日调用上限 <input id="quota" type="number" min="0" max="500" required style="width:86px"> 次</label><button id="save">保存设置</button></div>
 <p id="usage"></p><p>北京时间零点重置。失败的调用也会占用额度。关闭或额度用尽时，访客仍可使用本地文案。</p>
 <h2>近期记录 · 最多 14 天</h2>
 <div class="scroll"><table><thead><tr><th>日期</th><th>打开</th><th>生成</th><th>调用</th><th>成功</th><th>失败</th><th>输入 / 输出 Token</th></tr></thead><tbody></tbody></table></div>
-<p>统计按次数计算，未去重。这里不展示访客姓名、故事或信件正文。</p>
+<p>统计按次数计算，未去重。生成统计不记录访客姓名、故事或信件正文。</p>
 </section><div role="status" id="state"></div></main>
 <script src="../service.js"></script>
 <script>
@@ -39,6 +73,7 @@ const note=s=>$('#state').textContent=s
 $('#hint').textContent=location.hostname==='127.0.0.1'?'本机预览 · 数据与线上分开':api?'仅限邮局管理员':'云端服务尚未连接，请使用本机管理页。'
 $('#login button').disabled=!api
 function logout(){
+ closeInbox()
  token='';clearTimeout(timeout);$('#panel').hidden=$('#exit').hidden=true;$('#login').hidden=false;$('#key').value='';$('tbody').replaceChildren();note('')
 }
 async function call(settings){
@@ -70,5 +105,103 @@ async function sync(settings){
 $('#login').onsubmit=e=>{e.preventDefault();token=$('#key').value.trim();$('#key').value='';sync()}
 $('#exit').onclick=logout;$('#refresh').onclick=()=>sync()
 $('#save').onclick=()=>{if($('#quota').reportValidity())sync({enabled:$('#enable').checked,quota:Number($('#quota').value)})}
+let inboxPage=0,inboxSeq=0
+const mediaURLs=new Set()
+const displayTime=(t,year=false)=>new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',...(year?{year:'numeric'}:{}),month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(t))
+const mailState={forwarding:'邮件转发中',accepted:'邮件服务已接收',activation:'邮件服务待激活',limited:'邮件服务限流',declined:'邮件服务未接收',unconfirmed:'邮件转发未确认',local:'仅本机测试'}
+function clearInbox(){
+ ++inboxSeq
+ for(const url of mediaURLs)URL.revokeObjectURL(url)
+ mediaURLs.clear()
+ $('#received').replaceChildren()
+ $('#inboxState').textContent=''
+}
+function closeInbox(){
+ clearInbox()
+ $('#letters').hidden=true
+ $('#showInbox').textContent='查看回信'
+ $('#showInbox').setAttribute('aria-expanded','false')
+}
+async function getInbox(path){
+ const res=await fetch(api+'/admin/replies'+path,{headers:{Authorization:'Bearer '+token},credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(18000)})
+ if(!res.ok)throw Error('无法读取回信，请刷新后重试。')
+ return res
+}
+function make(tag,txt,cls){
+ const el=document.createElement(tag)
+ if(txt!=null)el.textContent=txt
+ if(cls)el.className=cls
+ return el
+}
+function appendReply(r,seq){
+ const card=make('details'),head=make('summary'),body=make('div',null,'letterBody')
+ head.append(make('b',r.loading?'回信正在同步':r.name),make('time',displayTime(r.created)),make('small',[r.photos?r.photos+' 张照片':'文字回信',mailState[r.forward]||'回信已保存'].join('　·　')))
+ body.append(make('p',r.loading?'请稍后刷新收件箱。':r.message||'给你寄来了照片。','message'))
+ if(!r.loading&&r.photos){
+  const load=make('button','查看 '+r.photos+' 张照片')
+  const area=make('div',null,'replyPics')
+  body.append(load,area)
+  let turn=0
+  const dispose=()=>{
+   ++turn
+   for(const a of area.querySelectorAll('a')){URL.revokeObjectURL(a.href);mediaURLs.delete(a.href)}
+   area.replaceChildren();load.disabled=false;load.hidden=false;load.textContent='查看 '+r.photos+' 张照片'
+  }
+  card.ontoggle=()=>{if(!card.open)dispose()}
+  load.onclick=async()=>{
+   dispose()
+   const instance=turn
+   load.disabled=true;load.textContent='正在取照片…'
+   try{
+    for(let i=1;i<=r.photos;i++){
+     const blob=await (await getInbox('/'+r.id+'/'+i)).blob()
+     if(!token||seq!==inboxSeq||!card.open||turn!==instance)return
+     if(blob.type!=='image/jpeg')throw Error()
+     const href=URL.createObjectURL(blob)
+     mediaURLs.add(href)
+     const a=make('a'),img=make('img')
+     img.src=href;img.alt='随信照片 '+i
+     a.href=href;a.download='幸会2027-'+r.id.slice(0,8)+'-'+i+'.jpg'
+     a.append(img,document.createTextNode('保存照片 '+i))
+     area.append(a)
+    }
+    load.hidden=true
+   }catch{
+    if(!token||seq!==inboxSeq||turn!==instance)return
+    load.textContent='照片暂未载入，点此重试';load.disabled=false
+   }
+  }
+ }
+ body.append(make('small','北京时间 '+displayTime(r.expires,true)+' 到期'))
+ card.append(head,body)
+ $('#received').append(card)
+}
+async function listReplies(offset=0){
+ if(!token)return
+ clearInbox()
+ const seq=inboxSeq
+ inboxPage=offset
+ $('#letters').hidden=false
+ $('#showInbox').textContent='收起回信'
+ $('#showInbox').setAttribute('aria-expanded','true')
+ $('#inboxState').textContent='正在取信…'
+ $('#newer').hidden=offset===0
+ $('#older').hidden=true
+ try{
+  const result=await (await getInbox('?offset='+offset)).json()
+  if(!token||seq!==inboxSeq)return
+  if(!Array.isArray(result.items))throw Error()
+  for(const row of result.items)appendReply(row,seq)
+  $('#inboxState').textContent=result.items.length?'第 '+(offset+1)+' 至 '+(offset+result.items.length)+' 封 · 按北京时间从新到旧排列':'这里还没有回信。'
+  $('#older').hidden=!result.more
+ }catch{
+  if(token&&seq===inboxSeq)$('#inboxState').textContent='暂时没有取到回信，请刷新收件箱。'
+ }
+}
+$('#showInbox').onclick=()=>$('#letters').hidden?listReplies():closeInbox()
+$('#newer').onclick=()=>listReplies(Math.max(0,inboxPage-12))
+$('#older').onclick=()=>listReplies(inboxPage+12)
+$('#refreshLetters').onclick=()=>listReplies(inboxPage)
+
 addEventListener('pagehide',logout)
 </script></html>
